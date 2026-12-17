@@ -1,0 +1,2 @@
+HEADER = "-----BEG<~>IN RSA PRIVATE KEY-----"
+FOOTER = "-----END RSA PRIVATE KEY-----"

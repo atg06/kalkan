@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALKAN Güvenlik Raporu</title>
+<style>
+:root{--bg:#0b0f1a;--bg2:#121830;--card:#161d36;--line:#26305a;--tx:#e6ebff;--mut:#8d98c4;--acc:#6ee7ff;
+--critical:#ff4d6d;--high:#ff8a3d;--medium:#ffd166;--low:#4cc9f0;--info:#8d98c4;--ring:{{ ring_color }}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2a66 0,transparent 60%),var(--bg);color:var(--tx);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo{width:40px;height:40px}
+h1{font-size:22px;margin:0;letter-spacing:.5px}
+.sub{color:var(--mut);font-size:13px}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:24px;background:linear-gradient(135deg,var(--card),var(--bg2));
+border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 40px #0008}
+.ringbox{position:relative;width:220px;height:220px;margin:auto}
+.ringbox svg{transform:rotate(-90deg)}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringtxt b{font-size:56px;line-height:1}
+.ringtxt span{color:var(--mut);font-size:13px}
+.grade{margin-top:6px;font-size:22px;font-weight:700;color:var(--ring)}
+.bars{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bar{display:grid;grid-template-columns:80px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.track{background:#0d1226;border-radius:8px;height:14px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--mut);font-size:13px}
+h2{font-size:17px;margin:34px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s}
+.cat:hover,.cat.on{border-color:var(--acc);transform:translateY(-2px)}
+.cat b{font-size:26px;display:block}
+.cat span{color:var(--mut);font-size:13px}
+.risky{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.risky div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.risky div:last-child{border:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit}
+input{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#0f1530;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;user-select:none}
+tr.row{cursor:pointer}
+tr.row:hover{background:#1b2445}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#0b0f1a}
+.s-critical{background:var(--critical)}.s-high{background:var(--high)}.s-medium{background:var(--medium)}
+.s-low{background:var(--low)}.s-info{background:var(--info)}
+tr.detail{display:none}
+tbody.open tr.detail{display:table-row}
+tr.detail td{background:#0e1429}
+pre{background:#070a14;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:8px 0;
+font:13px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.fix{border-left:3px solid #4ade80;padding-left:12px;margin:8px 0}
+a{color:var(--acc)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.hidden{display:none!important}
+footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media print{
+body{background:#fff;color:#000}.hero,.cat,.risky,table,th,td,tr.detail td{background:#fff!important;color:#000!important;border-color:#bbb!important;box-shadow:none}
+.tools{display:none}tr.detail{display:table-row!important}tbody.f{break-inside:avoid}.track{border-color:#888}pre{background:#f3f3f3;border-color:#bbb}a{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 16-16 19C11 36 4 29 4 20V8z" fill="none" stroke="#6ee7ff" stroke-width="2.5"/><path d="m13 20 5 5 9-10" fill="none" stroke="#6ee7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>KALKAN Güvenlik Raporu</h1><div class="sub">Sürüm {{ version or '-' }} · {{ root or '-' }}</div></div>
+</header>
+
+<section class="hero">
+<div>
+<div class="ringbox">
+<svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Güvenlik skoru {{ sc.score }} / 100">
+<circle cx="110" cy="110" r="{{ r }}" fill="none" stroke="#0d1226" stroke-width="18"/>
+<circle cx="110" cy="110" r="{{ r }}" fill="none" stroke="{{ ring_color }}" stroke-width="18" stroke-linecap="round" stroke-dasharray="{{ dash }} {{ circ }}"/>
+</svg>
+<div class="ringtxt"><b>{{ sc.score }}</b><span>/ 100</span><div class="grade">Not {{ sc.grade }}</div></div>
+</div>
+</div>
+<div>
+<div class="bars">
+{% for sev, label in sev_labels %}
+<div class="bar"><span>{{ label }}</span><div class="track"><div class="fill s-{{ sev }}" style="width:{{ bar_pct[sev] }}%"></div></div><b>{{ sc.by_severity[sev] }}</b></div>
+{% endfor %}
+</div>
+<div class="meta"><span>Toplam bulgu: <b>{{ total }}</b></span><span>Taranan dosya: {{ stats.files_scanned }}</span><span>Atlanan: {{ stats.files_skipped }}</span><span>Kural: {{ stats.rules_loaded }}</span><span>Süre: {{ '%.2f'|format(stats.duration) }} sn</span><span>Bastırılan: {{ stats.findings_suppressed }}</span></div>
+</div>
+</section>
+
+{% if sc.by_category %}
+<h2>Kategoriler</h2>
+<div class="cards">
+{% for cat, d in sc.by_category.items() %}
+<div class="cat" data-cat="{{ cat }}" tabindex="0"><span>{{ cat }}</span><b>{{ d.count }}</b><span>ağırlık {{ d.weight }}</span></div>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if sc.risky_files %}
+<h2>En riskli dosyalar</h2>
+<div class="risky">
+{% for e in sc.risky_files %}<div><span>{{ e.file }}</span><span>{{ e.count }} bulgu · ağırlık {{ e.weight }}</span></div>{% endfor %}
+</div>
+{% endif %}
+
+<h2>Bulgular</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Ara: kural, dosya, açıklama…" aria-label="Arama">
+<select id="fs" aria-label="Şiddet filtresi"><option value="">Tüm şiddetler</option>{% for sev, label in sev_labels %}<option value="{{ sev }}">{{ label }}</option>{% endfor %}</select>
+<select id="fc" aria-label="Kategori filtresi"><option value="">Tüm kategoriler</option>{% for cat in sc.by_category %}<option value="{{ cat }}">{{ cat }}</option>{% endfor %}</select>
+</div>
+<table id="tbl">
+<thead><tr><th data-k="sev">Şiddet</th><th data-k="rule">Kural</th><th data-k="title">Başlık</th><th data-k="file">Dosya</th><th data-k="line">Satır</th></tr></thead>
+{% for f in findings %}
+<tbody class="f" data-sev="{{ f.severity.label }}" data-sevn="{{ f.severity.value }}" data-cat="{{ f.category }}" data-rule="{{ f.rule_id }}" data-title="{{ f.title }}" data-file="{{ f.file }}" data-line="{{ f.line }}" data-text="{{ (f.rule_id ~ ' ' ~ f.title ~ ' ' ~ f.file ~ ' ' ~ f.description ~ ' ' ~ f.category)|lower }}">
+<tr class="row"><td><span class="badge s-{{ f.severity.label }}">{{ sev_tr[f.severity.label] }}</span></td><td><code>{{ f.rule_id }}</code></td><td>{{ f.title }}</td><td><code>{{ f.file }}</code></td><td>{{ f.line }}</td></tr>
+<tr class="detail"><td colspan="5">
+{% if f.description %}<p>{{ f.description }}</p>{% endif %}
+<div><small>Kategori: {{ f.category }}{% if f.cwe %} · {{ f.cwe|join(', ') }}{% endif %}{% if f.tags %} · {{ f.tags|join(', ') }}{% endif %}</small></div>
+{% if f.snippet %}<pre>{{ f.snippet }}</pre>{% endif %}
+{% if f.remediation %}<div class="fix"><b>Düzeltme önerisi</b><br>{{ f.remediation }}</div>{% endif %}
+{% if f.references %}<div>Referanslar:<ul>{% for r in f.references %}<li>{{ r }}</li>{% endfor %}</ul></div>{% endif %}
+</td></tr>
+</tbody>
+{% endfor %}
+</table>
+<div id="empty" class="empty {% if findings %}hidden{% endif %}">{% if findings %}Filtreye uyan bulgu yok.{% else %}Bulgu yok. Temiz!{% endif %}</div>
+<footer>KALKAN · çevrimdışı güvenlik tarayıcısı · bu rapor tek dosyadır, dış kaynak kullanmaz.</footer>
+</div>
+<script>
+(function(){
+var q=document.getElementById('q'),fs=document.getElementById('fs'),fc=document.getElementById('fc');
+var tbl=document.getElementById('tbl'),empty=document.getElementById('empty');
+function rows(){return Array.prototype.slice.call(tbl.querySelectorAll('tbody.f'));}
+function apply(){
+var t=q.value.toLowerCase().trim(),n=0;
+rows().forEach(function(r){
+var ok=(!t||r.dataset.text.indexOf(t)>-1)&&(!fs.value||r.dataset.sev===fs.value)&&(!fc.value||r.dataset.cat===fc.value);
+r.classList.toggle('hidden',!ok);if(ok)n++;});
+empty.classList.toggle('hidden',n>0);
+empty.textContent='Filtreye uyan bulgu yok.';
+document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('on',c.dataset.cat===fc.value);});
+}
+q.addEventListener('input',apply);fs.addEventListener('change',apply);fc.addEventListener('change',apply);
+document.querySelectorAll('.cat').forEach(function(c){
+function pick(){fc.value=(fc.value===c.dataset.cat)?'':c.dataset.cat;apply();}
+c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key==='Enter')pick();});});
+tbl.addEventListener('click',function(e){
+var tr=e.target.closest('tr.row');if(tr){tr.parentNode.classList.toggle('open');}});
+var dir={};
+tbl.querySelectorAll('th').forEach(function(th){th.addEventListener('click',function(){
+var k=th.dataset.k,num=(k==='line'||k==='sev');dir[k]=-(dir[k]||-1);
+var key=k==='sev'?'sevn':k;
+var rs=rows();
+rs.sort(function(a,b){var x=a.dataset[key],y=b.dataset[key];
+if(num){x=+x;y=+y;}else{x=x.toLowerCase();y=y.toLowerCase();}
+return (x<y?-1:x>y?1:0)*dir[k];});
+rs.forEach(function(r){tbl.appendChild(r);});});});
+})();
+</script>
+</body>
+</html>

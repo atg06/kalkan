@@ -1,0 +1,42 @@
+# OZ-008: mongodb yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-MGO-001
+id: CFG-MGO-001
+category: config
+info:
+  name: "MongoDB: bindIp 0.0.0.0 ve authorization etkin degil"
+  severity: critical
+  description: "mongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur."
+  remediation: "security.authorization: enabled yapin, yonetici kullanicisi olusturun ve bindIp'i yalniz gerekli adreslerle sinirlayin."
+  references: ["https://www.mongodb.com/docs/manual/administration/security-checklist/", "https://www.cisecurity.org/benchmark/mongodb"]
+  tags: ["mongodb", "database"]
+  cwe: ["CWE-306", "CWE-284"]
+scope:
+  globs: ["mongod.conf", "mongod*.conf", "mongodb.conf"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*bindIp:[ \\t]*['\"]?[^#\\n]*?(?:0\\.0\\.0\\.0|::)", "^[ \\t]*bindIpAll:[ \\t]*true\\b"]
+    case-insensitive: true
+  - type: regex
+    regex: ["^[ \\t]*authorization:[ \\t]*['\"]?enabled\\b"]
+    case-insensitive: true
+    negative: true
+---
+# OZ-008: config denetimi - CFG-MGO-002
+id: CFG-MGO-002
+category: config
+info:
+  name: "MongoDB: authorization acikca devre disi"
+  severity: high
+  description: "security.authorization: disabled; tum baglantilar kimlik dogrulamasiz tam yetkiyle calisir."
+  remediation: "security.authorization: enabled yapin ve kullanici/rol tanimlayin."
+  references: ["https://www.mongodb.com/docs/manual/administration/security-checklist/", "https://www.cisecurity.org/benchmark/mongodb"]
+  tags: ["mongodb", "database"]
+  cwe: ["CWE-306"]
+scope:
+  globs: ["mongod.conf", "mongod*.conf", "mongodb.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*authorization:[ \\t]*['\"]?disabled\\b"]
+    case-insensitive: true

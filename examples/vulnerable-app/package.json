@@ -1,0 +1,8 @@
+{
+  "name": "vulnerable-app",
+  "version": "1.0.0",
+  "dependencies": {
+    "kalkan-demo-npm": "^2.1.0",
+    "expres": "*"
+  }
+}

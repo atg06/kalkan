@@ -1,0 +1,116 @@
+# OZ-008: nginx yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-NGX-001
+id: CFG-NGX-001
+category: config
+info:
+  name: "nginx: surum bilgisi aciga cikiyor (server_tokens on)"
+  severity: low
+  description: "server_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir."
+  remediation: "http veya server blogunda 'server_tokens off;' ayarlayin."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://nginx.org/en/docs/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-200"]
+scope:
+  globs: ["nginx.conf", "nginx/*.conf", "conf.d/*.conf", "sites-available/*", "sites-enabled/*"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*server_tokens[ \\t]+on[ \\t]*;"]
+---
+# OZ-008: config denetimi - CFG-NGX-002
+id: CFG-NGX-002
+category: config
+info:
+  name: "nginx: server_tokens ayari eksik (varsayilan on)"
+  severity: low
+  description: "http blogu iceren nginx.conf'ta server_tokens off tanimli degil; varsayilan deger on oldugundan surum bilgisi sizar."
+  remediation: "http blogunun icine 'server_tokens off;' ekleyin."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://nginx.org/en/docs/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-200"]
+scope:
+  globs: ["nginx.conf"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*http[ \\t]*\\{"]
+    group: 0
+  - type: regex
+    regex: ["^[ \\t]*server_tokens[ \\t]+off[ \\t]*;"]
+    negative: true
+---
+# OZ-008: config denetimi - CFG-NGX-003
+id: CFG-NGX-003
+category: config
+info:
+  name: "nginx: dizin listeleme acik (autoindex on)"
+  severity: medium
+  description: "autoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar."
+  remediation: "autoindex ayarini 'off' yapin (varsayilan) ve yalniz bilincli genel dizinlerde etkinlestirin."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://nginx.org/en/docs/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-548"]
+scope:
+  globs: ["nginx.conf", "nginx/*.conf", "conf.d/*.conf", "sites-available/*", "sites-enabled/*"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*autoindex[ \\t]+on[ \\t]*;"]
+---
+# OZ-008: config denetimi - CFG-NGX-004
+id: CFG-NGX-004
+category: config
+info:
+  name: "nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1)"
+  severity: high
+  description: "ssl_protocols icinde SSLv2/SSLv3/TLSv1/TLSv1.1 var; bu surumler POODLE, BEAST gibi saldirilara aciktir ve PCI-DSS tarafindan yasaklidir."
+  remediation: "'ssl_protocols TLSv1.2 TLSv1.3;' kullanin."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://nginx.org/en/docs/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-326", "CWE-327"]
+scope:
+  globs: ["nginx.conf", "nginx/*.conf", "conf.d/*.conf", "sites-available/*", "sites-enabled/*"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*ssl_protocols[ \\t]+[^;\\n]*?(?<![\\w.])(?:SSLv2|SSLv3|TLSv1|TLSv1\\.1)(?![\\w.])"]
+---
+# OZ-008: config denetimi - CFG-NGX-005
+id: CFG-NGX-005
+category: config
+info:
+  name: "nginx: HSTS basligi yok (Strict-Transport-Security)"
+  severity: medium
+  description: "SSL etkin server bloklari olan yapilandirmada Strict-Transport-Security basligi tanimli degil; SSL strip ve protokol dusurme saldirilari mumkun olur."
+  remediation: "HTTPS server blogunda 'add_header Strict-Transport-Security \"max-age=31536000; includeSubDomains\" always;' ekleyin."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://developer.mozilla.org/docs/Web/HTTP/Headers/Strict-Transport-Security", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-319"]
+scope:
+  globs: ["nginx.conf", "nginx/*.conf", "conf.d/*.conf", "sites-available/*", "sites-enabled/*"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*listen[ \\t]+[^;\\n]*\\bssl\\b"]
+  - type: regex
+    regex: ["add_header[ \\t]+Strict-Transport-Security"]
+    case-insensitive: true
+    negative: true
+---
+# OZ-008: config denetimi - CFG-NGX-006
+id: CFG-NGX-006
+category: config
+info:
+  name: "nginx: zayif ssl_ciphers (RC4, DES/3DES, MD5, NULL, EXPORT)"
+  severity: high
+  description: "ssl_ciphers listesinde RC4, DES/3DES, MD5, aNULL/eNULL, EXPORT veya LOW sifre takimlari var; bunlar kirilabilir veya sifrelemesizdir."
+  remediation: "Mozilla 'intermediate' profilini kullanin; ornek: ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-RSA-AES256-GCM-SHA384; ayrica 'ssl_prefer_server_ciphers on;'."
+  references: ["https://www.cisecurity.org/benchmark/nginx", "https://ssl-config.mozilla.org/"]
+  tags: ["nginx", "web-server", "cis"]
+  cwe: ["CWE-327"]
+scope:
+  globs: ["nginx.conf", "nginx/*.conf", "conf.d/*.conf", "sites-available/*", "sites-enabled/*"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*ssl_ciphers[ \\t]+[^;\\n]*?(?<![!\\-\\w])(?:RC4|3DES|DES|MD5|aNULL|eNULL|NULL|EXPORT|LOW)(?![\\w])"]

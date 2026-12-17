@@ -1,0 +1,10 @@
+name: ci
+on: push
+permissions:
+  contents: read
+jobs:
+  b:
+    runs-on: ubuntu-latest
+    permissions: write-all
+    steps:
+      - run: echo

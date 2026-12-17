@@ -1,0 +1,16 @@
+# OZ-002 / OZ-003: ornek keyword kurali
+id: DEMO-TODO-001
+category: demo
+info:
+  name: Birakilmis TODO/FIXME notu
+  severity: info
+  description: Kodda TODO veya FIXME notu birakilmis.
+  remediation: Notu gidermek icin is kaydi acin veya duzeltin.
+  references: [https://cwe.mitre.org/data/definitions/546.html]
+  tags: [demo, hygiene]
+  cwe: [CWE-546]
+scope:
+  globs: ["*.py", "*.js", "*.txt", "*.md"]
+matchers:
+  - type: keyword
+    words: [TODO, FIXME]

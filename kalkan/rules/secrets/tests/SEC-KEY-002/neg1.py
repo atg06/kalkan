@@ -1,0 +1,2 @@
+HEADER = "-----BEG<~>IN EC PRIVATE KEY-----"
+FOOTER = "-----END EC PRIVATE KEY-----"

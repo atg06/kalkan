@@ -1,0 +1,15 @@
+# OZ-006
+id: DEP-TYPO-001
+category: deps
+info:
+  name: Typosquatting suphesi (populer pakete benzer ad)
+  severity: medium
+  description: Paket adi populer bir paketin adindan yalnizca bir harf farkli; yazim hatasi ya da kotu niyetli taklit olabilir.
+  remediation: Paket adini ve yayinciyi dogrulayin; amaclanan populer paketi kullanin.
+  references: [https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse]
+  tags: [supply-chain, typosquatting]
+  cwe: [CWE-1357]
+scope:
+  globs: ["*requirements*.txt", "requirements/*.txt", "package.json", "package-lock.json", "npm-shrinkwrap.json", "poetry.lock", "Pipfile.lock", "yarn.lock", "pnpm-lock.yaml"]
+kind: python
+check: deps_typo

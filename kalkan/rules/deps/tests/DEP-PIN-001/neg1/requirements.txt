@@ -1,0 +1,4 @@
+-r base.txt
+# yorum
+flask==2.3.2
+django[argon2]==4.2.1  # sabit

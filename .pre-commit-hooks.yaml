@@ -1,0 +1,7 @@
+- id: kalkan
+  name: kalkan security scan
+  description: Scan staged files for secrets and insecure config (offline, detection only).
+  entry: kalkan hook
+  language: python
+  pass_filenames: true
+  require_serial: true

@@ -1,0 +1,1 @@
+{"name": "demo", "dependencies": {"left": "github:example-org/left-lib", "tarball": "https://example.invalid/x.tgz"}}

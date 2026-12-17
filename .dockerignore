@@ -1,0 +1,6 @@
+.git
+.kalkan
+**/__pycache__
+tests
+ofis
+*.egg-info

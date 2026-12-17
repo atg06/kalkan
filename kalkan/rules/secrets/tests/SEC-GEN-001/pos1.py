@@ -1,0 +1,1 @@
+DB_PASSWORD = "Zq8!vK3#mP9$xL2w"

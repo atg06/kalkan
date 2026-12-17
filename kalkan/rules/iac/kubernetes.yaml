@@ -1,0 +1,259 @@
+# OZ-005: IaC kuralları - Kubernetes manifest (Hadolint / Checkov / Trivy / kube-score yaklaşımı)
+id: IAC-K8S-001
+category: iac
+info:
+  name: "Kubernetes: privileged kapsayıcı"
+  severity: critical
+  description: "securityContext.privileged: true kapsayıcıya ana makinedeki tüm aygıtlara ve yeteneklere erişim verir; konteyner izolasyonu fiilen kalkar."
+  remediation: "privileged değerini kaldırın veya false yapın; gereken özel yetenek için yalnızca ilgili capability'yi ekleyin."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+    - "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+  tags: [iac, kubernetes, container-escape]
+  cwe: [CWE-250]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_privileged
+---
+id: IAC-K8S-002
+category: iac
+info:
+  name: "Kubernetes: allowPrivilegeEscalation kapatılmamış"
+  severity: medium
+  description: "allowPrivilegeEscalation false olmadığında süreç setuid ikilileriyle ebeveyninden fazla yetki kazanabilir."
+  remediation: "Kapsayıcı securityContext içinde allowPrivilegeEscalation: false ayarlayın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, privilege-escalation]
+  cwe: [CWE-269]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_allow_privilege_escalation
+---
+id: IAC-K8S-003
+category: iac
+info:
+  name: "Kubernetes: runAsNonRoot ayarlanmamış"
+  severity: medium
+  description: "Kapsayıcının root olmayan kullanıcıyla çalışması zorunlu kılınmamış (runAsNonRoot: true veya sıfırdan büyük runAsUser yok)."
+  remediation: "Pod veya kapsayıcı securityContext içinde runAsNonRoot: true ve sıfır olmayan bir runAsUser tanımlayın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, least-privilege]
+  cwe: [CWE-250]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_run_as_non_root_missing
+---
+id: IAC-K8S-004
+category: iac
+info:
+  name: "Kubernetes: hostNetwork etkin"
+  severity: high
+  description: "Pod ana makinenin ağ ad alanını paylaşıyor; kapsayıcı ana makine kaynaklarını görebilir ve etkileyebilir."
+  remediation: "Pod spec içinden hostNetwork alanını kaldırın veya false yapın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, host-namespace]
+  cwe: [CWE-668]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_host_network
+---
+id: IAC-K8S-005
+category: iac
+info:
+  name: "Kubernetes: hostPID etkin"
+  severity: high
+  description: "Pod ana makinenin süreç (PID) ad alanını paylaşıyor; kapsayıcı ana makine kaynaklarını görebilir ve etkileyebilir."
+  remediation: "Pod spec içinden hostPID alanını kaldırın veya false yapın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, host-namespace]
+  cwe: [CWE-668]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_host_pid
+---
+id: IAC-K8S-006
+category: iac
+info:
+  name: "Kubernetes: hostIPC etkin"
+  severity: high
+  description: "Pod ana makinenin IPC ad alanını paylaşıyor; kapsayıcı ana makine kaynaklarını görebilir ve etkileyebilir."
+  remediation: "Pod spec içinden hostIPC alanını kaldırın veya false yapın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, host-namespace]
+  cwe: [CWE-668]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_host_ipc
+---
+id: IAC-K8S-007
+category: iac
+info:
+  name: "Kubernetes: hostPath birimi bağlanmış"
+  severity: high
+  description: "hostPath düğümün dosya sistemini pod'a bağlar; kaçış ve veri sızıntısı riski doğurur."
+  remediation: "hostPath yerine emptyDir, PersistentVolumeClaim veya ConfigMap/Secret birimleri kullanın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline"
+    - "https://kubernetes.io/docs/concepts/storage/volumes/#hostpath"
+  tags: [iac, kubernetes, volume]
+  cwe: [CWE-668]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_host_path
+---
+id: IAC-K8S-008
+category: iac
+info:
+  name: "Kubernetes: tehlikeli capability eklenmiş (SYS_ADMIN/ALL)"
+  severity: high
+  description: "CAP_SYS_ADMIN veya ALL eklemek kapsayıcıya fiilen root benzeri çekirdek yetkileri verir."
+  remediation: "Tüm capability'leri düşürün (drop: [ALL]) ve yalnızca gereken minimum yetkiyi ekleyin; SYS_ADMIN/ALL eklemeyin."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+    - "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+  tags: [iac, kubernetes, capabilities]
+  cwe: [CWE-250]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_dangerous_capabilities
+---
+id: IAC-K8S-009
+category: iac
+info:
+  name: "Kubernetes: readOnlyRootFilesystem etkin değil"
+  severity: low
+  description: "Kök dosya sistemi yazılabilir; saldırgan ikili dosya yazıp kalıcılık sağlayabilir."
+  remediation: "securityContext.readOnlyRootFilesystem: true ayarlayın; yazma gerekiyorsa emptyDir bağlayın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+    - "https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+  tags: [iac, kubernetes, hardening]
+  cwe: [CWE-732]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_read_only_root_fs_missing
+---
+id: IAC-K8S-010
+category: iac
+info:
+  name: "Kubernetes: kaynak limitleri (cpu/memory) eksik"
+  severity: low
+  description: "Limit tanımsız kapsayıcı düğüm kaynaklarını tüketerek hizmet reddine yol açabilir."
+  remediation: "resources.limits altında cpu ve memory değerlerini tanımlayın (ve uygun requests ekleyin)."
+  references:
+    - "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, dos, reliability]
+  cwe: [CWE-770]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_resource_limits_missing
+---
+id: IAC-K8S-011
+category: iac
+info:
+  name: "Kubernetes: imaj :latest veya etiketsiz"
+  severity: medium
+  description: "latest/etiketsiz imaj sürümü belirsizdir; beklenmedik (veya ele geçirilmiş) sürümler çekilebilir."
+  remediation: "İmajı sabit sürüm etiketine, tercihen sha256 özetine sabitleyin."
+  references:
+    - "https://kubernetes.io/docs/concepts/containers/images/#image-names"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, supply-chain]
+  cwe: [CWE-1104]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_latest_image
+---
+id: IAC-K8S-012
+category: iac
+info:
+  name: "Kubernetes: default ad alanı kullanımı"
+  severity: low
+  description: "Kaynaklar default ad alanına konuyor ya da ad alanı belirtilmiyor; RBAC ve ağ ilkeleriyle yalıtım zorlaşır."
+  remediation: "İş yükleri için özel ad alanları oluşturun ve metadata.namespace ile açıkça belirtin."
+  references:
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+    - "https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+  tags: [iac, kubernetes, isolation]
+  cwe: [CWE-1188]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_default_namespace
+---
+id: IAC-K8S-013
+category: iac
+info:
+  name: "Kubernetes: Secret içinde düz metin stringData"
+  severity: high
+  description: "Secret nesnesi manifest içinde açık metin değerlerle (stringData) tutuluyor; değerler sürüm kontrolüne sızar."
+  remediation: "Gerçek değerleri depoya koymayın: External Secrets, Sealed Secrets veya SOPS ile şifreleyin; manifestte yalnızca referans tutun."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/secrets-good-practices/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+    - "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+  tags: [iac, kubernetes, secrets]
+  cwe: [CWE-798, CWE-312]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_secret_plain_stringdata
+mask: true
+---
+id: IAC-K8S-014
+category: iac
+info:
+  name: "Kubernetes: Role/ClusterRole joker (*) yetki"
+  severity: high
+  description: "verbs, resources veya apiGroups içinde '*' kullanımı gereğinden geniş yetki verir."
+  remediation: "En az ayrıcalık: yalnızca gereken fiilleri, kaynakları ve API gruplarını açıkça listeleyin."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, rbac]
+  cwe: [CWE-269]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_clusterrole_wildcard
+---
+id: IAC-K8S-015
+category: iac
+info:
+  name: "Kubernetes: cluster-admin rolü bağlanıyor"
+  severity: high
+  description: "(Cluster)RoleBinding cluster-admin rolünü bağlıyor; özneye kümenin tamamı üzerinde sınırsız yetki verilir."
+  remediation: "cluster-admin yerine işin gerektirdiği dar kapsamlı bir Role/ClusterRole tanımlayıp bağlayın."
+  references:
+    - "https://kubernetes.io/docs/concepts/security/rbac-good-practices/"
+    - "https://www.cisecurity.org/benchmark/kubernetes"
+  tags: [iac, kubernetes, rbac]
+  cwe: [CWE-269]
+scope:
+  globs: ["*.yaml", "*.yml"]
+kind: python
+check: k8s_cluster_admin_binding

@@ -1,0 +1,6 @@
+resource "aws_s3_bucket" "b" {
+  bucket = "my-bucket"
+  logging {
+    target_bucket = "logs"
+  }
+}

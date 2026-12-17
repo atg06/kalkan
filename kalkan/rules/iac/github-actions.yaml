@@ -1,0 +1,103 @@
+# OZ-005: IaC kuralları - GitHub Actions (Hadolint / Checkov / Trivy / kube-score yaklaşımı)
+id: IAC-GHA-001
+category: iac
+info:
+  name: "GitHub Actions: pull_request_target ile PR kodu checkout ediliyor"
+  severity: critical
+  description: "pull_request_target iş akışı depo sırlarına erişir; PR'ın head kodunu checkout edip çalıştırmak ('pwn request') sırların çalınmasına yol açar."
+  remediation: "pull_request_target içinde güvenilmeyen PR kodunu checkout etmeyin; pull_request kullanın veya ayrı, yetkisiz bir iş akışında derleyip sonucu artifact ile aktarın."
+  references:
+    - "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/"
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+  tags: [iac, github-actions, ci-cd, pwn-request]
+  cwe: [CWE-94, CWE-829]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_prt_checkout_head
+---
+id: IAC-GHA-002
+category: iac
+info:
+  name: "GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection)"
+  severity: high
+  description: "Issue/PR başlığı, gövdesi, dal adı, commit mesajı gibi saldırgan kontrolündeki değerler doğrudan kabuk betiğine enjekte ediliyor."
+  remediation: "İfadeyi env: ile bir ortam değişkenine atayıp betikte \"$DEGISKEN\" olarak kullanın veya actions/github-script içinde bağlamdan okuyun."
+  references:
+    - "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+  tags: [iac, github-actions, ci-cd, injection]
+  cwe: [CWE-94, CWE-77]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_script_injection
+---
+id: IAC-GHA-003
+category: iac
+info:
+  name: "GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş"
+  severity: medium
+  description: "Etiket/dal ile çağrılan üçüncü taraf action'lar taşınabilir; ele geçirilen bir depo tüm iş akışlarınıza kod enjekte edebilir."
+  remediation: "Üçüncü taraf action'ları tam 40 karakterlik commit SHA'sına sabitleyin (yanına sürümü yorum olarak yazın); Dependabot ile güncel tutun."
+  references:
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+    - "https://slsa.dev/spec/v1.0/threats"
+  tags: [iac, github-actions, supply-chain]
+  cwe: [CWE-829, CWE-1357]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_unpinned_action
+---
+id: IAC-GHA-004
+category: iac
+info:
+  name: "GitHub Actions: permissions: write-all"
+  severity: high
+  description: "GITHUB_TOKEN'a tüm kapsamlarda yazma izni verilir; ele geçirilen bir adım depoyu ve paketleri değiştirebilir."
+  remediation: "permissions altında yalnızca gereken kapsamları (örn. contents: read) verin; varsayılanı read-all/boş tutun."
+  references:
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-permissions"
+    - "https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token"
+  tags: [iac, github-actions, least-privilege]
+  cwe: [CWE-269]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_permissions_write_all
+---
+id: IAC-GHA-005
+category: iac
+info:
+  name: "GitHub Actions: secret echo/yazdır ile kullanılıyor"
+  severity: high
+  description: "Secret'ın bir echo/printf komutunda kullanılması değerin loglara (maskeleme atlatılarak) sızmasına yol açabilir."
+  remediation: "Secret'ı yazdırmayın; yalnızca env: ile ilgili adıma verin ve doğrudan komutun içinde tüketin."
+  references:
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-secrets"
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions"
+  tags: [iac, github-actions, secrets, logging]
+  cwe: [CWE-532]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_echo_secret
+mask: true
+---
+id: IAC-GHA-006
+category: iac
+info:
+  name: "GitHub Actions: açık permissions tanımı yok"
+  severity: low
+  description: "permissions belirtilmediğinde GITHUB_TOKEN depo/organizasyon varsayılanını alır; bu genellikle gereğinden geniştir."
+  remediation: "İş akışının köküne (veya her işe) permissions: {contents: read} gibi en dar izinleri açıkça yazın."
+  references:
+    - "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-permissions"
+    - "https://github.com/ossf/scorecard/blob/main/docs/checks.md#token-permissions"
+  tags: [iac, github-actions, least-privilege]
+  cwe: [CWE-276]
+scope:
+  globs: [".github/workflows/*.yml", ".github/workflows/*.yaml"]
+kind: python
+check: gha_no_permissions

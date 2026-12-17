@@ -1,0 +1,174 @@
+# OZ-005: IaC kuralları - Dockerfile (Hadolint / Checkov / Trivy / kube-score yaklaşımı)
+id: IAC-DOCKER-001
+category: iac
+info:
+  name: "Dockerfile: konteyner root kullanıcısıyla çalışıyor"
+  severity: medium
+  description: "Son aşamada USER talimatı yok ya da USER root/0 olarak ayarlı; konteyner root yetkisiyle çalışır."
+  remediation: "Uygulama için yetkisiz bir kullanıcı oluşturun (RUN useradd -r app) ve son aşamada USER app (veya sayısal UID) tanımlayın."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/develop/develop-images/instructions/#user"
+    - "https://github.com/hadolint/hadolint/wiki/DL3002"
+  tags: [iac, docker, container, least-privilege]
+  cwe: [CWE-250]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_root_user
+---
+id: IAC-DOCKER-002
+category: iac
+info:
+  name: "Dockerfile: temel imaj :latest veya etiketsiz"
+  severity: medium
+  description: "FROM talimatı sürüm etiketi olmadan ya da :latest ile bir imaj kullanıyor; derlemeler tekrarlanabilir değildir."
+  remediation: "Temel imajı belirli bir sürüm etiketine, tercihen sha256 özetine sabitleyin (örn. python:3.12.4-slim@sha256:...)."
+  references:
+    - "https://github.com/hadolint/hadolint/wiki/DL3006"
+    - "https://github.com/hadolint/hadolint/wiki/DL3007"
+    - "https://docs.docker.com/develop/dev-best-practices/"
+  tags: [iac, docker, supply-chain, reproducibility]
+  cwe: [CWE-1104]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_latest_tag
+---
+id: IAC-DOCKER-003
+category: iac
+info:
+  name: "Dockerfile: COPY yerine ADD kullanılıyor"
+  severity: low
+  description: "ADD uzak URL indirebilir ve arşivleri sessizce açar; amaç yalnızca dosya kopyalamaksa COPY güvenlidir."
+  remediation: "Yerel dosyalar için COPY kullanın; uzak içerik gerekiyorsa curl/wget ile indirip sağlama toplamını doğrulayın."
+  references:
+    - "https://github.com/hadolint/hadolint/wiki/DL3020"
+    - "https://docs.docker.com/develop/develop-images/instructions/#add-or-copy"
+  tags: [iac, docker, supply-chain]
+  cwe: [CWE-829]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_add_instead_of_copy
+---
+id: IAC-DOCKER-004
+category: iac
+info:
+  name: "Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh)"
+  severity: high
+  description: "RUN içinde curl/wget çıktısı sh/bash'e yönlendiriliyor; bütünlük doğrulaması olmadan uzak kod çalıştırılır."
+  remediation: "Betiği indirin, sağlama toplamını/imzasını doğrulayın, sonra çalıştırın; mümkünse paket yöneticisini kullanın."
+  references:
+    - "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/"
+    - "https://slsa.dev/spec/v1.0/threats"
+  tags: [iac, docker, supply-chain, rce]
+  cwe: [CWE-494]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_curl_pipe_sh
+---
+id: IAC-DOCKER-005
+category: iac
+info:
+  name: "Dockerfile: apt-get install --no-install-recommends olmadan"
+  severity: low
+  description: "Önerilen paketler de kurulduğundan imaj gereksiz büyür ve saldırı yüzeyi genişler."
+  remediation: "apt-get install komutuna --no-install-recommends ekleyin ve ardından /var/lib/apt/lists dizinini temizleyin."
+  references:
+    - "https://github.com/hadolint/hadolint/wiki/DL3015"
+    - "https://docs.docker.com/develop/develop-images/instructions/#apt-get"
+  tags: [iac, docker, hardening]
+  cwe: [CWE-1357]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_apt_no_recommends
+---
+id: IAC-DOCKER-006
+category: iac
+info:
+  name: "Dockerfile: ENV/ARG içinde açık metin sır"
+  severity: high
+  description: "Parola, token veya anahtar ENV/ARG ile imaja yazılıyor; değer imaj katmanlarında ve geçmişinde kalır."
+  remediation: "Sırları imaja gömmeyin; çalışma zamanında ortam değişkeni/secret yöneticisi, derleme zamanında BuildKit --mount=type=secret kullanın."
+  references:
+    - "https://docs.docker.com/build/building/secrets/"
+    - "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+    - "https://github.com/hadolint/hadolint/wiki/DL3044"
+  tags: [iac, docker, secrets]
+  cwe: [CWE-798, CWE-256]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_secret_in_env
+mask: true
+---
+id: IAC-DOCKER-007
+category: iac
+info:
+  name: "Dockerfile: HEALTHCHECK tanımlı değil"
+  severity: low
+  description: "Konteynerin sağlık durumu izlenemez; bozuk uygulamalar fark edilmeden çalışmaya devam eder."
+  remediation: "HEALTHCHECK CMD ile uygulamanın canlılık denetimini tanımlayın (örn. HEALTHCHECK CMD curl -f http://localhost/health || exit 1)."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/reference/dockerfile/#healthcheck"
+  tags: [iac, docker, reliability]
+  cwe: [CWE-693]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_no_healthcheck
+---
+id: IAC-DOCKER-008
+category: iac
+info:
+  name: "Dockerfile: RUN içinde sudo kullanımı"
+  severity: low
+  description: "İmaj derlemesinde sudo gereksizdir (zaten root'sunuzdur) ve yetki sınırlarını bulanıklaştırır."
+  remediation: "sudo kullanmayın; yetki gerektiren adımları USER root iken yapın, sonra yetkisiz kullanıcıya dönün."
+  references:
+    - "https://github.com/hadolint/hadolint/wiki/DL3004"
+    - "https://www.cisecurity.org/benchmark/docker"
+  tags: [iac, docker, least-privilege]
+  cwe: [CWE-250]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_sudo
+---
+id: IAC-DOCKER-009
+category: iac
+info:
+  name: "Dockerfile: chmod 777 ile herkese açık izinler"
+  severity: medium
+  description: "chmod 777 (veya a+rwx) dosya ve dizinleri herkesin yazabilir yapar; yetki yükseltmeye zemin hazırlar."
+  remediation: "En az ayrıcalık ilkesiyle izinleri daraltın (örn. 750/640) ve sahipliği chown ile uygulama kullanıcısına verin."
+  references:
+    - "https://cwe.mitre.org/data/definitions/732.html"
+    - "https://www.cisecurity.org/benchmark/docker"
+  tags: [iac, docker, permissions]
+  cwe: [CWE-732]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_chmod_777
+---
+id: IAC-DOCKER-010
+category: iac
+info:
+  name: "Dockerfile: SSH portu (22) EXPOSE edilmiş"
+  severity: medium
+  description: "Konteynerde SSH sunucusu çalıştırmak gereksiz saldırı yüzeyi oluşturur ve değişmezlik ilkesini bozar."
+  remediation: "SSH yerine docker exec / kubectl exec kullanın; EXPOSE 22 talimatını ve sshd kurulumunu kaldırın."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/engine/security/"
+  tags: [iac, docker, network]
+  cwe: [CWE-284]
+scope:
+  globs: ["Dockerfile", "Dockerfile.*", "*.dockerfile", "*.Dockerfile", "Containerfile"]
+kind: python
+check: docker_expose_ssh

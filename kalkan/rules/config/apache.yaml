@@ -1,0 +1,38 @@
+# OZ-008: apache yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-APA-001
+id: CFG-APA-001
+category: config
+info:
+  name: "Apache: ServerSignature acik (ServerSignature On)"
+  severity: low
+  description: "ServerSignature On, hata sayfalarina sunucu surumunu ekler ve bilgi sizdirir."
+  remediation: "ServerSignature Off ve ServerTokens Prod ayarlarini yapin."
+  references: ["https://www.cisecurity.org/benchmark/apache_http_server", "https://httpd.apache.org/docs/2.4/misc/security_tips.html"]
+  tags: ["apache", "web-server", "cis"]
+  cwe: ["CWE-200"]
+scope:
+  globs: ["httpd.conf", "apache2.conf", "security.conf", "000-default.conf", "default-ssl.conf", "httpd-*.conf", ".htaccess", "sites-available/*.conf", "conf-available/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*ServerSignature[ \\t]+(?:On|EMail)\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-APA-002
+id: CFG-APA-002
+category: config
+info:
+  name: "Apache: dizin listeleme acik (Options Indexes)"
+  severity: medium
+  description: "Options yonergesinde Indexes var; index dosyasi olmayan dizinlerin icerigi listelenir."
+  remediation: "Options satirindan Indexes'i kaldirin veya '-Indexes' kullanin."
+  references: ["https://www.cisecurity.org/benchmark/apache_http_server", "https://httpd.apache.org/docs/2.4/misc/security_tips.html"]
+  tags: ["apache", "web-server", "cis"]
+  cwe: ["CWE-548"]
+scope:
+  globs: ["httpd.conf", "apache2.conf", "security.conf", "000-default.conf", "default-ssl.conf", "httpd-*.conf", ".htaccess", "sites-available/*.conf", "conf-available/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*Options[ \\t]+[^#\\n]*?(?<![\\w-])\\+?Indexes\\b"]
+    case-insensitive: true

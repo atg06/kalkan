@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: p
+  namespace: prod
+spec:
+  hostNetwork: true
+  containers:
+    - name: c
+      image: nginx:1.27

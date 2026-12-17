@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.6.0",
+  "id": "KALKAN-TEST-0005",
+  "modified": "2024-01-01T00:00:00Z",
+  "published": "2024-01-01T00:00:00Z",
+  "aliases": [],
+  "summary": "Sahte kayit: kalkan/demo-composer 2.0.1 oncesi",
+  "details": "SAHTE ornek kayit: yalnizca KALKAN testleri icin; gercek bir zafiyet degildir.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Packagist",
+        "name": "kalkan/demo-composer"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.0.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://example.invalid/KALKAN-TEST-0005"
+    }
+  ],
+  "database_specific": {
+    "severity": "MODERATE",
+    "fake": true
+  }
+}

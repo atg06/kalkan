@@ -1,0 +1,11 @@
+name: ci
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          set -x
+          echo "token=${{ secrets.DEPLOY_TOKEN }}" >> out.txt

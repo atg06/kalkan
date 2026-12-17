@@ -1,0 +1,1 @@
+mylib @ git+https://example.invalid/org/mylib.git@abc123

@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.6.0",
+  "id": "KALKAN-TEST-0001",
+  "modified": "2024-01-01T00:00:00Z",
+  "published": "2024-01-01T00:00:00Z",
+  "aliases": [],
+  "summary": "Sahte kayit: kalkan-demo-lib 1.4.2 oncesi",
+  "details": "SAHTE ornek kayit: yalnizca KALKAN testleri icin; gercek bir zafiyet degildir.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "kalkan-demo-lib"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.4.2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://example.invalid/KALKAN-TEST-0001"
+    }
+  ],
+  "database_specific": {
+    "severity": "HIGH",
+    "fake": true
+  }
+}

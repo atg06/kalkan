@@ -1,0 +1,4 @@
+services:
+  app:
+    image: registry.example.com/app:1.0.0
+    privileged: true

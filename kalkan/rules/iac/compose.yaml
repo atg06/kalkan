@@ -1,0 +1,103 @@
+# OZ-005: IaC kuralları - docker-compose (Hadolint / Checkov / Trivy / kube-score yaklaşımı)
+id: IAC-COMPOSE-001
+category: iac
+info:
+  name: "docker-compose: privileged servis"
+  severity: critical
+  description: "privileged: true servise ana makine aygıtlarına ve tüm yeteneklere erişim verir."
+  remediation: "privileged kaldırın; gereken yetenek için cap_add ile en dar capability'yi ve devices ile yalnızca gereken aygıtı ekleyin."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities"
+  tags: [iac, docker-compose, container-escape]
+  cwe: [CWE-250]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_privileged
+---
+id: IAC-COMPOSE-002
+category: iac
+info:
+  name: "docker-compose: docker.sock bağlanmış"
+  severity: high
+  description: "/var/run/docker.sock bağlamak konteynerin Docker daemon'ı (dolayısıyla ana makineyi) kontrol etmesini sağlar."
+  remediation: "docker.sock bağlamayın; gerekiyorsa salt-okunur bir socket proxy (örn. docker-socket-proxy) ile sınırlı API izni verin."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers"
+  tags: [iac, docker-compose, docker-socket]
+  cwe: [CWE-668]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_docker_sock
+---
+id: IAC-COMPOSE-003
+category: iac
+info:
+  name: "docker-compose: network_mode host"
+  severity: medium
+  description: "Servis ana makinenin ağ yığınını paylaşır; ağ izolasyonu ve port eşleme korumaları devre dışı kalır."
+  remediation: "network_mode: host yerine özel bir bridge ağı ve gereken portlar için ports eşlemesi kullanın."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/engine/network/drivers/host/"
+  tags: [iac, docker-compose, network]
+  cwe: [CWE-668]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_network_host
+---
+id: IAC-COMPOSE-004
+category: iac
+info:
+  name: "docker-compose: ortamda düz metin parola/sır"
+  severity: high
+  description: "environment altında parola/token/anahtar değeri doğrudan dosyaya yazılmış."
+  remediation: "Değerleri .env (depoya eklenmeyen), Docker secrets veya harici bir secret yöneticisinden okuyun; ${VAR} referansı kullanın."
+  references:
+    - "https://docs.docker.com/compose/how-tos/use-secrets/"
+    - "https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+  tags: [iac, docker-compose, secrets]
+  cwe: [CWE-798, CWE-256]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_plain_password_env
+mask: true
+---
+id: IAC-COMPOSE-005
+category: iac
+info:
+  name: "docker-compose: pid host"
+  severity: high
+  description: "pid: host servisin ana makinedeki tüm süreçleri görmesini ve etkilemesini sağlar."
+  remediation: "pid: host ayarını kaldırın; süreç izleme gerekiyorsa özel yetkilerle ve yalnızca ilgili araca verin."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://docs.docker.com/reference/compose-file/services/#pid"
+  tags: [iac, docker-compose, host-namespace]
+  cwe: [CWE-668]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_pid_host
+---
+id: IAC-COMPOSE-006
+category: iac
+info:
+  name: "docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL)"
+  severity: high
+  description: "SYS_ADMIN veya ALL capability'si kapsayıcıya root benzeri çekirdek yetkileri verir."
+  remediation: "cap_drop: [ALL] ile başlayıp yalnızca gereken dar capability'leri ekleyin."
+  references:
+    - "https://www.cisecurity.org/benchmark/docker"
+    - "https://man7.org/linux/man-pages/man7/capabilities.7.html"
+  tags: [iac, docker-compose, capabilities]
+  cwe: [CWE-250]
+scope:
+  globs: ["docker-compose*.yml", "docker-compose*.yaml", "compose*.yml", "compose*.yaml"]
+kind: python
+check: compose_dangerous_cap_add

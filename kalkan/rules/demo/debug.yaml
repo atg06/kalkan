@@ -1,0 +1,16 @@
+# OZ-002 / OZ-003: ornek regex kurali
+id: DEMO-DEBUG-001
+category: demo
+info:
+  name: Hata ayiklama modu acik
+  severity: low
+  description: DEBUG = True ayari uretimde bilgi sizdirabilir.
+  remediation: Uretimde DEBUG degerini False yapin ya da ortam degiskeninden okuyun.
+  references: ["https://cwe.mitre.org/data/definitions/489.html"]
+  tags: [demo, config]
+  cwe: [CWE-489]
+scope:
+  globs: ["*.py", "*.cfg", "*.ini"]
+matchers:
+  - type: regex
+    regex: ['(?i)\bDEBUG\s*=\s*True\b']

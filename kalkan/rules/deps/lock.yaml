@@ -1,0 +1,16 @@
+# OZ-006
+id: DEP-LOCK-001
+category: deps
+info:
+  name: package.json icin kilit dosyasi yok
+  severity: low
+  description: package.json bagimlilik tanimliyor ama yaninda package-lock.json, yarn.lock veya pnpm-lock.yaml yok.
+  remediation: "'npm install' / 'yarn' / 'pnpm install' ile kilit dosyasi uretip depoya ekleyin."
+  references: [https://docs.npmjs.com/cli/configuring-npm/package-lock-json]
+  tags: [supply-chain, reproducibility]
+  cwe: [CWE-1357]
+scope:
+  globs: ["package.json"]
+  exclude: ["**/node_modules/**"]
+kind: python
+check: deps_lock

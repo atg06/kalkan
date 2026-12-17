@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.6.0",
+  "id": "KALKAN-TEST-0003",
+  "modified": "2024-01-01T00:00:00Z",
+  "published": "2024-01-01T00:00:00Z",
+  "aliases": [],
+  "summary": "Sahte kayit: demo-go 1.2.0 oncesi",
+  "details": "SAHTE ornek kayit: yalnizca KALKAN testleri icin; gercek bir zafiyet degildir.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "Go",
+        "name": "example.invalid/kalkan/demo-go"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "1.2.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://example.invalid/KALKAN-TEST-0003"
+    }
+  ],
+  "database_specific": {
+    "severity": "LOW",
+    "fake": true
+  }
+}

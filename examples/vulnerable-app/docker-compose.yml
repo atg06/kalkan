@@ -1,0 +1,19 @@
+# SAHTE demo
+services:
+  web:
+    image: demo/web:latest
+    privileged: true
+    network_mode: host
+    ports:
+      - "0.0.0.0:8000:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /:/host
+    environment:
+      - DB_PASSWORD=hunter2hunter2
+    cap_add:
+      - SYS_ADMIN
+  db:
+    image: postgres
+    ports:
+      - "5432:5432"

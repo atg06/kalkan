@@ -1,0 +1,22 @@
+# OZ-008: cors yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-CORS-001
+id: CFG-CORS-001
+category: config
+info:
+  name: "CORS: joker origin (*) ile credentials birlikte"
+  severity: high
+  description: "Ayni dosyada Access-Control-Allow-Origin '*' ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir)."
+  remediation: "Origin icin acik bir izin listesi kullanin (ornek: https://app.ornek.com) ve joker origin ile credentials'i birlikte kullanmayin."
+  references: ["https://developer.mozilla.org/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards", "https://cwe.mitre.org/data/definitions/942.html", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["cors", "web"]
+  cwe: ["CWE-942", "CWE-346"]
+scope:
+  globs: ["*.js", "*.mjs", "*.cjs", "*.ts", "*.py", "*.java", "*.php", "*.go", "*.conf", ".htaccess"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["Access-Control-Allow-Origin[\"']?[ \\t]*[:,=]?[ \\t]*[\"']?\\*", "\\borigins?[ \\t]*[:=][ \\t]*[\"']\\*[\"']"]
+    case-insensitive: true
+  - type: regex
+    regex: ["Access-Control-Allow-Credentials[\"']?[ \\t]*[:,=]?[ \\t]*[\"']?true", "\\b(?:credentials|supports_credentials|allowCredentials)[ \\t]*[:=][ \\t]*(?:true|True)\\b"]
+    case-insensitive: true

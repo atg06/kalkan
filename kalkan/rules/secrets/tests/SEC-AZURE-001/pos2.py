@@ -1,0 +1,1 @@
+conn = "DefaultEndpointsProtocol=https;AccountName=other;Acc<~>oun<~>tKey=M4hGCmRgLlm3<~>I6IGX19/Ri9+qvh4R<~>JNgHJ1KJgRNdZPkGO<~>HYZNPADI5K9Rjx3Yn<~>uCBl2bbI7di82UHuI<~>G1E+Sq==;EndpointSuffix=core.windows.net"

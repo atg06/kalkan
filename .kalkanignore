@@ -1,0 +1,5 @@
+# Proje kokunde `kalkan scan .` calistirilirken ornek/demo agaci taranmasin.
+# (examples/vulnerable-app kendi testinde ve dogrudan yoluyla taranir.)
+examples/
+# Test dosyalari bilerek sahte sir / DEBUG=True ornekleri icerir (kural fixture'lari zaten varsayilan haric).
+tests/

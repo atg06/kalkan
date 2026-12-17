@@ -1,0 +1,15 @@
+# OZ-006: yerel OSV advisory eslesmesi
+id: DEP-VULN-001
+category: deps
+info:
+  name: Bilinen zafiyetli bagimlilik
+  severity: high   # gercek siddet advisory kaydindan gelir
+  description: Bagimlilik, yerel advisory veritabaninda (OSV) etkilenen surum araligina giriyor.
+  remediation: Bulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.
+  references: [https://ossf.github.io/osv-schema/]
+  tags: [supply-chain, sca, osv]
+  cwe: [CWE-1395]
+scope:
+  globs: ["*requirements*.txt", "requirements/*.txt", "poetry.lock", "Pipfile.lock", "package-lock.json", "npm-shrinkwrap.json", "yarn.lock", "pnpm-lock.yaml", "go.mod", "go.sum", "Cargo.lock", "composer.lock", "Gemfile.lock"]
+kind: python
+check: deps_vuln

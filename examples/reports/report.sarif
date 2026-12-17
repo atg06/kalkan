@@ -1,0 +1,4372 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "KALKAN",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/atg06/kalkan",
+          "rules": [
+            {
+              "id": "CFG-ENV-001",
+              "name": "EnvDosyasiRepoKokunde",
+              "shortDescription": {
+                "text": ".env dosyasi repo kokunde"
+              },
+              "fullDescription": {
+                "text": "Depo kokunde .env (veya .env.production vb.) dosyasi bulunuyor; gizli bilgiler sürüm kontrolune veya imaja sizabilir."
+              },
+              "help": {
+                "text": "Dosyayi .gitignore'a ekleyin, depodan kaldirin (git rm --cached) ve sizmis olabilecek sirlari yenileyin; ornek degerler icin .env.example kullanin.",
+                "markdown": "**.env dosyasi repo kokunde**\n\nDepo kokunde .env (veya .env.production vb.) dosyasi bulunuyor; gizli bilgiler sürüm kontrolune veya imaja sizabilir.\n\n### Duzeltme\nDosyayi .gitignore'a ekleyin, depodan kaldirin (git rm --cached) ve sizmis olabilecek sirlari yenileyin; ornek degerler icin .env.example kullanin.\n\n### Referanslar\n- https://12factor.net/config\n- https://cwe.mitre.org/data/definitions/540.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "env",
+                  "secrets",
+                  "git",
+                  "CWE-540",
+                  "CWE-312"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://12factor.net/config"
+            },
+            {
+              "id": "SEC-AWS-001",
+              "name": "AWSEriImAnahtarKimliIAKIAASIA",
+              "shortDescription": {
+                "text": "AWS erişim anahtarı kimliği (AKIA/ASIA)"
+              },
+              "fullDescription": {
+                "text": "AWS IAM erişim anahtarı kimliği kaynak kodda bulundu. Gizli anahtarla birlikte sızarsa hesap ele geçirilebilir."
+              },
+              "help": {
+                "text": "IAM konsolundan ilgili erişim anahtarını devre dışı bırakıp silin ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**AWS erişim anahtarı kimliği (AKIA/ASIA)**\n\nAWS IAM erişim anahtarı kimliği kaynak kodda bulundu. Gizli anahtarla birlikte sızarsa hesap ele geçirilebilir.\n\n### Duzeltme\nIAM konsolundan ilgili erişim anahtarını devre dışı bırakıp silin ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "aws",
+                  "cloud",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html"
+            },
+            {
+              "id": "SEC-GITHUB-001",
+              "name": "GitHubKiIselEriImBelirteciGhp",
+              "shortDescription": {
+                "text": "GitHub kişisel erişim belirteci (ghp_)"
+              },
+              "fullDescription": {
+                "text": "GitHub kimlik doğrulama belirteci bulundu; depo ve organizasyon verilerine yetkili erişim sağlayabilir."
+              },
+              "help": {
+                "text": "Belirteci GitHub > Settings > Developer settings bölümünden iptal edin (revoke) ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**GitHub kişisel erişim belirteci (ghp_)**\n\nGitHub kimlik doğrulama belirteci bulundu; depo ve organizasyon verilerine yetkili erişim sağlayabilir.\n\n### Duzeltme\nBelirteci GitHub > Settings > Developer settings bölümünden iptal edin (revoke) ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://docs.github.com/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "github",
+                  "vcs",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.github.com/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation"
+            },
+            {
+              "id": "SEC-STRIPE-001",
+              "name": "StripeCanlGizliAnahtarSkLive",
+              "shortDescription": {
+                "text": "Stripe canlı gizli anahtar (sk_live_)"
+              },
+              "fullDescription": {
+                "text": "Stripe gizli/kısıtlı API anahtarı bulundu; ödeme verilerine ve işlemlere erişim sağlar."
+              },
+              "help": {
+                "text": "Anahtarı Stripe Dashboard > Developers > API keys bölümünden 'Roll key' ile hemen yenileyin ve son işlemleri inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**Stripe canlı gizli anahtar (sk_live_)**\n\nStripe gizli/kısıtlı API anahtarı bulundu; ödeme verilerine ve işlemlere erişim sağlar.\n\n### Duzeltme\nAnahtarı Stripe Dashboard > Developers > API keys bölümünden 'Roll key' ile hemen yenileyin ve son işlemleri inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://docs.stripe.com/keys\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "stripe",
+                  "payment",
+                  "CWE-798"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.stripe.com/keys"
+            },
+            {
+              "id": "SEC-SLACK-001",
+              "name": "SlackAPIBelirteciXoxbXoxpXoxa",
+              "shortDescription": {
+                "text": "Slack API belirteci (xoxb/xoxp/xoxa)"
+              },
+              "fullDescription": {
+                "text": "Slack bot/kullanıcı belirteci bulundu; çalışma alanı mesajlarına ve kanallara erişim sağlayabilir."
+              },
+              "help": {
+                "text": "Belirteci Slack uygulama yönetiminden (OAuth & Permissions) yeniden oluşturup eskisini iptal edin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**Slack API belirteci (xoxb/xoxp/xoxa)**\n\nSlack bot/kullanıcı belirteci bulundu; çalışma alanı mesajlarına ve kanallara erişim sağlayabilir.\n\n### Duzeltme\nBelirteci Slack uygulama yönetiminden (OAuth & Permissions) yeniden oluşturup eskisini iptal edin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://api.slack.com/authentication/token-types\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "slack",
+                  "chat",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://api.slack.com/authentication/token-types"
+            },
+            {
+              "id": "SEC-SENDGRID-001",
+              "name": "SendGridAPIAnahtarSG",
+              "shortDescription": {
+                "text": "SendGrid API anahtarı (SG.)"
+              },
+              "fullDescription": {
+                "text": "SendGrid API anahtarı bulundu; hesap adına e-posta gönderimine izin verir (kimlik avı riski)."
+              },
+              "help": {
+                "text": "Anahtarı SendGrid > Settings > API Keys bölümünden silip yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**SendGrid API anahtarı (SG.)**\n\nSendGrid API anahtarı bulundu; hesap adına e-posta gönderimine izin verir (kimlik avı riski).\n\n### Duzeltme\nAnahtarı SendGrid > Settings > API Keys bölümünden silip yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://docs.sendgrid.com/ui/account-and-settings/api-keys\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "sendgrid",
+                  "saas",
+                  "email",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.sendgrid.com/ui/account-and-settings/api-keys"
+            },
+            {
+              "id": "SEC-OPENAI-001",
+              "name": "OpenAIAPIAnahtarSk",
+              "shortDescription": {
+                "text": "OpenAI API anahtarı (sk-)"
+              },
+              "fullDescription": {
+                "text": "OpenAI API anahtarı bulundu; faturalandırılan model çağrılarının kötüye kullanımına yol açar."
+              },
+              "help": {
+                "text": "Anahtarı platform.openai.com > API keys bölümünden silip yenisini oluşturun ve kullanım kayıtlarını inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**OpenAI API anahtarı (sk-)**\n\nOpenAI API anahtarı bulundu; faturalandırılan model çağrılarının kötüye kullanımına yol açar.\n\n### Duzeltme\nAnahtarı platform.openai.com > API keys bölümünden silip yenisini oluşturun ve kullanım kayıtlarını inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://platform.openai.com/docs/api-reference/authentication\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "openai",
+                  "ai",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://platform.openai.com/docs/api-reference/authentication"
+            },
+            {
+              "id": "SEC-DB-001",
+              "name": "PostgreSQLBaLantDizesindeParola",
+              "shortDescription": {
+                "text": "PostgreSQL bağlantı dizesinde parola"
+              },
+              "fullDescription": {
+                "text": "PostgreSQL bağlantı dizesinde açık metin parola bulundu; veritabanı/servis erişimi sızabilir."
+              },
+              "help": {
+                "text": "Parolayı hemen değiştirin ve bağlantı bilgisini ortam değişkeninden ya da gizli yönetim servisinden oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**PostgreSQL bağlantı dizesinde parola**\n\nPostgreSQL bağlantı dizesinde açık metin parola bulundu; veritabanı/servis erişimi sızabilir.\n\n### Duzeltme\nParolayı hemen değiştirin ve bağlantı bilgisini ortam değişkeninden ya da gizli yönetim servisinden oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "database",
+                  "postgresql",
+                  "CWE-798"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING"
+            },
+            {
+              "id": "IAC-GHA-004",
+              "name": "GitHubActionsPermissionsWriteAll",
+              "shortDescription": {
+                "text": "GitHub Actions: permissions: write-all"
+              },
+              "fullDescription": {
+                "text": "permissions: write-all GITHUB_TOKEN'a tum yazma yetkilerini verir."
+              },
+              "help": {
+                "text": "permissions altında yalnızca gereken kapsamları (örn. contents: read) verin; varsayılanı read-all/boş tutun.",
+                "markdown": "**GitHub Actions: permissions: write-all**\n\npermissions: write-all GITHUB_TOKEN'a tum yazma yetkilerini verir.\n\n### Duzeltme\npermissions altında yalnızca gereken kapsamları (örn. contents: read) verin; varsayılanı read-all/boş tutun.\n\n### Referanslar\n- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-permissions\n- https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "github-actions",
+                  "least-privilege",
+                  "CWE-269"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-permissions"
+            },
+            {
+              "id": "IAC-GHA-001",
+              "name": "GitHubActionsPullRequestTargetIlePRKoduCheckoutEdiliyor",
+              "shortDescription": {
+                "text": "GitHub Actions: pull_request_target ile PR kodu checkout ediliyor"
+              },
+              "fullDescription": {
+                "text": "pull_request_target tetikleyicisinde PR'in (guvenilmeyen) kodu checkout ediliyor."
+              },
+              "help": {
+                "text": "pull_request_target içinde güvenilmeyen PR kodunu checkout etmeyin; pull_request kullanın veya ayrı, yetkisiz bir iş akışında derleyip sonucu artifact ile aktarın.",
+                "markdown": "**GitHub Actions: pull_request_target ile PR kodu checkout ediliyor**\n\npull_request_target tetikleyicisinde PR'in (guvenilmeyen) kodu checkout ediliyor.\n\n### Duzeltme\npull_request_target içinde güvenilmeyen PR kodunu checkout etmeyin; pull_request kullanın veya ayrı, yetkisiz bir iş akışında derleyip sonucu artifact ile aktarın.\n\n### Referanslar\n- https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/\n- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "github-actions",
+                  "ci-cd",
+                  "pwn-request",
+                  "CWE-94",
+                  "CWE-829"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/"
+            },
+            {
+              "id": "IAC-GHA-003",
+              "name": "GitHubActionsNcTarafActionCommitSHAIleSabitlenmemi",
+              "shortDescription": {
+                "text": "GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş"
+              },
+              "fullDescription": {
+                "text": "Ucuncu taraf action 'some-org/deploy-action@main' commit SHA ile sabitlenmemis."
+              },
+              "help": {
+                "text": "Üçüncü taraf action'ları tam 40 karakterlik commit SHA'sına sabitleyin (yanına sürümü yorum olarak yazın); Dependabot ile güncel tutun.",
+                "markdown": "**GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş**\n\nUcuncu taraf action 'some-org/deploy-action@main' commit SHA ile sabitlenmemis.\n\n### Duzeltme\nÜçüncü taraf action'ları tam 40 karakterlik commit SHA'sına sabitleyin (yanına sürümü yorum olarak yazın); Dependabot ile güncel tutun.\n\n### Referanslar\n- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions\n- https://slsa.dev/spec/v1.0/threats"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "github-actions",
+                  "supply-chain",
+                  "CWE-829",
+                  "CWE-1357"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions"
+            },
+            {
+              "id": "IAC-GHA-002",
+              "name": "GitHubActionsRunIIndeGVenilmeyenGithubEventIfadesiScriptInjection",
+              "shortDescription": {
+                "text": "GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection)"
+              },
+              "fullDescription": {
+                "text": "Guvenilmeyen github.event.* ifadesi dogrudan betige enjekte ediliyor (script injection); env uzerinden gecirin."
+              },
+              "help": {
+                "text": "İfadeyi env: ile bir ortam değişkenine atayıp betikte \"$DEGISKEN\" olarak kullanın veya actions/github-script içinde bağlamdan okuyun.",
+                "markdown": "**GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection)**\n\nGuvenilmeyen github.event.* ifadesi dogrudan betige enjekte ediliyor (script injection); env uzerinden gecirin.\n\n### Duzeltme\nİfadeyi env: ile bir ortam değişkenine atayıp betikte \"$DEGISKEN\" olarak kullanın veya actions/github-script içinde bağlamdan okuyun.\n\n### Referanslar\n- https://securitylab.github.com/resources/github-actions-untrusted-input/\n- https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "github-actions",
+                  "ci-cd",
+                  "injection",
+                  "CWE-94",
+                  "CWE-77"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://securitylab.github.com/resources/github-actions-untrusted-input/"
+            },
+            {
+              "id": "IAC-DOCKER-001",
+              "name": "DockerfileKonteynerRootKullanCSYlaAlYor",
+              "shortDescription": {
+                "text": "Dockerfile: konteyner root kullanıcısıyla çalışıyor"
+              },
+              "fullDescription": {
+                "text": "USER talimati yok: konteyner varsayilan olarak root calisir."
+              },
+              "help": {
+                "text": "Uygulama için yetkisiz bir kullanıcı oluşturun (RUN useradd -r app) ve son aşamada USER app (veya sayısal UID) tanımlayın.",
+                "markdown": "**Dockerfile: konteyner root kullanıcısıyla çalışıyor**\n\nUSER talimati yok: konteyner varsayilan olarak root calisir.\n\n### Duzeltme\nUygulama için yetkisiz bir kullanıcı oluşturun (RUN useradd -r app) ve son aşamada USER app (veya sayısal UID) tanımlayın.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://docs.docker.com/develop/develop-images/instructions/#user\n- https://github.com/hadolint/hadolint/wiki/DL3002"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "container",
+                  "least-privilege",
+                  "CWE-250"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-DOCKER-002",
+              "name": "DockerfileTemelImajLatestVeyaEtiketsiz",
+              "shortDescription": {
+                "text": "Dockerfile: temel imaj :latest veya etiketsiz"
+              },
+              "fullDescription": {
+                "text": "'python:latest' imaji :latest etiketi ile kullaniliyor."
+              },
+              "help": {
+                "text": "Temel imajı belirli bir sürüm etiketine, tercihen sha256 özetine sabitleyin (örn. python:3.12.4-slim@sha256:...).",
+                "markdown": "**Dockerfile: temel imaj :latest veya etiketsiz**\n\n'python:latest' imaji :latest etiketi ile kullaniliyor.\n\n### Duzeltme\nTemel imajı belirli bir sürüm etiketine, tercihen sha256 özetine sabitleyin (örn. python:3.12.4-slim@sha256:...).\n\n### Referanslar\n- https://github.com/hadolint/hadolint/wiki/DL3006\n- https://github.com/hadolint/hadolint/wiki/DL3007\n- https://docs.docker.com/develop/dev-best-practices/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "supply-chain",
+                  "reproducibility",
+                  "CWE-1104"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://github.com/hadolint/hadolint/wiki/DL3006"
+            },
+            {
+              "id": "IAC-DOCKER-007",
+              "name": "DockerfileHEALTHCHECKTanMlDeIl",
+              "shortDescription": {
+                "text": "Dockerfile: HEALTHCHECK tanımlı değil"
+              },
+              "fullDescription": {
+                "text": "HEALTHCHECK talimati tanimli degil."
+              },
+              "help": {
+                "text": "HEALTHCHECK CMD ile uygulamanın canlılık denetimini tanımlayın (örn. HEALTHCHECK CMD curl -f http://localhost/health || exit 1).",
+                "markdown": "**Dockerfile: HEALTHCHECK tanımlı değil**\n\nHEALTHCHECK talimati tanimli degil.\n\n### Duzeltme\nHEALTHCHECK CMD ile uygulamanın canlılık denetimini tanımlayın (örn. HEALTHCHECK CMD curl -f http://localhost/health || exit 1).\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://docs.docker.com/reference/dockerfile/#healthcheck"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "reliability",
+                  "CWE-693"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-DOCKER-006",
+              "name": "DockerfileENVARGIIndeAKMetinSR",
+              "shortDescription": {
+                "text": "Dockerfile: ENV/ARG içinde açık metin sır"
+              },
+              "fullDescription": {
+                "text": "ARG API_TOKEN icinde acik metin sir var (imaj katmanlarinda kalir)."
+              },
+              "help": {
+                "text": "Sırları imaja gömmeyin; çalışma zamanında ortam değişkeni/secret yöneticisi, derleme zamanında BuildKit --mount=type=secret kullanın.",
+                "markdown": "**Dockerfile: ENV/ARG içinde açık metin sır**\n\nARG API_TOKEN icinde acik metin sir var (imaj katmanlarinda kalir).\n\n### Duzeltme\nSırları imaja gömmeyin; çalışma zamanında ortam değişkeni/secret yöneticisi, derleme zamanında BuildKit --mount=type=secret kullanın.\n\n### Referanslar\n- https://docs.docker.com/build/building/secrets/\n- https://owasp.org/Top10/A02_2021-Cryptographic_Failures/\n- https://github.com/hadolint/hadolint/wiki/DL3044"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "secrets",
+                  "CWE-798",
+                  "CWE-256"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.docker.com/build/building/secrets/"
+            },
+            {
+              "id": "IAC-DOCKER-003",
+              "name": "DockerfileCOPYYerineADDKullanLYor",
+              "shortDescription": {
+                "text": "Dockerfile: COPY yerine ADD kullanılıyor"
+              },
+              "fullDescription": {
+                "text": "ADD yerine COPY kullanin (ADD uzak URL indirir / otomatik acar)."
+              },
+              "help": {
+                "text": "Yerel dosyalar için COPY kullanın; uzak içerik gerekiyorsa curl/wget ile indirip sağlama toplamını doğrulayın.",
+                "markdown": "**Dockerfile: COPY yerine ADD kullanılıyor**\n\nADD yerine COPY kullanin (ADD uzak URL indirir / otomatik acar).\n\n### Duzeltme\nYerel dosyalar için COPY kullanın; uzak içerik gerekiyorsa curl/wget ile indirip sağlama toplamını doğrulayın.\n\n### Referanslar\n- https://github.com/hadolint/hadolint/wiki/DL3020\n- https://docs.docker.com/develop/develop-images/instructions/#add-or-copy"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "supply-chain",
+                  "CWE-829"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://github.com/hadolint/hadolint/wiki/DL3020"
+            },
+            {
+              "id": "IAC-DOCKER-005",
+              "name": "DockerfileAptGetInstallNoInstallRecommendsOlmadan",
+              "shortDescription": {
+                "text": "Dockerfile: apt-get install --no-install-recommends olmadan"
+              },
+              "fullDescription": {
+                "text": "apt-get install --no-install-recommends olmadan calisiyor."
+              },
+              "help": {
+                "text": "apt-get install komutuna --no-install-recommends ekleyin ve ardından /var/lib/apt/lists dizinini temizleyin.",
+                "markdown": "**Dockerfile: apt-get install --no-install-recommends olmadan**\n\napt-get install --no-install-recommends olmadan calisiyor.\n\n### Duzeltme\napt-get install komutuna --no-install-recommends ekleyin ve ardından /var/lib/apt/lists dizinini temizleyin.\n\n### Referanslar\n- https://github.com/hadolint/hadolint/wiki/DL3015\n- https://docs.docker.com/develop/develop-images/instructions/#apt-get"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "hardening",
+                  "CWE-1357"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://github.com/hadolint/hadolint/wiki/DL3015"
+            },
+            {
+              "id": "IAC-DOCKER-004",
+              "name": "DockerfileUzakBetikIndirilipDoRudanKabuktaAlTRLYorCurlSh",
+              "shortDescription": {
+                "text": "Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh)"
+              },
+              "fullDescription": {
+                "text": "Uzak betik indirilip dogrudan kabukta calistiriliyor (curl | sh)."
+              },
+              "help": {
+                "text": "Betiği indirin, sağlama toplamını/imzasını doğrulayın, sonra çalıştırın; mümkünse paket yöneticisini kullanın.",
+                "markdown": "**Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh)**\n\nUzak betik indirilip dogrudan kabukta calistiriliyor (curl | sh).\n\n### Duzeltme\nBetiği indirin, sağlama toplamını/imzasını doğrulayın, sonra çalıştırın; mümkünse paket yöneticisini kullanın.\n\n### Referanslar\n- https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/\n- https://slsa.dev/spec/v1.0/threats"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "supply-chain",
+                  "rce",
+                  "CWE-494"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/"
+            },
+            {
+              "id": "IAC-DOCKER-010",
+              "name": "DockerfileSSHPortu22EXPOSEEdilmi",
+              "shortDescription": {
+                "text": "Dockerfile: SSH portu (22) EXPOSE edilmiş"
+              },
+              "fullDescription": {
+                "text": "SSH portu (22) disariya aciliyor."
+              },
+              "help": {
+                "text": "SSH yerine docker exec / kubectl exec kullanın; EXPOSE 22 talimatını ve sshd kurulumunu kaldırın.",
+                "markdown": "**Dockerfile: SSH portu (22) EXPOSE edilmiş**\n\nSSH portu (22) disariya aciliyor.\n\n### Duzeltme\nSSH yerine docker exec / kubectl exec kullanın; EXPOSE 22 talimatını ve sshd kurulumunu kaldırın.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://docs.docker.com/engine/security/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker",
+                  "network",
+                  "CWE-284"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "CFG-FLK-001",
+              "name": "FlaskAppRunDebugTrue",
+              "shortDescription": {
+                "text": "Flask: app.run(debug=True)"
+              },
+              "fullDescription": {
+                "text": "Flask uygulamasi debug=True ile calistiriliyor; Werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir."
+              },
+              "help": {
+                "text": "Uretimde debug=False kullanin ve uygulamayi gunicorn/uwsgi gibi bir WSGI sunucusu ile calistirin.",
+                "markdown": "**Flask: app.run(debug=True)**\n\nFlask uygulamasi debug=True ile calistiriliyor; Werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir.\n\n### Duzeltme\nUretimde debug=False kullanin ve uygulamayi gunicorn/uwsgi gibi bir WSGI sunucusu ile calistirin.\n\n### Referanslar\n- https://flask.palletsprojects.com/en/stable/debugging/\n- https://owasp.org/www-project-application-security-verification-standard/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "flask",
+                  "python",
+                  "debug",
+                  "CWE-489",
+                  "CWE-94"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://flask.palletsprojects.com/en/stable/debugging/"
+            },
+            {
+              "id": "DEMO-DEBUG-001",
+              "name": "HataAyiklamaModuAcik",
+              "shortDescription": {
+                "text": "Hata ayiklama modu acik"
+              },
+              "fullDescription": {
+                "text": "DEBUG = True ayari uretimde bilgi sizdirabilir."
+              },
+              "help": {
+                "text": "Uretimde DEBUG degerini False yapin ya da ortam degiskeninden okuyun.",
+                "markdown": "**Hata ayiklama modu acik**\n\nDEBUG = True ayari uretimde bilgi sizdirabilir.\n\n### Duzeltme\nUretimde DEBUG degerini False yapin ya da ortam degiskeninden okuyun.\n\n### Referanslar\n- https://cwe.mitre.org/data/definitions/489.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "demo",
+                  "config",
+                  "CWE-489"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/489.html"
+            },
+            {
+              "id": "CFG-SPR-001",
+              "name": "SpringBootTumActuatorUcNoktalariAcikProperties",
+              "shortDescription": {
+                "text": "Spring Boot: tum actuator uc noktalari acik (properties)"
+              },
+              "fullDescription": {
+                "text": "management.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar."
+              },
+              "help": {
+                "text": "Yalniz gerekli uc noktalari listeleyin (include=health,info) ve actuator'u Spring Security ile koruyun.",
+                "markdown": "**Spring Boot: tum actuator uc noktalari acik (properties)**\n\nmanagement.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar.\n\n### Duzeltme\nYalniz gerekli uc noktalari listeleyin (include=health,info) ve actuator'u Spring Security ile koruyun.\n\n### Referanslar\n- https://docs.spring.io/spring-boot/reference/actuator/endpoints.html\n- https://owasp.org/www-project-application-security-verification-standard/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "spring",
+                  "java",
+                  "actuator",
+                  "CWE-200",
+                  "CWE-284"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.spring.io/spring-boot/reference/actuator/endpoints.html"
+            },
+            {
+              "id": "SEC-KEY-001",
+              "name": "RSAPKCS8DSAZelAnahtar",
+              "shortDescription": {
+                "text": "RSA/PKCS#8/DSA özel anahtarı"
+              },
+              "fullDescription": {
+                "text": "Açık metin özel anahtar bloğu (RSA PRIVATE KEY) bulundu; sahibini taklit etmeye ve şifreli verileri çözmeye yarar."
+              },
+              "help": {
+                "text": "Anahtar çiftini hemen yenileyin, eski ortak anahtarı tüm sistemlerden (authorized_keys, sertifika, CA) kaldırın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**RSA/PKCS#8/DSA özel anahtarı**\n\nAçık metin özel anahtar bloğu (RSA PRIVATE KEY) bulundu; sahibini taklit etmeye ve şifreli verileri çözmeye yarar.\n\n### Duzeltme\nAnahtar çiftini hemen yenileyin, eski ortak anahtarı tüm sistemlerden (authorized_keys, sertifika, CA) kaldırın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://cwe.mitre.org/data/definitions/321.html\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "private-key",
+                  "rsa",
+                  "CWE-798"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/321.html"
+            },
+            {
+              "id": "SEC-GEN-001",
+              "name": "SabitKodlanmParolaAtamasYKsekEntropi",
+              "shortDescription": {
+                "text": "Sabit kodlanmış parola ataması (yüksek entropi)"
+              },
+              "fullDescription": {
+                "text": "Kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış."
+              },
+              "help": {
+                "text": "Değeri parolayı değiştirerek geçersiz kılın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.",
+                "markdown": "**Sabit kodlanmış parola ataması (yüksek entropi)**\n\nKaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış.\n\n### Duzeltme\nDeğeri parolayı değiştirerek geçersiz kılın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.\n\n### Referanslar\n- https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password\n- https://cwe.mitre.org/data/definitions/798.html\n- https://github.com/gitleaks/gitleaks"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "secrets",
+                  "secret",
+                  "generic",
+                  "password",
+                  "entropy",
+                  "CWE-798"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password"
+            },
+            {
+              "id": "IAC-COMPOSE-001",
+              "name": "DockerComposePrivilegedServis",
+              "shortDescription": {
+                "text": "docker-compose: privileged servis"
+              },
+              "fullDescription": {
+                "text": "Servis 'web': privileged: true (tam ana makine yetkisi)."
+              },
+              "help": {
+                "text": "privileged kaldırın; gereken yetenek için cap_add ile en dar capability'yi ve devices ile yalnızca gereken aygıtı ekleyin.",
+                "markdown": "**docker-compose: privileged servis**\n\nServis 'web': privileged: true (tam ana makine yetkisi).\n\n### Duzeltme\nprivileged kaldırın; gereken yetenek için cap_add ile en dar capability'yi ve devices ile yalnızca gereken aygıtı ekleyin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker-compose",
+                  "container-escape",
+                  "CWE-250"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-COMPOSE-003",
+              "name": "DockerComposeNetworkModeHost",
+              "shortDescription": {
+                "text": "docker-compose: network_mode host"
+              },
+              "fullDescription": {
+                "text": "Servis 'web': network_mode: host (ana makine agi paylasilir)."
+              },
+              "help": {
+                "text": "network_mode: host yerine özel bir bridge ağı ve gereken portlar için ports eşlemesi kullanın.",
+                "markdown": "**docker-compose: network_mode host**\n\nServis 'web': network_mode: host (ana makine agi paylasilir).\n\n### Duzeltme\nnetwork_mode: host yerine özel bir bridge ağı ve gereken portlar için ports eşlemesi kullanın.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://docs.docker.com/engine/network/drivers/host/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker-compose",
+                  "network",
+                  "CWE-668"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-COMPOSE-002",
+              "name": "DockerComposeDockerSockBaLanm",
+              "shortDescription": {
+                "text": "docker-compose: docker.sock bağlanmış"
+              },
+              "fullDescription": {
+                "text": "Servis 'web': docker.sock baglaniyor (konteynerden ana makineye tam kontrol)."
+              },
+              "help": {
+                "text": "docker.sock bağlamayın; gerekiyorsa salt-okunur bir socket proxy (örn. docker-socket-proxy) ile sınırlı API izni verin.",
+                "markdown": "**docker-compose: docker.sock bağlanmış**\n\nServis 'web': docker.sock baglaniyor (konteynerden ana makineye tam kontrol).\n\n### Duzeltme\ndocker.sock bağlamayın; gerekiyorsa salt-okunur bir socket proxy (örn. docker-socket-proxy) ile sınırlı API izni verin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker-compose",
+                  "docker-socket",
+                  "CWE-668"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-COMPOSE-004",
+              "name": "DockerComposeOrtamdaDZMetinParolaSR",
+              "shortDescription": {
+                "text": "docker-compose: ortamda düz metin parola/sır"
+              },
+              "fullDescription": {
+                "text": "Servis 'web': DB_PASSWORD ortam degiskeninde acik metin parola/sir."
+              },
+              "help": {
+                "text": "Değerleri .env (depoya eklenmeyen), Docker secrets veya harici bir secret yöneticisinden okuyun; ${VAR} referansı kullanın.",
+                "markdown": "**docker-compose: ortamda düz metin parola/sır**\n\nServis 'web': DB_PASSWORD ortam degiskeninde acik metin parola/sir.\n\n### Duzeltme\nDeğerleri .env (depoya eklenmeyen), Docker secrets veya harici bir secret yöneticisinden okuyun; ${VAR} referansı kullanın.\n\n### Referanslar\n- https://docs.docker.com/compose/how-tos/use-secrets/\n- https://owasp.org/Top10/A02_2021-Cryptographic_Failures/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker-compose",
+                  "secrets",
+                  "CWE-798",
+                  "CWE-256"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.docker.com/compose/how-tos/use-secrets/"
+            },
+            {
+              "id": "IAC-COMPOSE-006",
+              "name": "DockerComposeTehlikeliCapAddSYSADMINALL",
+              "shortDescription": {
+                "text": "docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL)"
+              },
+              "fullDescription": {
+                "text": "Servis 'web': tehlikeli capability: SYS_ADMIN."
+              },
+              "help": {
+                "text": "cap_drop: [ALL] ile başlayıp yalnızca gereken dar capability'leri ekleyin.",
+                "markdown": "**docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL)**\n\nServis 'web': tehlikeli capability: SYS_ADMIN.\n\n### Duzeltme\ncap_drop: [ALL] ile başlayıp yalnızca gereken dar capability'leri ekleyin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/docker\n- https://man7.org/linux/man-pages/man7/capabilities.7.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "docker-compose",
+                  "capabilities",
+                  "CWE-250"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/docker"
+            },
+            {
+              "id": "IAC-K8S-012",
+              "name": "KubernetesDefaultAdAlanKullanM",
+              "shortDescription": {
+                "text": "Kubernetes: default ad alanı kullanımı"
+              },
+              "fullDescription": {
+                "text": "Deployment 'default' ad alaninda."
+              },
+              "help": {
+                "text": "İş yükleri için özel ad alanları oluşturun ve metadata.namespace ile açıkça belirtin.",
+                "markdown": "**Kubernetes: default ad alanı kullanımı**\n\nDeployment 'default' ad alaninda.\n\n### Duzeltme\nİş yükleri için özel ad alanları oluşturun ve metadata.namespace ile açıkça belirtin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/kubernetes\n- https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "isolation",
+                  "CWE-1188"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/kubernetes"
+            },
+            {
+              "id": "IAC-K8S-004",
+              "name": "KubernetesHostNetworkEtkin",
+              "shortDescription": {
+                "text": "Kubernetes: hostNetwork etkin"
+              },
+              "fullDescription": {
+                "text": "hostNetwork: true - pod ana makinenin ag ad alanini paylasiyor."
+              },
+              "help": {
+                "text": "Pod spec içinden hostNetwork alanını kaldırın veya false yapın.",
+                "markdown": "**Kubernetes: hostNetwork etkin**\n\nhostNetwork: true - pod ana makinenin ag ad alanini paylasiyor.\n\n### Duzeltme\nPod spec içinden hostNetwork alanını kaldırın veya false yapın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "host-namespace",
+                  "CWE-668"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-005",
+              "name": "KubernetesHostPIDEtkin",
+              "shortDescription": {
+                "text": "Kubernetes: hostPID etkin"
+              },
+              "fullDescription": {
+                "text": "hostPID: true - pod ana makinenin surec ad alanini paylasiyor."
+              },
+              "help": {
+                "text": "Pod spec içinden hostPID alanını kaldırın veya false yapın.",
+                "markdown": "**Kubernetes: hostPID etkin**\n\nhostPID: true - pod ana makinenin surec ad alanini paylasiyor.\n\n### Duzeltme\nPod spec içinden hostPID alanını kaldırın veya false yapın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "host-namespace",
+                  "CWE-668"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-010",
+              "name": "KubernetesKaynakLimitleriCpuMemoryEksik",
+              "shortDescription": {
+                "text": "Kubernetes: kaynak limitleri (cpu/memory) eksik"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': kaynak limiti eksik: cpu, memory."
+              },
+              "help": {
+                "text": "resources.limits altında cpu ve memory değerlerini tanımlayın (ve uygun requests ekleyin).",
+                "markdown": "**Kubernetes: kaynak limitleri (cpu/memory) eksik**\n\nKapsayici 'web': kaynak limiti eksik: cpu, memory.\n\n### Duzeltme\nresources.limits altında cpu ve memory değerlerini tanımlayın (ve uygun requests ekleyin).\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "dos",
+                  "reliability",
+                  "CWE-770"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/"
+            },
+            {
+              "id": "IAC-K8S-011",
+              "name": "KubernetesImajLatestVeyaEtiketsiz",
+              "shortDescription": {
+                "text": "Kubernetes: imaj :latest veya etiketsiz"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': 'demo/web:latest' imaji :latest etiketli."
+              },
+              "help": {
+                "text": "İmajı sabit sürüm etiketine, tercihen sha256 özetine sabitleyin.",
+                "markdown": "**Kubernetes: imaj :latest veya etiketsiz**\n\nKapsayici 'web': 'demo/web:latest' imaji :latest etiketli.\n\n### Duzeltme\nİmajı sabit sürüm etiketine, tercihen sha256 özetine sabitleyin.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/containers/images/#image-names\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "supply-chain",
+                  "CWE-1104"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/containers/images/#image-names"
+            },
+            {
+              "id": "IAC-K8S-001",
+              "name": "KubernetesPrivilegedKapsayC",
+              "shortDescription": {
+                "text": "Kubernetes: privileged kapsayıcı"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': privileged: true (tam ana makine yetkisi)."
+              },
+              "help": {
+                "text": "privileged değerini kaldırın veya false yapın; gereken özel yetenek için yalnızca ilgili capability'yi ekleyin.",
+                "markdown": "**Kubernetes: privileged kapsayıcı**\n\nKapsayici 'web': privileged: true (tam ana makine yetkisi).\n\n### Duzeltme\nprivileged değerini kaldırın veya false yapın; gereken özel yetenek için yalnızca ilgili capability'yi ekleyin.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://www.cisecurity.org/benchmark/kubernetes\n- https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "container-escape",
+                  "CWE-250"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-003",
+              "name": "KubernetesRunAsNonRootAyarlanmam",
+              "shortDescription": {
+                "text": "Kubernetes: runAsNonRoot ayarlanmamış"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': runAsNonRoot: true ayarlanmamis (root calisabilir)."
+              },
+              "help": {
+                "text": "Pod veya kapsayıcı securityContext içinde runAsNonRoot: true ve sıfır olmayan bir runAsUser tanımlayın.",
+                "markdown": "**Kubernetes: runAsNonRoot ayarlanmamış**\n\nKapsayici 'web': runAsNonRoot: true ayarlanmamis (root calisabilir).\n\n### Duzeltme\nPod veya kapsayıcı securityContext içinde runAsNonRoot: true ve sıfır olmayan bir runAsUser tanımlayın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "least-privilege",
+                  "CWE-250"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-009",
+              "name": "KubernetesReadOnlyRootFilesystemEtkinDeIl",
+              "shortDescription": {
+                "text": "Kubernetes: readOnlyRootFilesystem etkin değil"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': readOnlyRootFilesystem: true degil."
+              },
+              "help": {
+                "text": "securityContext.readOnlyRootFilesystem: true ayarlayın; yazma gerekiyorsa emptyDir bağlayın.",
+                "markdown": "**Kubernetes: readOnlyRootFilesystem etkin değil**\n\nKapsayici 'web': readOnlyRootFilesystem: true degil.\n\n### Duzeltme\nsecurityContext.readOnlyRootFilesystem: true ayarlayın; yazma gerekiyorsa emptyDir bağlayın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://kubernetes.io/docs/tasks/configure-pod-container/security-context/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "hardening",
+                  "CWE-732"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-002",
+              "name": "KubernetesAllowPrivilegeEscalationKapatLmam",
+              "shortDescription": {
+                "text": "Kubernetes: allowPrivilegeEscalation kapatılmamış"
+              },
+              "fullDescription": {
+                "text": "Kapsayici 'web': allowPrivilegeEscalation false olarak ayarlanmamis."
+              },
+              "help": {
+                "text": "Kapsayıcı securityContext içinde allowPrivilegeEscalation: false ayarlayın.",
+                "markdown": "**Kubernetes: allowPrivilegeEscalation kapatılmamış**\n\nKapsayici 'web': allowPrivilegeEscalation false olarak ayarlanmamis.\n\n### Duzeltme\nKapsayıcı securityContext içinde allowPrivilegeEscalation: false ayarlayın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/\n- https://www.cisecurity.org/benchmark/kubernetes"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "privilege-escalation",
+                  "CWE-269"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/"
+            },
+            {
+              "id": "IAC-K8S-007",
+              "name": "KubernetesHostPathBirimiBaLanm",
+              "shortDescription": {
+                "text": "Kubernetes: hostPath birimi bağlanmış"
+              },
+              "fullDescription": {
+                "text": "hostPath birimi ana makine dizinini baglar: /"
+              },
+              "help": {
+                "text": "hostPath yerine emptyDir, PersistentVolumeClaim veya ConfigMap/Secret birimleri kullanın.",
+                "markdown": "**Kubernetes: hostPath birimi bağlanmış**\n\nhostPath birimi ana makine dizinini baglar: /\n\n### Duzeltme\nhostPath yerine emptyDir, PersistentVolumeClaim veya ConfigMap/Secret birimleri kullanın.\n\n### Referanslar\n- https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline\n- https://kubernetes.io/docs/concepts/storage/volumes/#hostpath"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "kubernetes",
+                  "volume",
+                  "CWE-668"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline"
+            },
+            {
+              "id": "DEMO-TODO-001",
+              "name": "BirakilmisTODOFIXMENotu",
+              "shortDescription": {
+                "text": "Birakilmis TODO/FIXME notu"
+              },
+              "fullDescription": {
+                "text": "Kodda TODO veya FIXME notu birakilmis."
+              },
+              "help": {
+                "text": "Notu gidermek icin is kaydi acin veya duzeltin.",
+                "markdown": "**Birakilmis TODO/FIXME notu**\n\nKodda TODO veya FIXME notu birakilmis.\n\n### Duzeltme\nNotu gidermek icin is kaydi acin veya duzeltin.\n\n### Referanslar\n- https://cwe.mitre.org/data/definitions/546.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "demo",
+                  "hygiene",
+                  "CWE-546"
+                ],
+                "security-severity": "0.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://cwe.mitre.org/data/definitions/546.html"
+            },
+            {
+              "id": "IAC-TF-003",
+              "name": "TerraformS3KovasNdaSunucuTarafIfrelemeYok",
+              "shortDescription": {
+                "text": "Terraform: S3 kovasında sunucu tarafı şifreleme yok"
+              },
+              "fullDescription": {
+                "text": "S3 kovasi icin sunucu tarafi sifreleme yapilandirilmamis."
+              },
+              "help": {
+                "text": "aws_s3_bucket_server_side_encryption_configuration ile SSE-KMS (tercihen) veya SSE-S3 varsayılan şifrelemesi tanımlayın.",
+                "markdown": "**Terraform: S3 kovasında sunucu tarafı şifreleme yok**\n\nS3 kovasi icin sunucu tarafi sifreleme yapilandirilmamis.\n\n### Duzeltme\naws_s3_bucket_server_side_encryption_configuration ile SSE-KMS (tercihen) veya SSE-S3 varsayılan şifrelemesi tanımlayın.\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration\n- https://www.cisecurity.org/benchmark/amazon_web_services"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "s3",
+                  "encryption",
+                  "CWE-311"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration"
+            },
+            {
+              "id": "IAC-TF-011",
+              "name": "TerraformS3EriImGNlLoggingKapal",
+              "shortDescription": {
+                "text": "Terraform: S3 erişim günlüğü (logging) kapalı"
+              },
+              "fullDescription": {
+                "text": "S3 erisim gunlugu (logging) yapilandirilmamis."
+              },
+              "help": {
+                "text": "logging bloğu veya aws_s3_bucket_logging kaynağı ile erişim günlüklerini ayrı bir kovaya yazdırın.",
+                "markdown": "**Terraform: S3 erişim günlüğü (logging) kapalı**\n\nS3 erisim gunlugu (logging) yapilandirilmamis.\n\n### Duzeltme\nlogging bloğu veya aws_s3_bucket_logging kaynağı ile erişim günlüklerini ayrı bir kovaya yazdırın.\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_logging\n- https://www.cisecurity.org/benchmark/amazon_web_services"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "s3",
+                  "logging",
+                  "CWE-778"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_logging"
+            },
+            {
+              "id": "IAC-TF-001",
+              "name": "TerraformS3KovasHerkeseAKACL",
+              "shortDescription": {
+                "text": "Terraform: S3 kovası herkese açık ACL"
+              },
+              "fullDescription": {
+                "text": "S3 ACL 'public-read' kovayi herkese/kimligi dogrulanmis kullanicilara acar."
+              },
+              "help": {
+                "text": "ACL'yi private yapın ve BucketOwnerEnforced ile ACL'leri devre dışı bırakın; erişimi IAM/bucket policy ile verin.",
+                "markdown": "**Terraform: S3 kovası herkese açık ACL**\n\nS3 ACL 'public-read' kovayi herkese/kimligi dogrulanmis kullanicilara acar.\n\n### Duzeltme\nACL'yi private yapın ve BucketOwnerEnforced ile ACL'leri devre dışı bırakın; erişimi IAM/bucket policy ile verin.\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl\n- https://www.cisecurity.org/benchmark/amazon_web_services\n- https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "s3",
+                  "CWE-732",
+                  "CWE-284"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl"
+            },
+            {
+              "id": "IAC-TF-004",
+              "name": "TerraformGVenlikGrubuSSH22Portunu00000AAYor",
+              "shortDescription": {
+                "text": "Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0'a açıyor"
+              },
+              "fullDescription": {
+                "text": "SSH (port 22) tum internete (0.0.0.0/0) acik."
+              },
+              "help": {
+                "text": "cidr_blocks değerini yönetim ağı/VPN CIDR'ına daraltın veya SSM Session Manager gibi portsuz erişim kullanın.",
+                "markdown": "**Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0'a açıyor**\n\nSSH (port 22) tum internete (0.0.0.0/0) acik.\n\n### Duzeltme\ncidr_blocks değerini yönetim ağı/VPN CIDR'ına daraltın veya SSM Session Manager gibi portsuz erişim kullanın.\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group\n- https://www.cisecurity.org/benchmark/amazon_web_services\n- https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "network",
+                  "CWE-284",
+                  "CWE-668"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+            },
+            {
+              "id": "IAC-TF-009",
+              "name": "TerraformIAMPolitikasHerKaynaktaHerEylemeIzinVeriyor",
+              "shortDescription": {
+                "text": "Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*)"
+              },
+              "fullDescription": {
+                "text": "IAM politikasi her kaynakta her eyleme izin veriyor (Action \"*\" + Resource \"*\")."
+              },
+              "help": {
+                "text": "En az ayrıcalık: yalnızca gereken eylemleri ve kaynak ARN'lerini listeleyin; IAM Access Analyzer ile politikayı doğrulayın.",
+                "markdown": "**Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*)**\n\nIAM politikasi her kaynakta her eyleme izin veriyor (Action \"*\" + Resource \"*\").\n\n### Duzeltme\nEn az ayrıcalık: yalnızca gereken eylemleri ve kaynak ARN'lerini listeleyin; IAM Access Analyzer ile politikayı doğrulayın.\n\n### Referanslar\n- https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege\n- https://www.cisecurity.org/benchmark/amazon_web_services\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "iam",
+                  "CWE-269",
+                  "CWE-732"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+            },
+            {
+              "id": "IAC-TF-006",
+              "name": "TerraformRDSRneIInternettenEriIlebilir",
+              "shortDescription": {
+                "text": "Terraform: RDS örneği internetten erişilebilir"
+              },
+              "fullDescription": {
+                "text": "RDS veritabani internetten erisilebilir (publicly_accessible = true)."
+              },
+              "help": {
+                "text": "publicly_accessible = false yapın; veritabanını özel alt ağlarda tutun, erişimi uygulama güvenlik grubuyla sınırlayın.",
+                "markdown": "**Terraform: RDS örneği internetten erişilebilir**\n\nRDS veritabani internetten erisilebilir (publicly_accessible = true).\n\n### Duzeltme\npublicly_accessible = false yapın; veritabanını özel alt ağlarda tutun, erişimi uygulama güvenlik grubuyla sınırlayın.\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance\n- https://www.cisecurity.org/benchmark/amazon_web_services"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "rds",
+                  "CWE-284"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance"
+            },
+            {
+              "id": "IAC-TF-007",
+              "name": "TerraformRDSDepolamaIfrelemesiKapal",
+              "shortDescription": {
+                "text": "Terraform: RDS depolama şifrelemesi kapalı"
+              },
+              "fullDescription": {
+                "text": "RDS depolama sifrelemesi kapali (storage_encrypted != true)."
+              },
+              "help": {
+                "text": "storage_encrypted = true ve gerekiyorsa kms_key_id tanımlayın (mevcut örnekler için şifreli anlık görüntüden yeniden oluşturun).",
+                "markdown": "**Terraform: RDS depolama şifrelemesi kapalı**\n\nRDS depolama sifrelemesi kapali (storage_encrypted != true).\n\n### Duzeltme\nstorage_encrypted = true ve gerekiyorsa kms_key_id tanımlayın (mevcut örnekler için şifreli anlık görüntüden yeniden oluşturun).\n\n### Referanslar\n- https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted\n- https://www.cisecurity.org/benchmark/amazon_web_services"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "iac",
+                  "terraform",
+                  "aws",
+                  "rds",
+                  "encryption",
+                  "CWE-311"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted"
+            },
+            {
+              "id": "CFG-MGO-001",
+              "name": "MongoDBBindIp0000VeAuthorizationEtkinDegil",
+              "shortDescription": {
+                "text": "MongoDB: bindIp 0.0.0.0 ve authorization etkin degil"
+              },
+              "fullDescription": {
+                "text": "mongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur."
+              },
+              "help": {
+                "text": "security.authorization: enabled yapin, yonetici kullanicisi olusturun ve bindIp'i yalniz gerekli adreslerle sinirlayin.",
+                "markdown": "**MongoDB: bindIp 0.0.0.0 ve authorization etkin degil**\n\nmongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur.\n\n### Duzeltme\nsecurity.authorization: enabled yapin, yonetici kullanicisi olusturun ve bindIp'i yalniz gerekli adreslerle sinirlayin.\n\n### Referanslar\n- https://www.mongodb.com/docs/manual/administration/security-checklist/\n- https://www.cisecurity.org/benchmark/mongodb"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "mongodb",
+                  "database",
+                  "CWE-306",
+                  "CWE-284"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.mongodb.com/docs/manual/administration/security-checklist/"
+            },
+            {
+              "id": "CFG-NGX-001",
+              "name": "NginxSurumBilgisiAcigaCikiyorServerTokensOn",
+              "shortDescription": {
+                "text": "nginx: surum bilgisi aciga cikiyor (server_tokens on)"
+              },
+              "fullDescription": {
+                "text": "server_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir."
+              },
+              "help": {
+                "text": "http veya server blogunda 'server_tokens off;' ayarlayin.",
+                "markdown": "**nginx: surum bilgisi aciga cikiyor (server_tokens on)**\n\nserver_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir.\n\n### Duzeltme\nhttp veya server blogunda 'server_tokens off;' ayarlayin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/nginx\n- https://nginx.org/en/docs/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "nginx",
+                  "web-server",
+                  "cis",
+                  "CWE-200"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/nginx"
+            },
+            {
+              "id": "CFG-NGX-003",
+              "name": "NginxDizinListelemeAcikAutoindexOn",
+              "shortDescription": {
+                "text": "nginx: dizin listeleme acik (autoindex on)"
+              },
+              "fullDescription": {
+                "text": "autoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar."
+              },
+              "help": {
+                "text": "autoindex ayarini 'off' yapin (varsayilan) ve yalniz bilincli genel dizinlerde etkinlestirin.",
+                "markdown": "**nginx: dizin listeleme acik (autoindex on)**\n\nautoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar.\n\n### Duzeltme\nautoindex ayarini 'off' yapin (varsayilan) ve yalniz bilincli genel dizinlerde etkinlestirin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/nginx\n- https://nginx.org/en/docs/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "nginx",
+                  "web-server",
+                  "cis",
+                  "CWE-548"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/nginx"
+            },
+            {
+              "id": "CFG-NGX-004",
+              "name": "NginxEskiSSLTLSProtokoluEtkinSSLv3TLSv1TLSv11",
+              "shortDescription": {
+                "text": "nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1)"
+              },
+              "fullDescription": {
+                "text": "ssl_protocols icinde SSLv2/SSLv3/TLSv1/TLSv1.1 var; bu surumler POODLE, BEAST gibi saldirilara aciktir ve PCI-DSS tarafindan yasaklidir."
+              },
+              "help": {
+                "text": "'ssl_protocols TLSv1.2 TLSv1.3;' kullanin.",
+                "markdown": "**nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1)**\n\nssl_protocols icinde SSLv2/SSLv3/TLSv1/TLSv1.1 var; bu surumler POODLE, BEAST gibi saldirilara aciktir ve PCI-DSS tarafindan yasaklidir.\n\n### Duzeltme\n'ssl_protocols TLSv1.2 TLSv1.3;' kullanin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/nginx\n- https://nginx.org/en/docs/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "nginx",
+                  "web-server",
+                  "cis",
+                  "CWE-326",
+                  "CWE-327"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/nginx"
+            },
+            {
+              "id": "DEP-VULN-001",
+              "name": "BilinenZafiyetliBagimlilik",
+              "shortDescription": {
+                "text": "Bilinen zafiyetli bagimlilik"
+              },
+              "fullDescription": {
+                "text": "kalkan-demo-npm 2.1.0 bilinen zafiyet iceriyor (KALKAN-TEST-0002): Sahte kayit: kalkan-demo-npm 2.x/3.0.x. Duzeltilmis surum: 2.3.1."
+              },
+              "help": {
+                "text": "Bulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.",
+                "markdown": "**Bilinen zafiyetli bagimlilik**\n\nkalkan-demo-npm 2.1.0 bilinen zafiyet iceriyor (KALKAN-TEST-0002): Sahte kayit: kalkan-demo-npm 2.x/3.0.x. Duzeltilmis surum: 2.3.1.\n\n### Duzeltme\nBulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.\n\n### Referanslar\n- https://ossf.github.io/osv-schema/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "deps",
+                  "supply-chain",
+                  "sca",
+                  "osv",
+                  "CWE-1395"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://ossf.github.io/osv-schema/"
+            },
+            {
+              "id": "DEP-TYPO-001",
+              "name": "TyposquattingSuphesiPopulerPaketeBenzerAd",
+              "shortDescription": {
+                "text": "Typosquatting suphesi (populer pakete benzer ad)"
+              },
+              "fullDescription": {
+                "text": "'expres' populer 'express' paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin."
+              },
+              "help": {
+                "text": "Paket adini ve yayinciyi dogrulayin; amaclanan populer paketi kullanin.",
+                "markdown": "**Typosquatting suphesi (populer pakete benzer ad)**\n\n'expres' populer 'express' paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin.\n\n### Duzeltme\nPaket adini ve yayinciyi dogrulayin; amaclanan populer paketi kullanin.\n\n### Referanslar\n- https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "deps",
+                  "supply-chain",
+                  "typosquatting",
+                  "CWE-1357"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse"
+            },
+            {
+              "id": "CFG-PHP-001",
+              "name": "PhpIniDisplayErrorsAcik",
+              "shortDescription": {
+                "text": "php.ini: display_errors acik"
+              },
+              "fullDescription": {
+                "text": "display_errors On; hata mesajlari (dosya yollari, SQL, yigin izi) kullaniciya gosterilir."
+              },
+              "help": {
+                "text": "Uretimde display_errors=Off, log_errors=On ayarlayin ve hatalari error_log dosyasina yazdirin.",
+                "markdown": "**php.ini: display_errors acik**\n\ndisplay_errors On; hata mesajlari (dosya yollari, SQL, yigin izi) kullaniciya gosterilir.\n\n### Duzeltme\nUretimde display_errors=Off, log_errors=On ayarlayin ve hatalari error_log dosyasina yazdirin.\n\n### Referanslar\n- https://www.php.net/manual/en/ini.core.php\n- https://owasp.org/www-project-top-ten/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "php",
+                  "debug",
+                  "CWE-209"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.php.net/manual/en/ini.core.php"
+            },
+            {
+              "id": "CFG-RDS-002",
+              "name": "RedisDisArayuzeAcikVeParolaRequirepassYok",
+              "shortDescription": {
+                "text": "Redis: dis arayuze acik ve parola (requirepass) yok"
+              },
+              "fullDescription": {
+                "text": "Redis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya ACL dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur."
+              },
+              "help": {
+                "text": "Guclu bir requirepass (veya ACL kullanicilari) tanimlayin ve bind'i yalniz gerekli adreslerle sinirlayin.",
+                "markdown": "**Redis: dis arayuze acik ve parola (requirepass) yok**\n\nRedis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya ACL dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur.\n\n### Duzeltme\nGuclu bir requirepass (veya ACL kullanicilari) tanimlayin ve bind'i yalniz gerekli adreslerle sinirlayin.\n\n### Referanslar\n- https://redis.io/docs/latest/operate/oss_and_stack/management/security/\n- https://www.cisecurity.org/benchmark/redis"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "redis",
+                  "database",
+                  "CWE-306",
+                  "CWE-287"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://redis.io/docs/latest/operate/oss_and_stack/management/security/"
+            },
+            {
+              "id": "DEP-PIN-001",
+              "name": "SurumuSabitlenmemisPythonBagimliligi",
+              "shortDescription": {
+                "text": "Surumu sabitlenmemis Python bagimliligi"
+              },
+              "fullDescription": {
+                "text": "flask surumu sabitlenmemis ('flask>=2.0'); tekrarlanabilir olmayan kurulum."
+              },
+              "help": {
+                "text": "Bagimliligi tam surume sabitleyin (paket==1.2.3) ya da hash'li kilit dosyasi (pip-compile) kullanin.",
+                "markdown": "**Surumu sabitlenmemis Python bagimliligi**\n\nflask surumu sabitlenmemis ('flask>=2.0'); tekrarlanabilir olmayan kurulum.\n\n### Duzeltme\nBagimliligi tam surume sabitleyin (paket==1.2.3) ya da hash'li kilit dosyasi (pip-compile) kullanin.\n\n### Referanslar\n- https://pip.pypa.io/en/stable/topics/repeatable-installs/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "deps",
+                  "supply-chain",
+                  "reproducibility",
+                  "CWE-1357"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://pip.pypa.io/en/stable/topics/repeatable-installs/"
+            },
+            {
+              "id": "DEP-GIT-001",
+              "name": "GitURLKaynakliBagimlilik",
+              "shortDescription": {
+                "text": "Git/URL kaynakli bagimlilik"
+              },
+              "fullDescription": {
+                "text": "mylib git kaynagindan geliyor; icerik registry denetimi ve imza kontrolu disinda."
+              },
+              "help": {
+                "text": "Registry'deki imzali/dogrulanmis surumu kullanin; zorunluysa tam commit hash'ine sabitleyin.",
+                "markdown": "**Git/URL kaynakli bagimlilik**\n\nmylib git kaynagindan geliyor; icerik registry denetimi ve imza kontrolu disinda.\n\n### Duzeltme\nRegistry'deki imzali/dogrulanmis surumu kullanin; zorunluysa tam commit hash'ine sabitleyin.\n\n### Referanslar\n- https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "deps",
+                  "supply-chain",
+                  "CWE-829"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse"
+            },
+            {
+              "id": "CFG-CORS-001",
+              "name": "CORSJokerOriginIleCredentialsBirlikte",
+              "shortDescription": {
+                "text": "CORS: joker origin (*) ile credentials birlikte"
+              },
+              "fullDescription": {
+                "text": "Ayni dosyada Access-Control-Allow-Origin '*' ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir)."
+              },
+              "help": {
+                "text": "Origin icin acik bir izin listesi kullanin (ornek: https://app.ornek.com) ve joker origin ile credentials'i birlikte kullanmayin.",
+                "markdown": "**CORS: joker origin (*) ile credentials birlikte**\n\nAyni dosyada Access-Control-Allow-Origin '*' ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir).\n\n### Duzeltme\nOrigin icin acik bir izin listesi kullanin (ornek: https://app.ornek.com) ve joker origin ile credentials'i birlikte kullanmayin.\n\n### Referanslar\n- https://developer.mozilla.org/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards\n- https://cwe.mitre.org/data/definitions/942.html\n- https://owasp.org/www-project-application-security-verification-standard/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "cors",
+                  "web",
+                  "CWE-942",
+                  "CWE-346"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://developer.mozilla.org/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards"
+            },
+            {
+              "id": "CFG-DJG-001",
+              "name": "DjangoDEBUGTrue",
+              "shortDescription": {
+                "text": "Django: DEBUG=True"
+              },
+              "fullDescription": {
+                "text": "settings.py icinde DEBUG=True; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir."
+              },
+              "help": {
+                "text": "Uretimde DEBUG=False yapin; degeri ortam degiskeninden okuyun: DEBUG = os.environ.get('DJANGO_DEBUG') == '1'.",
+                "markdown": "**Django: DEBUG=True**\n\nsettings.py icinde DEBUG=True; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir.\n\n### Duzeltme\nUretimde DEBUG=False yapin; degeri ortam degiskeninden okuyun: DEBUG = os.environ.get('DJANGO_DEBUG') == '1'.\n\n### Referanslar\n- https://docs.djangoproject.com/en/stable/howto/deployment/checklist/\n- https://owasp.org/www-project-application-security-verification-standard/"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "django",
+                  "python",
+                  "debug",
+                  "CWE-489",
+                  "CWE-215"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://docs.djangoproject.com/en/stable/howto/deployment/checklist/"
+            },
+            {
+              "id": "CFG-DJG-002",
+              "name": "DjangoALLOWEDHOSTSJoker",
+              "shortDescription": {
+                "text": "Django: ALLOWED_HOSTS joker (*)"
+              },
+              "fullDescription": {
+                "text": "ALLOWED_HOSTS icinde '*' var; Host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur."
+              },
+              "help": {
+                "text": "ALLOWED_HOSTS'a yalniz kendi alan adlarinizi yazin, ornek: ['ornek.com', 'www.ornek.com'].",
+                "markdown": "**Django: ALLOWED_HOSTS joker (*)**\n\nALLOWED_HOSTS icinde '*' var; Host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur.\n\n### Duzeltme\nALLOWED_HOSTS'a yalniz kendi alan adlarinizi yazin, ornek: ['ornek.com', 'www.ornek.com'].\n\n### Referanslar\n- https://docs.djangoproject.com/en/stable/howto/deployment/checklist/\n- https://docs.djangoproject.com/en/stable/ref/settings/#allowed-hosts"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "django",
+                  "python",
+                  "CWE-183",
+                  "CWE-644"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://docs.djangoproject.com/en/stable/howto/deployment/checklist/"
+            },
+            {
+              "id": "CFG-SSH-001",
+              "name": "SshdRootGirisineIzinVeriliyorPermitRootLoginYes",
+              "shortDescription": {
+                "text": "sshd: root girisine izin veriliyor (PermitRootLogin yes)"
+              },
+              "fullDescription": {
+                "text": "PermitRootLogin yes ayari root hesabina dogrudan SSH ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur."
+              },
+              "help": {
+                "text": "PermitRootLogin ayarini 'no' (veya 'prohibit-password') yapin, yonetim icin sudo yetkili normal kullanici kullanin ve sshd'yi yeniden baslatin.",
+                "markdown": "**sshd: root girisine izin veriliyor (PermitRootLogin yes)**\n\nPermitRootLogin yes ayari root hesabina dogrudan SSH ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur.\n\n### Duzeltme\nPermitRootLogin ayarini 'no' (veya 'prohibit-password') yapin, yonetim icin sudo yetkili normal kullanici kullanin ve sshd'yi yeniden baslatin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/distribution_independent_linux\n- https://man.openbsd.org/sshd_config"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "ssh",
+                  "sshd",
+                  "cis",
+                  "CWE-250"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/distribution_independent_linux"
+            },
+            {
+              "id": "CFG-SSH-002",
+              "name": "SshdParolaIleKimlikDogrulamaAcikPasswordAuthenticationYes",
+              "shortDescription": {
+                "text": "sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes)"
+              },
+              "fullDescription": {
+                "text": "Parola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir."
+              },
+              "help": {
+                "text": "SSH anahtar cifti dagitin ve PasswordAuthentication ayarini 'no' yapin.",
+                "markdown": "**sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes)**\n\nParola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir.\n\n### Duzeltme\nSSH anahtar cifti dagitin ve PasswordAuthentication ayarini 'no' yapin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/distribution_independent_linux\n- https://man.openbsd.org/sshd_config"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "ssh",
+                  "sshd",
+                  "cis",
+                  "CWE-307",
+                  "CWE-521"
+                ],
+                "security-severity": "5.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/distribution_independent_linux"
+            },
+            {
+              "id": "CFG-SSH-003",
+              "name": "SshdBosParolalaraIzinVeriliyorPermitEmptyPasswordsYes",
+              "shortDescription": {
+                "text": "sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes)"
+              },
+              "fullDescription": {
+                "text": "PermitEmptyPasswords yes, parolasi bos hesaplarin SSH ile dogrulanmasina izin verir."
+              },
+              "help": {
+                "text": "PermitEmptyPasswords ayarini 'no' yapin ve bos parolali tum hesaplara parola atayin veya hesabi kilitleyin.",
+                "markdown": "**sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes)**\n\nPermitEmptyPasswords yes, parolasi bos hesaplarin SSH ile dogrulanmasina izin verir.\n\n### Duzeltme\nPermitEmptyPasswords ayarini 'no' yapin ve bos parolali tum hesaplara parola atayin veya hesabi kilitleyin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/distribution_independent_linux\n- https://man.openbsd.org/sshd_config"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "ssh",
+                  "sshd",
+                  "cis",
+                  "CWE-258"
+                ],
+                "security-severity": "9.5",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/distribution_independent_linux"
+            },
+            {
+              "id": "CFG-SSH-005",
+              "name": "SshdX11YonlendirmeAcikX11ForwardingYes",
+              "shortDescription": {
+                "text": "sshd: X11 yonlendirme acik (X11Forwarding yes)"
+              },
+              "fullDescription": {
+                "text": "X11Forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir."
+              },
+              "help": {
+                "text": "X11Forwarding ayarini 'no' yapin; gerekliyse yalniz belirli kullanicilar icin Match blogunda acin.",
+                "markdown": "**sshd: X11 yonlendirme acik (X11Forwarding yes)**\n\nX11Forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir.\n\n### Duzeltme\nX11Forwarding ayarini 'no' yapin; gerekliyse yalniz belirli kullanicilar icin Match blogunda acin.\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/distribution_independent_linux\n- https://man.openbsd.org/sshd_config"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "ssh",
+                  "sshd",
+                  "cis",
+                  "CWE-668"
+                ],
+                "security-severity": "3.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/distribution_independent_linux"
+            },
+            {
+              "id": "CFG-SSH-004",
+              "name": "SshdEskiSSHProtokolSurumu1EtkinProtocol1",
+              "shortDescription": {
+                "text": "sshd: eski SSH protokol surumu 1 etkin (Protocol 1)"
+              },
+              "fullDescription": {
+                "text": "SSH protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir."
+              },
+              "help": {
+                "text": "'Protocol 2' kullanin (veya satiri kaldirin; yeni OpenSSH yalniz protokol 2 destekler).",
+                "markdown": "**sshd: eski SSH protokol surumu 1 etkin (Protocol 1)**\n\nSSH protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir.\n\n### Duzeltme\n'Protocol 2' kullanin (veya satiri kaldirin; yeni OpenSSH yalniz protokol 2 destekler).\n\n### Referanslar\n- https://www.cisecurity.org/benchmark/distribution_independent_linux\n- https://man.openbsd.org/sshd_config"
+              },
+              "properties": {
+                "tags": [
+                  "security",
+                  "config",
+                  "ssh",
+                  "sshd",
+                  "cis",
+                  "CWE-327"
+                ],
+                "security-severity": "8.0",
+                "precision": "high"
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "helpUri": "https://www.cisecurity.org/benchmark/distribution_independent_linux"
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Tarama koku"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "CFG-ENV-001",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": ".env dosyasi repo kokunde: Depo kokunde .env (veya .env.production vb.) dosyasi bulunuyor; gizli bilgiler sürüm kontrolune veya imaja sizabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "snippet": {
+                    "text": "# SAHTE demo sirlari (gercek degil)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "5b41cba1919062067df92e10204da6a11d22b95ccd4c422205c585273564a81f"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "SEC-AWS-001",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "AWS erişim anahtarı kimliği (AKIA/ASIA): AWS IAM erişim anahtarı kimliği kaynak kodda bulundu. Gizli anahtarla birlikte sızarsa hesap ele geçirilebilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 19,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "AWS_ACCESS_KEY_ID=AKIA***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "6d3e920e1841c7cc46cd7cdb4a536153925637c1d16b7cdf0b1c58ead791ac94"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-GITHUB-001",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "GitHub kişisel erişim belirteci (ghp_): GitHub kimlik doğrulama belirteci bulundu; depo ve organizasyon verilerine yetkili erişim sağlayabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 14,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "GITHUB_TOKEN=ghp_***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "419d14ce22d996a3cdba61085d08e55c2fc126a6e08f94dbcf9a75c90afcfbc8"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-STRIPE-001",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "Stripe canlı gizli anahtar (sk_live_): Stripe gizli/kısıtlı API anahtarı bulundu; ödeme verilerine ve işlemlere erişim sağlar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 19,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "STRIPE_SECRET_KEY=sk_l***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "2a6adde3440709810dd1a0de9b943656de9c69bbf45ccfc4ed8d6071417b50ba"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-SLACK-001",
+          "ruleIndex": 4,
+          "level": "error",
+          "message": {
+            "text": "Slack API belirteci (xoxb/xoxp/xoxa): Slack bot/kullanıcı belirteci bulundu; çalışma alanı mesajlarına ve kanallara erişim sağlayabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 17,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "SLACK_BOT_TOKEN=xoxb***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "37294ad23353848a16b93477f7ded4a598226b7b847dea39eba81780a9f5bb40"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-SENDGRID-001",
+          "ruleIndex": 5,
+          "level": "error",
+          "message": {
+            "text": "SendGrid API anahtarı (SG.): SendGrid API anahtarı bulundu; hesap adına e-posta gönderimine izin verir (kimlik avı riski)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 18,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "SENDGRID_API_KEY=SG.5***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "2a73a8a0628dd58e5d1d5e6015beb40498f58e8f0f1f6a3c8ddcf0902e841a00"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-OPENAI-001",
+          "ruleIndex": 6,
+          "level": "error",
+          "message": {
+            "text": "OpenAI API anahtarı (sk-): OpenAI API anahtarı bulundu; faturalandırılan model çağrılarının kötüye kullanımına yol açar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 16,
+                  "endLine": 7,
+                  "snippet": {
+                    "text": "OPENAI_API_KEY=sk-p***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "7fa944940056e785172ad8cd3d216c48fd0ecfe00e23c4dcfe01b265b821d18e"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-DB-001",
+          "ruleIndex": 7,
+          "level": "error",
+          "message": {
+            "text": "PostgreSQL bağlantı dizesinde parola: PostgreSQL bağlantı dizesinde açık metin parola bulundu; veritabanı/servis erişimi sızabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".env",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 35,
+                  "endLine": 8,
+                  "snippet": {
+                    "text": "BASE_URL=postgresql://appuser:PyIE***..."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "1a8c6c58c6c4bb55f646b208f79708534503ca7885ced4ddc3165fa63c5eafd6"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "IAC-GHA-004",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "GitHub Actions: permissions: write-all: permissions: write-all GITHUB_TOKEN'a tum yazma yetkilerini verir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 14,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "permissions: write-all"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9ac006b73366f6a53354e71700f15eec30262dc1c9a4cb83f116c935a46d80c3"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-GHA-001",
+          "ruleIndex": 9,
+          "level": "error",
+          "message": {
+            "text": "GitHub Actions: pull_request_target ile PR kodu checkout ediliyor: pull_request_target tetikleyicisinde PR'in (guvenilmeyen) kodu checkout ediliyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 16,
+                  "endLine": 10,
+                  "snippet": {
+                    "text": "ref: ${{ github.event.pull_request.head.sha }}"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "6704e2427292f650a9af850f2850ac8c1f8fcc9009fef8c7860d54f24cc932d0"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-GHA-003",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş: Ucuncu taraf action 'some-org/deploy-action@main' commit SHA ile sabitlenmemis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 15,
+                  "endLine": 11,
+                  "snippet": {
+                    "text": "- uses: some-org/deploy-action@main"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "f7c332219770a809ca7ad04f75bf2152e798e6143fe9b34b71d4d44075e97327"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-GHA-002",
+          "ruleIndex": 11,
+          "level": "error",
+          "message": {
+            "text": "GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection): Guvenilmeyen github.event.* ifadesi dogrudan betige enjekte ediliyor (script injection); env uzerinden gecirin."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": ".github/workflows/ci.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 1,
+                  "endLine": 13,
+                  "snippet": {
+                    "text": "run: echo \"PR basligi ${{ github.event.pull_request.title }}\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "a8dd3633e68026ecb8debeadccdf605ef59dc2683992d9d61e92c67e49197401"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-001",
+          "ruleIndex": 12,
+          "level": "warning",
+          "message": {
+            "text": "Dockerfile: konteyner root kullanıcısıyla çalışıyor: USER talimati yok: konteyner varsayilan olarak root calisir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "FROM python:latest"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "82c0c2397971664cc6b46ae99e92351879787db6fa61da5c9e4e02fc1185dc67"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-002",
+          "ruleIndex": 13,
+          "level": "warning",
+          "message": {
+            "text": "Dockerfile: temel imaj :latest veya etiketsiz: 'python:latest' imaji :latest etiketi ile kullaniliyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "FROM python:latest"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "725008266cd07b0fcff4d0f2c9d53ff1d28cb5323f992a4995c16e0c54d2bff9"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-007",
+          "ruleIndex": 14,
+          "level": "note",
+          "message": {
+            "text": "Dockerfile: HEALTHCHECK tanımlı değil: HEALTHCHECK talimati tanimli degil."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "FROM python:latest"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "c58676314f679c7675eb9a196e95cdba06bf5cfa83310cf2928dd0270e5e8c00"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-006",
+          "ruleIndex": 15,
+          "level": "error",
+          "message": {
+            "text": "Dockerfile: ENV/ARG içinde açık metin sır: ARG API_TOKEN icinde acik metin sir var (imaj katmanlarinda kalir)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "de***..."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "a7b966e5852153c96c7d6ffdb5cd3a6c39b8da75c0cf3626b08658b528e36291"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-003",
+          "ruleIndex": 16,
+          "level": "note",
+          "message": {
+            "text": "Dockerfile: COPY yerine ADD kullanılıyor: ADD yerine COPY kullanin (ADD uzak URL indirir / otomatik acar)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "ADD https://downloads.invalid/tool.sh /tmp/tool.sh"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "94de8b5468c3eae3c9661ad1e82caa09f3ca0192ce6c04eee93885a420ea6ca6"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-005",
+          "ruleIndex": 17,
+          "level": "note",
+          "message": {
+            "text": "Dockerfile: apt-get install --no-install-recommends olmadan: apt-get install --no-install-recommends olmadan calisiyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "RUN apt-get update && apt-get install -y curl wget openssh-server"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "733f361cb359b1b1b53d20d153b041aaccce7ca7edaad5af2060e4fe597bd22c"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-004",
+          "ruleIndex": 18,
+          "level": "error",
+          "message": {
+            "text": "Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh): Uzak betik indirilip dogrudan kabukta calistiriliyor (curl | sh)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 1,
+                  "endLine": 7,
+                  "snippet": {
+                    "text": "RUN curl -fsSL https://downloads.invalid/install.sh | sh"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "7160e0b1dd526bf8ae513ade4763ccd6b8f4f3e557dda4782ff4ce8eff437f89"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-DOCKER-010",
+          "ruleIndex": 19,
+          "level": "warning",
+          "message": {
+            "text": "Dockerfile: SSH portu (22) EXPOSE edilmiş: SSH portu (22) disariya aciliyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "Dockerfile",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 11,
+                  "startColumn": 1,
+                  "endLine": 11,
+                  "snippet": {
+                    "text": "EXPOSE 22 8000"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "85ca5b269e1dca1e71a5d872a7cc2d5c100406276139ac67a48eec996737a03c"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "CFG-FLK-001",
+          "ruleIndex": 20,
+          "level": "error",
+          "message": {
+            "text": "Flask: app.run(debug=True): Flask uygulamasi debug=True ile calistiriliyor; Werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/web.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 8,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "app.run(debug=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "07c976d9e92a0583d4a43a476deb2f9b04020fa8fabd61dab10a7c3295e24dc2"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "DEMO-DEBUG-001",
+          "ruleIndex": 21,
+          "level": "note",
+          "message": {
+            "text": "Hata ayiklama modu acik: DEBUG = True ayari uretimde bilgi sizdirabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/web.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 13,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "app.run(debug=True)"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "226b5afc77b07a31c4517258723804e20177c43e66f10c4fbcaccc2d90702715"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "demo"
+          }
+        },
+        {
+          "ruleId": "CFG-SPR-001",
+          "ruleIndex": 22,
+          "level": "error",
+          "message": {
+            "text": "Spring Boot: tum actuator uc noktalari acik (properties): management.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "application.properties",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "snippet": {
+                    "text": "management.endpoints.web.exposure.include=*"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "d12b7ff51e66b0d36c0fe4455e2ac23a3d1e69fc6edf72e4db10a6905c29c01d"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "SEC-KEY-001",
+          "ruleIndex": 23,
+          "level": "error",
+          "message": {
+            "text": "RSA/PKCS#8/DSA özel anahtarı: Açık metin özel anahtar bloğu (RSA PRIVATE KEY) bulundu; sahibini taklit etmeye ve şifreli verileri çözmeye yarar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/deploy_key.pem",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 7,
+                  "snippet": {
+                    "text": "----***"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9d53adb2661684cff8fe4b745a3f7a326315f10326f6339f7e40710addd8d4fb"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-GEN-001",
+          "ruleIndex": 24,
+          "level": "warning",
+          "message": {
+            "text": "Sabit kodlanmış parola ataması (yüksek entropi): Kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/secrets.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 16,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "DB_PASSWORD = \"Zq8!***..."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "962d08b8053e760075d88a7690a28ee1cb630755c79bc47b4f1ca5e6e92fee2b"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "SEC-GEN-001",
+          "ruleIndex": 24,
+          "level": "warning",
+          "message": {
+            "text": "Sabit kodlanmış parola ataması (yüksek entropi): Kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "config/secrets.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 19,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "ADMIN_PASSWORD = \"g24X***..."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "63d82336fc03ba4523682b9d46af4b5a54f3d2a168275e5a0289a73df4db3e6b"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "secrets"
+          }
+        },
+        {
+          "ruleId": "IAC-COMPOSE-001",
+          "ruleIndex": 25,
+          "level": "error",
+          "message": {
+            "text": "docker-compose: privileged servis: Servis 'web': privileged: true (tam ana makine yetkisi)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 5,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "privileged: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "a936bc97cd9f722dc76186627127edb1fbc40109c50c09e4fd4aa2de6119f6f1"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-COMPOSE-003",
+          "ruleIndex": 26,
+          "level": "warning",
+          "message": {
+            "text": "docker-compose: network_mode host: Servis 'web': network_mode: host (ana makine agi paylasilir)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 5,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "network_mode: host"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "f171e345a39f73658f7f0d65e6302d57835195876b81052da0b47c93f142fd97"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-COMPOSE-002",
+          "ruleIndex": 27,
+          "level": "error",
+          "message": {
+            "text": "docker-compose: docker.sock bağlanmış: Servis 'web': docker.sock baglaniyor (konteynerden ana makineye tam kontrol)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 9,
+                  "endLine": 10,
+                  "snippet": {
+                    "text": "- /var/run/docker.sock:/var/run/docker.sock"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "2fdbbd4fe4227662a6830f4f2db2c08e76fe900a9ec5058c51c424c70fb49d9b"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-COMPOSE-004",
+          "ruleIndex": 28,
+          "level": "error",
+          "message": {
+            "text": "docker-compose: ortamda düz metin parola/sır: Servis 'web': DB_PASSWORD ortam degiskeninde acik metin parola/sir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 9,
+                  "endLine": 13,
+                  "snippet": {
+                    "text": "- hunt***..."
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "95b9bb7a67d7f07e9850070fac8522d8af9e18101bd5e3cbc99e438893a36e02"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-COMPOSE-006",
+          "ruleIndex": 29,
+          "level": "error",
+          "message": {
+            "text": "docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL): Servis 'web': tehlikeli capability: SYS_ADMIN."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "docker-compose.yml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 14,
+                  "startColumn": 5,
+                  "endLine": 14,
+                  "snippet": {
+                    "text": "cap_add:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "bc8f3425588fe1239e227f750ef42e3a70999a0ce29eefb9aad451d86de58e78"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-012",
+          "ruleIndex": 30,
+          "level": "note",
+          "message": {
+            "text": "Kubernetes: default ad alanı kullanımı: Deployment 'default' ad alaninda."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 3,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "namespace: default"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "946397783d7fa09986fcb358e589901de718006665f58cccbc25189bb28ff348"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-004",
+          "ruleIndex": 31,
+          "level": "error",
+          "message": {
+            "text": "Kubernetes: hostNetwork etkin: hostNetwork: true - pod ana makinenin ag ad alanini paylasiyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 7,
+                  "endLine": 16,
+                  "snippet": {
+                    "text": "hostNetwork: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "42514e8c4ac7ff4290460e86177e88e7dafa804194ba1e92d3f14e22535bc574"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-005",
+          "ruleIndex": 32,
+          "level": "error",
+          "message": {
+            "text": "Kubernetes: hostPID etkin: hostPID: true - pod ana makinenin surec ad alanini paylasiyor."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 17,
+                  "startColumn": 7,
+                  "endLine": 17,
+                  "snippet": {
+                    "text": "hostPID: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "1c91d8ef1817a91d9059658e3987537e030bb7b7c9cc1cd7a93c5a5c0215741e"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-010",
+          "ruleIndex": 33,
+          "level": "note",
+          "message": {
+            "text": "Kubernetes: kaynak limitleri (cpu/memory) eksik: Kapsayici 'web': kaynak limiti eksik: cpu, memory."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 11,
+                  "endLine": 19,
+                  "snippet": {
+                    "text": "- name: web"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "98f81a9b51caa230a5f46af91d126eca1fe6e2a9063e60b4a1720ae3cacfa213"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-011",
+          "ruleIndex": 34,
+          "level": "warning",
+          "message": {
+            "text": "Kubernetes: imaj :latest veya etiketsiz: Kapsayici 'web': 'demo/web:latest' imaji :latest etiketli."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 20,
+                  "startColumn": 11,
+                  "endLine": 20,
+                  "snippet": {
+                    "text": "image: demo/web:latest"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "5f10c6c31bc2ed9d4afa03ddc7a2d5f2980ef8c9129e76b6484191152bd0c92b"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-001",
+          "ruleIndex": 35,
+          "level": "error",
+          "message": {
+            "text": "Kubernetes: privileged kapsayıcı: Kapsayici 'web': privileged: true (tam ana makine yetkisi)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 13,
+                  "endLine": 22,
+                  "snippet": {
+                    "text": "privileged: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "b3e9726a7313b6c079ee6677c2b098a4f293d9413eaf6a5a98afc178e0d53f8b"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-003",
+          "ruleIndex": 36,
+          "level": "warning",
+          "message": {
+            "text": "Kubernetes: runAsNonRoot ayarlanmamış: Kapsayici 'web': runAsNonRoot: true ayarlanmamis (root calisabilir)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 13,
+                  "endLine": 22,
+                  "snippet": {
+                    "text": "privileged: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "cfd8a17a3875908aabe80624fb307e5214421c9163f187cbf63cbe394f7a5f2f"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-009",
+          "ruleIndex": 37,
+          "level": "note",
+          "message": {
+            "text": "Kubernetes: readOnlyRootFilesystem etkin değil: Kapsayici 'web': readOnlyRootFilesystem: true degil."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 22,
+                  "startColumn": 13,
+                  "endLine": 22,
+                  "snippet": {
+                    "text": "privileged: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "c9e89bd2211bc7fe1911bc0360f1946a677c49ba34c597a87ef2431f39501c9d"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-002",
+          "ruleIndex": 38,
+          "level": "warning",
+          "message": {
+            "text": "Kubernetes: allowPrivilegeEscalation kapatılmamış: Kapsayici 'web': allowPrivilegeEscalation false olarak ayarlanmamis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 23,
+                  "startColumn": 13,
+                  "endLine": 23,
+                  "snippet": {
+                    "text": "allowPrivilegeEscalation: true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "a7f083cfadbb0c51bf46936e1d51a4b2f28c22004b0dec3c63f297941a05e3f7"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-K8S-007",
+          "ruleIndex": 39,
+          "level": "error",
+          "message": {
+            "text": "Kubernetes: hostPath birimi bağlanmış: hostPath birimi ana makine dizinini baglar: /"
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "k8s/deployment.yaml",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 33,
+                  "startColumn": 11,
+                  "endLine": 33,
+                  "snippet": {
+                    "text": "hostPath:"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "1ddf09db0110745bd9cb9a2814a340732584e2bf54831d8c5ce324b3ccb923c7"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "DEMO-TODO-001",
+          "ruleIndex": 40,
+          "level": "note",
+          "message": {
+            "text": "Birakilmis TODO/FIXME notu: Kodda TODO veya FIXME notu birakilmis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 7,
+                  "endLine": 8,
+                  "snippet": {
+                    "text": "# TODO: kimlik dogrulamayi ekle"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "a01dba99b72ddf7a0d72abdf75ad284427477a9a92c2819a4f817bab326894dc"
+          },
+          "properties": {
+            "security-severity": "0.0",
+            "category": "demo"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-003",
+          "ruleIndex": 41,
+          "level": "warning",
+          "message": {
+            "text": "Terraform: S3 kovasında sunucu tarafı şifreleme yok: S3 kovasi icin sunucu tarafi sifreleme yapilandirilmamis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "resource \"aws_s3_bucket\" \"data\" {"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "3f2fc94b238bbf1f42c917ba4b9acf993c212014546818313e4314e31f3aaafb"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-011",
+          "ruleIndex": 42,
+          "level": "note",
+          "message": {
+            "text": "Terraform: S3 erişim günlüğü (logging) kapalı: S3 erisim gunlugu (logging) yapilandirilmamis."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "resource \"aws_s3_bucket\" \"data\" {"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9603be7e4960f88eaacd03f72c7f7873fd288adccbc57b581a81b0b3ed8156f3"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-001",
+          "ruleIndex": 43,
+          "level": "error",
+          "message": {
+            "text": "Terraform: S3 kovası herkese açık ACL: S3 ACL 'public-read' kovayi herkese/kimligi dogrulanmis kullanicilara acar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 3,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "acl    = \"public-read\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "80b3a4a9899ef8a9a3bc48781a86cf725a4d4c9d79153b42086f4e9ccf86bc6b"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-004",
+          "ruleIndex": 44,
+          "level": "error",
+          "message": {
+            "text": "Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0'a açıyor: SSH (port 22) tum internete (0.0.0.0/0) acik."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5,
+                  "endLine": 13,
+                  "snippet": {
+                    "text": "cidr_blocks = [\"0.0.0.0/0\"]"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "3bf685fc6b7500b54078a0f76a090cf841036e84cb09485ca4b087ae631fe06b"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-009",
+          "ruleIndex": 45,
+          "level": "error",
+          "message": {
+            "text": "Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*): IAM politikasi her kaynakta her eyleme izin veriyor (Action \"*\" + Resource \"*\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 19,
+                  "startColumn": 3,
+                  "endLine": 19,
+                  "snippet": {
+                    "text": "policy = jsonencode({"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9346ac855d83496a42f223514ac4417eed6d9b94b735069e5025f999d774d17d"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-006",
+          "ruleIndex": 46,
+          "level": "error",
+          "message": {
+            "text": "Terraform: RDS örneği internetten erişilebilir: RDS veritabani internetten erisilebilir (publicly_accessible = true)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 31,
+                  "startColumn": 3,
+                  "endLine": 31,
+                  "snippet": {
+                    "text": "publicly_accessible = true"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "294a8c3a43f5903a19c03652f1d6d7ef7d955387c050d7673f5de8e6e610c644"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "IAC-TF-007",
+          "ruleIndex": 47,
+          "level": "error",
+          "message": {
+            "text": "Terraform: RDS depolama şifrelemesi kapalı: RDS depolama sifrelemesi kapali (storage_encrypted != true)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "main.tf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 32,
+                  "startColumn": 3,
+                  "endLine": 32,
+                  "snippet": {
+                    "text": "storage_encrypted   = false"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "27806097711cb9c090105e0dfeb67ebbdc5ef3857b1b7409a1730f9a8af14aa3"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "iac"
+          }
+        },
+        {
+          "ruleId": "CFG-MGO-001",
+          "ruleIndex": 48,
+          "level": "error",
+          "message": {
+            "text": "MongoDB: bindIp 0.0.0.0 ve authorization etkin degil: mongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "mongod.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "bindIp: 0.0.0.0"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "6a4cd07531bbd3d06652ac68c47b257168d91ce303238d5d7fa37a2f7ad19890"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-NGX-001",
+          "ruleIndex": 49,
+          "level": "note",
+          "message": {
+            "text": "nginx: surum bilgisi aciga cikiyor (server_tokens on): server_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "server_tokens on;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "ed15a303aed61fca36d3a9fd1fa1194494b906c3e4d8639377806bdf7a19905e"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-NGX-003",
+          "ruleIndex": 50,
+          "level": "warning",
+          "message": {
+            "text": "nginx: dizin listeleme acik (autoindex on): autoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "autoindex on;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9e667e667e632f0a3606a833794181d5a44eb75a856e5ca30b6a66b5d377f392"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-NGX-004",
+          "ruleIndex": 51,
+          "level": "error",
+          "message": {
+            "text": "nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1): ssl_protocols icinde SSLv2/SSLv3/TLSv1/TLSv1.1 var; bu surumler POODLE, BEAST gibi saldirilara aciktir ve PCI-DSS tarafindan yasaklidir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "nginx.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 10,
+                  "startColumn": 1,
+                  "endLine": 10,
+                  "snippet": {
+                    "text": "ssl_protocols TLSv1 TLSv1.1;"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "b30a77bec14af552ac732acf73a43acdb286d36632fb6ff4f4181638f4a98ea3"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "DEP-VULN-001",
+          "ruleIndex": 52,
+          "level": "warning",
+          "message": {
+            "text": "Bilinen zafiyetli bagimlilik: kalkan-demo-npm 2.1.0 bilinen zafiyet iceriyor (KALKAN-TEST-0002): Sahte kayit: kalkan-demo-npm 2.x/3.0.x. Duzeltilmis surum: 2.3.1."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package-lock.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "kalkan-demo-npm 2.1.0 -> Duzeltilmis surum: 2.3.1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "21500ede087abe7efe3d7c2edd44c5da548088887112f15c6b07388a2e6a67a2"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "DEP-TYPO-001",
+          "ruleIndex": 53,
+          "level": "warning",
+          "message": {
+            "text": "Typosquatting suphesi (populer pakete benzer ad): 'expres' populer 'express' paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "package.json",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "\"expres\": \"*\""
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "f58b89a48cbce58acc84093a85689606630efa8bd838b9ad6ac248aa5ae90535"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "CFG-PHP-001",
+          "ruleIndex": 54,
+          "level": "warning",
+          "message": {
+            "text": "php.ini: display_errors acik: display_errors On; hata mesajlari (dosya yollari, SQL, yigin izi) kullaniciya gosterilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "php.ini",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "snippet": {
+                    "text": "display_errors = On"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "f3ab1b2c3c860bf1fe96211cac106e0c91d582dd3a6e27faa02a7ce211e1568d"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-RDS-002",
+          "ruleIndex": 55,
+          "level": "error",
+          "message": {
+            "text": "Redis: dis arayuze acik ve parola (requirepass) yok: Redis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya ACL dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "redis.conf",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 1,
+                  "startColumn": 1,
+                  "endLine": 1,
+                  "snippet": {
+                    "text": "bind 0.0.0.0"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "df52e28cbc77f83c88aacdf4f64c20805f4f3f7afdee8668a986465a179f2bdf"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "DEP-VULN-001",
+          "ruleIndex": 52,
+          "level": "error",
+          "message": {
+            "text": "Bilinen zafiyetli bagimlilik: kalkan-demo-lib 1.3.0 bilinen zafiyet iceriyor (KALKAN-TEST-0001): Sahte kayit: kalkan-demo-lib 1.4.2 oncesi. Duzeltilmis surum: 1.4.2."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "kalkan-demo-lib 1.3.0 -> Duzeltilmis surum: 1.4.2"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "92829c0d8c0730a47ddae09b48955003294c8a41bcee77378113d6e064f1ae20"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "DEP-VULN-001",
+          "ruleIndex": 52,
+          "level": "error",
+          "message": {
+            "text": "Bilinen zafiyetli bagimlilik: kalkan-demo-crit 1.0.0 bilinen zafiyet iceriyor (KALKAN-TEST-0007, KALKAN-TEST-ALIAS-7): Sahte kayit: CVSS vektorlu kritik ornek. Duzeltilmis surum: 2.0.0."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "kalkan-demo-crit 1.0.0 -> Duzeltilmis surum: 2.0.0"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "e6243a7c75a82f8106f33a43894cd6adb50a888416514c2a157a5ecf2c7923b2"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "DEP-PIN-001",
+          "ruleIndex": 56,
+          "level": "note",
+          "message": {
+            "text": "Surumu sabitlenmemis Python bagimliligi: flask surumu sabitlenmemis ('flask>=2.0'); tekrarlanabilir olmayan kurulum."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "flask>=2.0"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "7c1f971df5aac9e54c1ab4a19b8754c1b62e76596efdbcd7d0184b1e7123fefd"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "DEP-TYPO-001",
+          "ruleIndex": 53,
+          "level": "warning",
+          "message": {
+            "text": "Typosquatting suphesi (populer pakete benzer ad): 'reqests' populer 'requests' paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "reqests==2.31.0"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "4ccf68900102422734d64f08ac1cccebbaec54de19011a44c13a9f5fef9bcd6b"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "DEP-GIT-001",
+          "ruleIndex": 57,
+          "level": "note",
+          "message": {
+            "text": "Git/URL kaynakli bagimlilik: mylib git kaynagindan geliyor; icerik registry denetimi ve imza kontrolu disinda."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "requirements.txt",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "mylib @ git+https://example.invalid/org/mylib.git@abc123"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "18d6a98b0387df67cf246468ea9d0d2f447e2be5102bd55ba4a314463557d90f"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "deps"
+          }
+        },
+        {
+          "ruleId": "CFG-CORS-001",
+          "ruleIndex": 58,
+          "level": "error",
+          "message": {
+            "text": "CORS: joker origin (*) ile credentials birlikte: Ayni dosyada Access-Control-Allow-Origin '*' ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 16,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "app.use(cors({ origin: '*', credentials: true }));"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "e50c4269a337034b1e23fd2ea0ea23b7b86049e7514dbaaa3beb84d99e05b665"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-CORS-001",
+          "ruleIndex": 58,
+          "level": "error",
+          "message": {
+            "text": "CORS: joker origin (*) ile credentials birlikte: Ayni dosyada Access-Control-Allow-Origin '*' ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "server.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 29,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "app.use(cors({ origin: '*', credentials: true }));"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "48b10b1fb6d296160b79ecaba7b3b1feceec80f282517b0224d49b0d7dc833a2"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-DJG-001",
+          "ruleIndex": 59,
+          "level": "error",
+          "message": {
+            "text": "Django: DEBUG=True: settings.py icinde DEBUG=True; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "settings.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "DEBUG = True"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "2992de307bc8d8750ebf6a6a3bccfcaf265bb2d56237ab3b5b79f6918a74678b"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "DEMO-DEBUG-001",
+          "ruleIndex": 21,
+          "level": "note",
+          "message": {
+            "text": "Hata ayiklama modu acik: DEBUG = True ayari uretimde bilgi sizdirabilir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "settings.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "DEBUG = True"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "f577caedb1ef96a99099be9235becb8fe5d04cf014f7baef63924b0fb4510180"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "demo"
+          }
+        },
+        {
+          "ruleId": "CFG-DJG-002",
+          "ruleIndex": 60,
+          "level": "warning",
+          "message": {
+            "text": "Django: ALLOWED_HOSTS joker (*): ALLOWED_HOSTS icinde '*' var; Host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "settings.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "ALLOWED_HOSTS = [\"*\"]"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "c01b611a92136e73c75d5b1f94523f3a76d87c7cb149ada2ae2fe57ed42e3465"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-SSH-001",
+          "ruleIndex": 61,
+          "level": "error",
+          "message": {
+            "text": "sshd: root girisine izin veriliyor (PermitRootLogin yes): PermitRootLogin yes ayari root hesabina dogrudan SSH ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 2,
+                  "startColumn": 1,
+                  "endLine": 2,
+                  "snippet": {
+                    "text": "PermitRootLogin yes"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "9196104f7c9c639f2ef5a521f433eb3bf780e9566a3b20dba8312d31005c0bb8"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-SSH-002",
+          "ruleIndex": 62,
+          "level": "warning",
+          "message": {
+            "text": "sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes): Parola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 1,
+                  "endLine": 3,
+                  "snippet": {
+                    "text": "PasswordAuthentication yes"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "7338c1586ff829e29ae44085040484d01417f807e5e93d2bfca2f68f478bde36"
+          },
+          "properties": {
+            "security-severity": "5.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-SSH-003",
+          "ruleIndex": 63,
+          "level": "error",
+          "message": {
+            "text": "sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes): PermitEmptyPasswords yes, parolasi bos hesaplarin SSH ile dogrulanmasina izin verir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 4,
+                  "startColumn": 1,
+                  "endLine": 4,
+                  "snippet": {
+                    "text": "PermitEmptyPasswords yes"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "50c0b751c3bc3be3ba7fca6392e89e7b5c86df162fd1ae90ac788339f59206c9"
+          },
+          "properties": {
+            "security-severity": "9.5",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-SSH-005",
+          "ruleIndex": 64,
+          "level": "note",
+          "message": {
+            "text": "sshd: X11 yonlendirme acik (X11Forwarding yes): X11Forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 5,
+                  "startColumn": 1,
+                  "endLine": 5,
+                  "snippet": {
+                    "text": "X11Forwarding yes"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "d7a8ba73aacdcc765a908f95971240b3298d9c55ded4f26dfc7ce185a77f40cd"
+          },
+          "properties": {
+            "security-severity": "3.0",
+            "category": "config"
+          }
+        },
+        {
+          "ruleId": "CFG-SSH-004",
+          "ruleIndex": 65,
+          "level": "error",
+          "message": {
+            "text": "sshd: eski SSH protokol surumu 1 etkin (Protocol 1): SSH protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "sshd_config",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 1,
+                  "endLine": 6,
+                  "snippet": {
+                    "text": "Protocol 1"
+                  }
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "kalkanFingerprint/v1": "7aeed1d1a6a11c5bd0375b8cdb8c3faeb552e9e23ee66daf8171aabdb584e0e7"
+          },
+          "properties": {
+            "security-severity": "8.0",
+            "category": "config"
+          }
+        }
+      ],
+      "columnKind": "utf16CodeUnits"
+    }
+  ]
+}

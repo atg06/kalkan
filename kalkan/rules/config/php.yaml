@@ -1,0 +1,38 @@
+# OZ-008: php yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-PHP-001
+id: CFG-PHP-001
+category: config
+info:
+  name: "php.ini: display_errors acik"
+  severity: medium
+  description: "display_errors On; hata mesajlari (dosya yollari, SQL, yigin izi) kullaniciya gosterilir."
+  remediation: "Uretimde display_errors=Off, log_errors=On ayarlayin ve hatalari error_log dosyasina yazdirin."
+  references: ["https://www.php.net/manual/en/ini.core.php", "https://owasp.org/www-project-top-ten/"]
+  tags: ["php", "debug"]
+  cwe: ["CWE-209"]
+scope:
+  globs: ["php.ini", "php.ini-production", ".user.ini"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*display_errors[ \\t]*=[ \\t]*(?:On|1|true|yes|stdout|stderr)\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-PHP-002
+id: CFG-PHP-002
+category: config
+info:
+  name: "php.ini: expose_php acik"
+  severity: low
+  description: "expose_php On; X-Powered-By basligi PHP surumunu ifsa eder."
+  remediation: "expose_php=Off yapin."
+  references: ["https://www.php.net/manual/en/ini.core.php", "https://owasp.org/www-project-top-ten/"]
+  tags: ["php"]
+  cwe: ["CWE-200"]
+scope:
+  globs: ["php.ini", "php.ini-production", ".user.ini"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*expose_php[ \\t]*=[ \\t]*(?:On|1|true|yes)\\b"]
+    case-insensitive: true

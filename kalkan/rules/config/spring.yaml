@@ -1,0 +1,38 @@
+# OZ-008: spring yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-SPR-001
+id: CFG-SPR-001
+category: config
+info:
+  name: "Spring Boot: tum actuator uc noktalari acik (properties)"
+  severity: high
+  description: "management.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar."
+  remediation: "Yalniz gerekli uc noktalari listeleyin (include=health,info) ve actuator'u Spring Security ile koruyun."
+  references: ["https://docs.spring.io/spring-boot/reference/actuator/endpoints.html", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["spring", "java", "actuator"]
+  cwe: ["CWE-200", "CWE-284"]
+scope:
+  globs: ["application*.properties"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*management\\.endpoints\\.web\\.exposure\\.include[ \\t]*[=:][ \\t]*['\"]?\\*"]
+---
+# OZ-008: config denetimi - CFG-SPR-002
+id: CFG-SPR-002
+category: config
+info:
+  name: "Spring Boot: tum actuator uc noktalari acik (yaml)"
+  severity: high
+  description: "exposure.include degeri '*'; tum actuator uc noktalari (env, heapdump, beans...) web uzerinden erisilebilir olur."
+  remediation: "Yalniz gerekli uc noktalari listeleyin (include: health,info) ve actuator'u Spring Security ile koruyun."
+  references: ["https://docs.spring.io/spring-boot/reference/actuator/endpoints.html", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["spring", "java", "actuator"]
+  cwe: ["CWE-200", "CWE-284"]
+scope:
+  globs: ["application*.yml", "application*.yaml"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*exposure:[ \\t]*$"]
+  - type: regex
+    regex: ["^[ \\t]*include:[ \\t]*(?:['\"]\\*['\"]|\\[[ \\t]*['\"]\\*['\"][ \\t]*\\])"]

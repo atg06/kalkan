@@ -1,0 +1,15 @@
+# OZ-006
+id: DEP-PIN-001
+category: deps
+info:
+  name: Surumu sabitlenmemis Python bagimliligi
+  severity: low
+  description: requirements dosyasinda surum "==" ile sabitlenmemis; kurulum zamanla degisebilir.
+  remediation: "Bagimliligi tam surume sabitleyin (paket==1.2.3) ya da hash'li kilit dosyasi (pip-compile) kullanin."
+  references: [https://pip.pypa.io/en/stable/topics/repeatable-installs/]
+  tags: [supply-chain, reproducibility]
+  cwe: [CWE-1357]
+scope:
+  globs: ["*requirements*.txt", "requirements/*.txt"]
+kind: python
+check: deps_pin

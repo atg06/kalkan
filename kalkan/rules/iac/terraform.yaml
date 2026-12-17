@@ -1,0 +1,225 @@
+# OZ-005: IaC kuralları - Terraform (HCL) (Hadolint / Checkov / Trivy / kube-score yaklaşımı)
+id: IAC-TF-001
+category: iac
+info:
+  name: "Terraform: S3 kovası herkese açık ACL"
+  severity: high
+  description: "S3 ACL değeri public-read/public-read-write/authenticated-read; kova içeriği herkese açılabilir."
+  remediation: "ACL'yi private yapın ve BucketOwnerEnforced ile ACL'leri devre dışı bırakın; erişimi IAM/bucket policy ile verin."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+    - "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+  tags: [iac, terraform, aws, s3]
+  cwe: [CWE-732, CWE-284]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_s3_public_acl
+---
+id: IAC-TF-002
+category: iac
+info:
+  name: "Terraform: S3 public access block devre dışı"
+  severity: high
+  description: "aws_s3_bucket_public_access_block içinde en az bir koruma false; kova politikası/ACL ile herkese açılabilir."
+  remediation: "block_public_acls, block_public_policy, ignore_public_acls ve restrict_public_buckets değerlerinin hepsini true yapın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_public_access_block"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, s3]
+  cwe: [CWE-284]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_s3_public_access_block_off
+---
+id: IAC-TF-003
+category: iac
+info:
+  name: "Terraform: S3 kovasında sunucu tarafı şifreleme yok"
+  severity: medium
+  description: "S3 kovası için varsayılan şifreleme yapılandırılmamış (aynı dosyada ilgili şifreleme kaynağı bulunamadı)."
+  remediation: "aws_s3_bucket_server_side_encryption_configuration ile SSE-KMS (tercihen) veya SSE-S3 varsayılan şifrelemesi tanımlayın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, s3, encryption]
+  cwe: [CWE-311]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_s3_no_encryption
+---
+id: IAC-TF-004
+category: iac
+info:
+  name: "Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0'a açıyor"
+  severity: high
+  description: "Giriş kuralı SSH (22) portunu tüm internete açıyor; kaba kuvvet ve istismar saldırılarına davet çıkarır."
+  remediation: "cidr_blocks değerini yönetim ağı/VPN CIDR'ına daraltın veya SSM Session Manager gibi portsuz erişim kullanın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+    - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+  tags: [iac, terraform, aws, network]
+  cwe: [CWE-284, CWE-668]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_sg_open_ssh
+---
+id: IAC-TF-005
+category: iac
+info:
+  name: "Terraform: güvenlik grubu RDP (3389) portunu 0.0.0.0/0'a açıyor"
+  severity: high
+  description: "Giriş kuralı RDP (3389) portunu tüm internete açıyor; kaba kuvvet ve istismar saldırılarına davet çıkarır."
+  remediation: "cidr_blocks değerini yönetim ağı/VPN CIDR'ına daraltın veya SSM Session Manager gibi portsuz erişim kullanın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+    - "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+  tags: [iac, terraform, aws, network]
+  cwe: [CWE-284, CWE-668]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_sg_open_rdp
+---
+id: IAC-TF-006
+category: iac
+info:
+  name: "Terraform: RDS örneği internetten erişilebilir"
+  severity: high
+  description: "publicly_accessible = true olan veritabanı genel IP alır ve internetten erişilebilir hale gelir."
+  remediation: "publicly_accessible = false yapın; veritabanını özel alt ağlarda tutun, erişimi uygulama güvenlik grubuyla sınırlayın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, rds]
+  cwe: [CWE-284]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_rds_public
+---
+id: IAC-TF-007
+category: iac
+info:
+  name: "Terraform: RDS depolama şifrelemesi kapalı"
+  severity: high
+  description: "storage_encrypted true değil; veritabanı diski ve yedekleri şifrelenmez."
+  remediation: "storage_encrypted = true ve gerekiyorsa kms_key_id tanımlayın (mevcut örnekler için şifreli anlık görüntüden yeniden oluşturun)."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, rds, encryption]
+  cwe: [CWE-311]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_rds_unencrypted
+---
+id: IAC-TF-008
+category: iac
+info:
+  name: "Terraform: EBS birimi şifrelenmemiş"
+  severity: high
+  description: "EBS birimi (veya EC2 blok aygıtı) encrypted = true olmadan tanımlanmış; disk verisi açık metin tutulur."
+  remediation: "encrypted = true ve gerekiyorsa kms_key_id ayarlayın; hesap düzeyinde varsayılan EBS şifrelemesini açın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, ebs, encryption]
+  cwe: [CWE-311]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_ebs_unencrypted
+---
+id: IAC-TF-009
+category: iac
+info:
+  name: "Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*)"
+  severity: critical
+  description: "Allow etkili ifadede Action \"*\" ve Resource \"*\" birlikte kullanılıyor; tam yönetici yetkisi verilir."
+  remediation: "En az ayrıcalık: yalnızca gereken eylemleri ve kaynak ARN'lerini listeleyin; IAM Access Analyzer ile politikayı doğrulayın."
+  references:
+    - "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy"
+  tags: [iac, terraform, aws, iam]
+  cwe: [CWE-269, CWE-732]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_iam_wildcard_policy
+---
+id: IAC-TF-010
+category: iac
+info:
+  name: "Terraform: CloudTrail günlüğü kapalı"
+  severity: high
+  description: "aws_cloudtrail için enable_logging = false; hesap etkinliği denetim kaydı tutulmaz."
+  remediation: "enable_logging değerini true yapın (varsayılan) ve izi çok bölgeli, log dosya doğrulamalı yapılandırın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/cloudtrail"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, logging]
+  cwe: [CWE-778]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_cloudtrail_logging_off
+---
+id: IAC-TF-011
+category: iac
+info:
+  name: "Terraform: S3 erişim günlüğü (logging) kapalı"
+  severity: low
+  description: "S3 kovası için erişim günlüğü yapılandırılmamış (aynı dosyada aws_s3_bucket_logging bulunamadı)."
+  remediation: "logging bloğu veya aws_s3_bucket_logging kaynağı ile erişim günlüklerini ayrı bir kovaya yazdırın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_logging"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, s3, logging]
+  cwe: [CWE-778]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_s3_no_logging
+---
+id: IAC-TF-012
+category: iac
+info:
+  name: "Terraform: yük dengeleyici erişim günlüğü kapalı"
+  severity: low
+  description: "aws_lb/aws_elb için access_logs tanımlı değil ya da enabled = false."
+  remediation: "access_logs { bucket = ..., enabled = true } bloğunu ekleyin."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/lb#access_logs"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, logging, elb]
+  cwe: [CWE-778]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_lb_access_logs_off
+---
+id: IAC-TF-013
+category: iac
+info:
+  name: "Terraform: KMS anahtar rotasyonu kapalı"
+  severity: medium
+  description: "Simetrik KMS anahtarında enable_key_rotation true değil; anahtar yıllık otomatik döndürülmez."
+  remediation: "enable_key_rotation = true ayarlayın."
+  references:
+    - "https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/kms_key#enable_key_rotation"
+    - "https://www.cisecurity.org/benchmark/amazon_web_services"
+  tags: [iac, terraform, aws, kms, encryption]
+  cwe: [CWE-324]
+scope:
+  globs: ["*.tf"]
+kind: python
+check: tf_kms_rotation_off

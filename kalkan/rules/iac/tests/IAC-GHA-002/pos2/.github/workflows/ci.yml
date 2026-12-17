@@ -1,0 +1,13 @@
+name: ci
+on: push
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Say
+        run: |
+          set -e
+          echo ${{ github.event.pull_request.body }}
+          echo ${{ github.head_ref }}

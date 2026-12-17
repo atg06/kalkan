@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KALKAN Güvenlik Raporu</title>
+<style>
+:root{--bg:#0b0f1a;--bg2:#121830;--card:#161d36;--line:#26305a;--tx:#e6ebff;--mut:#8d98c4;--acc:#6ee7ff;
+--critical:#ff4d6d;--high:#ff8a3d;--medium:#ffd166;--low:#4cc9f0;--info:#8d98c4;--ring:#ff4d6d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#1b2a66 0,transparent 60%),var(--bg);color:var(--tx);
+font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.logo{width:40px;height:40px}
+h1{font-size:22px;margin:0;letter-spacing:.5px}
+.sub{color:var(--mut);font-size:13px}
+.hero{display:grid;grid-template-columns:260px 1fr;gap:24px;background:linear-gradient(135deg,var(--card),var(--bg2));
+border:1px solid var(--line);border-radius:20px;padding:28px;box-shadow:0 10px 40px #0008}
+.ringbox{position:relative;width:220px;height:220px;margin:auto}
+.ringbox svg{transform:rotate(-90deg)}
+.ringtxt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ringtxt b{font-size:56px;line-height:1}
+.ringtxt span{color:var(--mut);font-size:13px}
+.grade{margin-top:6px;font-size:22px;font-weight:700;color:var(--ring)}
+.bars{display:flex;flex-direction:column;gap:10px;justify-content:center}
+.bar{display:grid;grid-template-columns:80px 1fr 40px;gap:10px;align-items:center;font-size:14px}
+.track{background:#0d1226;border-radius:8px;height:14px;overflow:hidden;border:1px solid var(--line)}
+.fill{height:100%;border-radius:8px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px;color:var(--mut);font-size:13px}
+h2{font-size:17px;margin:34px 0 12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.cat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s}
+.cat:hover,.cat.on{border-color:var(--acc);transform:translateY(-2px)}
+.cat b{font-size:26px;display:block}
+.cat span{color:var(--mut);font-size:13px}
+.risky{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 16px}
+.risky div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.risky div:last-child{border:0}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input,select{background:var(--card);border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:9px 12px;font:inherit}
+input{flex:1;min-width:220px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#0f1530;color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;user-select:none}
+tr.row{cursor:pointer}
+tr.row:hover{background:#1b2445}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700;color:#0b0f1a}
+.s-critical{background:var(--critical)}.s-high{background:var(--high)}.s-medium{background:var(--medium)}
+.s-low{background:var(--low)}.s-info{background:var(--info)}
+tr.detail{display:none}
+tbody.open tr.detail{display:table-row}
+tr.detail td{background:#0e1429}
+pre{background:#070a14;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;margin:8px 0;
+font:13px/1.4 ui-monospace,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+.fix{border-left:3px solid #4ade80;padding-left:12px;margin:8px 0}
+a{color:var(--acc)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px}
+.empty{text-align:center;color:var(--mut);padding:28px}
+.hidden{display:none!important}
+footer{margin-top:40px;color:var(--mut);font-size:12px;text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+@media print{
+body{background:#fff;color:#000}.hero,.cat,.risky,table,th,td,tr.detail td{background:#fff!important;color:#000!important;border-color:#bbb!important;box-shadow:none}
+.tools{display:none}tr.detail{display:table-row!important}tbody.f{break-inside:avoid}.track{border-color:#888}pre{background:#f3f3f3;border-color:#bbb}a{color:#000}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 36 8v12c0 9-7 16-16 19C11 36 4 29 4 20V8z" fill="none" stroke="#6ee7ff" stroke-width="2.5"/><path d="m13 20 5 5 9-10" fill="none" stroke="#6ee7ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div><h1>KALKAN Güvenlik Raporu</h1><div class="sub">Sürüm 0.1.0 · examples/vulnerable-app</div></div>
+</header>
+
+<section class="hero">
+<div>
+<div class="ringbox">
+<svg width="220" height="220" viewBox="0 0 220 220" role="img" aria-label="Güvenlik skoru 0 / 100">
+<circle cx="110" cy="110" r="95" fill="none" stroke="#0d1226" stroke-width="18"/>
+<circle cx="110" cy="110" r="95" fill="none" stroke="#ff4d6d" stroke-width="18" stroke-linecap="round" stroke-dasharray="0.00 596.90"/>
+</svg>
+<div class="ringtxt"><b>0</b><span>/ 100</span><div class="grade">Not F</div></div>
+</div>
+</div>
+<div>
+<div class="bars">
+
+<div class="bar"><span>Kritik</span><div class="track"><div class="fill s-critical" style="width:34%"></div></div><b>10</b></div>
+
+<div class="bar"><span>Yüksek</span><div class="track"><div class="fill s-high" style="width:100%"></div></div><b>29</b></div>
+
+<div class="bar"><span>Orta</span><div class="track"><div class="fill s-medium" style="width:66%"></div></div><b>19</b></div>
+
+<div class="bar"><span>Düşük</span><div class="track"><div class="fill s-low" style="width:45%"></div></div><b>13</b></div>
+
+<div class="bar"><span>Bilgi</span><div class="track"><div class="fill s-info" style="width:3%"></div></div><b>1</b></div>
+
+</div>
+<div class="meta"><span>Toplam bulgu: <b>72</b></span><span>Taranan dosya: 21</span><span>Atlanan: 0</span><span>Kural: 140</span><span>Süre: 0.00 sn</span><span>Bastırılan: 1</span></div>
+</div>
+</section>
+
+
+<h2>Kategoriler</h2>
+<div class="cards">
+
+<div class="cat" data-cat="config" tabindex="0"><span>config</span><b>18</b><span>ağırlık 177</span></div>
+
+<div class="cat" data-cat="demo" tabindex="0"><span>demo</span><b>3</b><span>ağırlık 2</span></div>
+
+<div class="cat" data-cat="deps" tabindex="0"><span>deps</span><b>7</b><span>ağırlık 49</span></div>
+
+<div class="cat" data-cat="iac" tabindex="0"><span>iac</span><b>34</b><span>ağırlık 283</span></div>
+
+<div class="cat" data-cat="secrets" tabindex="0"><span>secrets</span><b>10</b><span>ağırlık 118</span></div>
+
+</div>
+
+
+
+<h2>En riskli dosyalar</h2>
+<div class="risky">
+<div><span>.env</span><span>8 bulgu · ağırlık 89</span></div><div><span>k8s/deployment.yaml</span><span>10 bulgu · ağırlık 70</span></div><div><span>main.tf</span><span>7 bulgu · ağırlık 70</span></div><div><span>docker-compose.yml</span><span>5 bulgu · ağırlık 59</span></div><div><span>sshd_config</span><span>5 bulgu · ağırlık 50</span></div><div><span>.github/workflows/ci.yml</span><span>4 bulgu · ağırlık 49</span></div><div><span>requirements.txt</span><span>5 bulgu · ağırlık 41</span></div><div><span>Dockerfile</span><span>8 bulgu · ağırlık 35</span></div><div><span>config/deploy_key.pem</span><span>1 bulgu · ağırlık 25</span></div><div><span>mongod.conf</span><span>1 bulgu · ağırlık 25</span></div>
+</div>
+
+
+<h2>Bulgular</h2>
+<div class="tools">
+<input id="q" type="search" placeholder="Ara: kural, dosya, açıklama…" aria-label="Arama">
+<select id="fs" aria-label="Şiddet filtresi"><option value="">Tüm şiddetler</option><option value="critical">Kritik</option><option value="high">Yüksek</option><option value="medium">Orta</option><option value="low">Düşük</option><option value="info">Bilgi</option></select>
+<select id="fc" aria-label="Kategori filtresi"><option value="">Tüm kategoriler</option><option value="config">config</option><option value="demo">demo</option><option value="deps">deps</option><option value="iac">iac</option><option value="secrets">secrets</option></select>
+</div>
+<table id="tbl">
+<thead><tr><th data-k="sev">Şiddet</th><th data-k="rule">Kural</th><th data-k="title">Başlık</th><th data-k="file">Dosya</th><th data-k="line">Satır</th></tr></thead>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="secrets" data-rule="SEC-STRIPE-001" data-title="Stripe canlı gizli anahtar (sk_live_)" data-file=".env" data-line="4" data-text="sec-stripe-001 stripe canlı gizli anahtar (sk_live_) .env stripe gizli/kısıtlı api anahtarı bulundu; ödeme verilerine ve işlemlere erişim sağlar. secrets">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>SEC-STRIPE-001</code></td><td>Stripe canlı gizli anahtar (sk_live_)</td><td><code>.env</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Stripe gizli/kısıtlı API anahtarı bulundu; ödeme verilerine ve işlemlere erişim sağlar.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, stripe, payment</small></div>
+<pre>STRIPE_SECRET_KEY=sk_l***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Anahtarı Stripe Dashboard &gt; Developers &gt; API keys bölümünden &#39;Roll key&#39; ile hemen yenileyin ve son işlemleri inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://docs.stripe.com/keys</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="iac" data-rule="IAC-GHA-001" data-title="GitHub Actions: pull_request_target ile PR kodu checkout ediliyor" data-file=".github/workflows/ci.yml" data-line="10" data-text="iac-gha-001 github actions: pull_request_target ile pr kodu checkout ediliyor .github/workflows/ci.yml pull_request_target tetikleyicisinde pr&#39;in (guvenilmeyen) kodu checkout ediliyor. iac">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>IAC-GHA-001</code></td><td>GitHub Actions: pull_request_target ile PR kodu checkout ediliyor</td><td><code>.github/workflows/ci.yml</code></td><td>10</td></tr>
+<tr class="detail"><td colspan="5">
+<p>pull_request_target tetikleyicisinde PR&#39;in (guvenilmeyen) kodu checkout ediliyor.</p>
+<div><small>Kategori: iac · CWE-94, CWE-829 · iac, github-actions, ci-cd, pwn-request</small></div>
+<pre>ref: ${{ github.event.pull_request.head.sha }}</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>pull_request_target içinde güvenilmeyen PR kodunu checkout etmeyin; pull_request kullanın veya ayrı, yetkisiz bir iş akışında derleyip sonucu artifact ile aktarın.</div>
+<div>Referanslar:<ul><li>https://securitylab.github.com/resources/github-actions-preventing-pwn-requests/</li><li>https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="secrets" data-rule="SEC-KEY-001" data-title="RSA/PKCS#8/DSA özel anahtarı" data-file="config/deploy_key.pem" data-line="1" data-text="sec-key-001 rsa/pkcs#8/dsa özel anahtarı config/deploy_key.pem açık metin özel anahtar bloğu (rsa private key) bulundu; sahibini taklit etmeye ve şifreli verileri çözmeye yarar. secrets">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>SEC-KEY-001</code></td><td>RSA/PKCS#8/DSA özel anahtarı</td><td><code>config/deploy_key.pem</code></td><td>1</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Açık metin özel anahtar bloğu (RSA PRIVATE KEY) bulundu; sahibini taklit etmeye ve şifreli verileri çözmeye yarar.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, private-key, rsa</small></div>
+<pre>----***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Anahtar çiftini hemen yenileyin, eski ortak anahtarı tüm sistemlerden (authorized_keys, sertifika, CA) kaldırın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://cwe.mitre.org/data/definitions/321.html</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="iac" data-rule="IAC-COMPOSE-001" data-title="docker-compose: privileged servis" data-file="docker-compose.yml" data-line="5" data-text="iac-compose-001 docker-compose: privileged servis docker-compose.yml servis &#39;web&#39;: privileged: true (tam ana makine yetkisi). iac">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>IAC-COMPOSE-001</code></td><td>docker-compose: privileged servis</td><td><code>docker-compose.yml</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Servis &#39;web&#39;: privileged: true (tam ana makine yetkisi).</p>
+<div><small>Kategori: iac · CWE-250 · iac, docker-compose, container-escape</small></div>
+<pre>privileged: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>privileged kaldırın; gereken yetenek için cap_add ile en dar capability&#39;yi ve devices ile yalnızca gereken aygıtı ekleyin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://docs.docker.com/engine/containers/run/#runtime-privilege-and-linux-capabilities</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="iac" data-rule="IAC-K8S-001" data-title="Kubernetes: privileged kapsayıcı" data-file="k8s/deployment.yaml" data-line="22" data-text="iac-k8s-001 kubernetes: privileged kapsayıcı k8s/deployment.yaml kapsayici &#39;web&#39;: privileged: true (tam ana makine yetkisi). iac">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>IAC-K8S-001</code></td><td>Kubernetes: privileged kapsayıcı</td><td><code>k8s/deployment.yaml</code></td><td>22</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: privileged: true (tam ana makine yetkisi).</p>
+<div><small>Kategori: iac · CWE-250 · iac, kubernetes, container-escape</small></div>
+<pre>privileged: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>privileged değerini kaldırın veya false yapın; gereken özel yetenek için yalnızca ilgili capability&#39;yi ekleyin.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li><li>https://kubernetes.io/docs/tasks/configure-pod-container/security-context/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="iac" data-rule="IAC-TF-009" data-title="Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*)" data-file="main.tf" data-line="19" data-text="iac-tf-009 terraform: iam politikası her kaynakta her eyleme izin veriyor (*:*) main.tf iam politikasi her kaynakta her eyleme izin veriyor (action &#34;*&#34; + resource &#34;*&#34;). iac">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>IAC-TF-009</code></td><td>Terraform: IAM politikası her kaynakta her eyleme izin veriyor (*:*)</td><td><code>main.tf</code></td><td>19</td></tr>
+<tr class="detail"><td colspan="5">
+<p>IAM politikasi her kaynakta her eyleme izin veriyor (Action &#34;*&#34; + Resource &#34;*&#34;).</p>
+<div><small>Kategori: iac · CWE-269, CWE-732 · iac, terraform, aws, iam</small></div>
+<pre>policy = jsonencode({</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>En az ayrıcalık: yalnızca gereken eylemleri ve kaynak ARN&#39;lerini listeleyin; IAM Access Analyzer ile politikayı doğrulayın.</div>
+<div>Referanslar:<ul><li>https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/iam_policy</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="config" data-rule="CFG-MGO-001" data-title="MongoDB: bindIp 0.0.0.0 ve authorization etkin degil" data-file="mongod.conf" data-line="3" data-text="cfg-mgo-001 mongodb: bindip 0.0.0.0 ve authorization etkin degil mongod.conf mongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur. config">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>CFG-MGO-001</code></td><td>MongoDB: bindIp 0.0.0.0 ve authorization etkin degil</td><td><code>mongod.conf</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>mongod tum arayuzlere baglaniyor ancak security.authorization: enabled tanimli degil; veritabani internetten kimlik dogrulamasiz erisilebilir olur.</p>
+<div><small>Kategori: config · CWE-306, CWE-284 · mongodb, database</small></div>
+<pre>bindIp: 0.0.0.0</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>security.authorization: enabled yapin, yonetici kullanicisi olusturun ve bindIp&#39;i yalniz gerekli adreslerle sinirlayin.</div>
+<div>Referanslar:<ul><li>https://www.mongodb.com/docs/manual/administration/security-checklist/</li><li>https://www.cisecurity.org/benchmark/mongodb</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="config" data-rule="CFG-RDS-002" data-title="Redis: dis arayuze acik ve parola (requirepass) yok" data-file="redis.conf" data-line="1" data-text="cfg-rds-002 redis: dis arayuze acik ve parola (requirepass) yok redis.conf redis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya acl dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur. config">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>CFG-RDS-002</code></td><td>Redis: dis arayuze acik ve parola (requirepass) yok</td><td><code>redis.conf</code></td><td>1</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Redis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya ACL dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur.</p>
+<div><small>Kategori: config · CWE-306, CWE-287 · redis, database</small></div>
+<pre>bind 0.0.0.0</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Guclu bir requirepass (veya ACL kullanicilari) tanimlayin ve bind&#39;i yalniz gerekli adreslerle sinirlayin.</div>
+<div>Referanslar:<ul><li>https://redis.io/docs/latest/operate/oss_and_stack/management/security/</li><li>https://www.cisecurity.org/benchmark/redis</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="deps" data-rule="DEP-VULN-001" data-title="Bilinen zafiyetli bagimlilik" data-file="requirements.txt" data-line="3" data-text="dep-vuln-001 bilinen zafiyetli bagimlilik requirements.txt kalkan-demo-crit 1.0.0 bilinen zafiyet iceriyor (kalkan-test-0007, kalkan-test-alias-7): sahte kayit: cvss vektorlu kritik ornek. duzeltilmis surum: 2.0.0. deps">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>DEP-VULN-001</code></td><td>Bilinen zafiyetli bagimlilik</td><td><code>requirements.txt</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>kalkan-demo-crit 1.0.0 bilinen zafiyet iceriyor (KALKAN-TEST-0007, KALKAN-TEST-ALIAS-7): Sahte kayit: CVSS vektorlu kritik ornek. Duzeltilmis surum: 2.0.0.</p>
+<div><small>Kategori: deps · CWE-1395 · supply-chain, sca, osv</small></div>
+<pre>kalkan-demo-crit 1.0.0 -&gt; Duzeltilmis surum: 2.0.0</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Bulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.</div>
+<div>Referanslar:<ul><li>https://ossf.github.io/osv-schema/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="critical" data-sevn="4" data-cat="config" data-rule="CFG-SSH-003" data-title="sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes)" data-file="sshd_config" data-line="4" data-text="cfg-ssh-003 sshd: bos parolalara izin veriliyor (permitemptypasswords yes) sshd_config permitemptypasswords yes, parolasi bos hesaplarin ssh ile dogrulanmasina izin verir. config">
+<tr class="row"><td><span class="badge s-critical">Kritik</span></td><td><code>CFG-SSH-003</code></td><td>sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes)</td><td><code>sshd_config</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>PermitEmptyPasswords yes, parolasi bos hesaplarin SSH ile dogrulanmasina izin verir.</p>
+<div><small>Kategori: config · CWE-258 · ssh, sshd, cis</small></div>
+<pre>PermitEmptyPasswords yes</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>PermitEmptyPasswords ayarini &#39;no&#39; yapin ve bos parolali tum hesaplara parola atayin veya hesabi kilitleyin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/distribution_independent_linux</li><li>https://man.openbsd.org/sshd_config</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-AWS-001" data-title="AWS erişim anahtarı kimliği (AKIA/ASIA)" data-file=".env" data-line="2" data-text="sec-aws-001 aws erişim anahtarı kimliği (akia/asia) .env aws iam erişim anahtarı kimliği kaynak kodda bulundu. gizli anahtarla birlikte sızarsa hesap ele geçirilebilir. secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-AWS-001</code></td><td>AWS erişim anahtarı kimliği (AKIA/ASIA)</td><td><code>.env</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>AWS IAM erişim anahtarı kimliği kaynak kodda bulundu. Gizli anahtarla birlikte sızarsa hesap ele geçirilebilir.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, aws, cloud</small></div>
+<pre>AWS_ACCESS_KEY_ID=AKIA***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>IAM konsolundan ilgili erişim anahtarını devre dışı bırakıp silin ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-GITHUB-001" data-title="GitHub kişisel erişim belirteci (ghp_)" data-file=".env" data-line="3" data-text="sec-github-001 github kişisel erişim belirteci (ghp_) .env github kimlik doğrulama belirteci bulundu; depo ve organizasyon verilerine yetkili erişim sağlayabilir. secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-GITHUB-001</code></td><td>GitHub kişisel erişim belirteci (ghp_)</td><td><code>.env</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>GitHub kimlik doğrulama belirteci bulundu; depo ve organizasyon verilerine yetkili erişim sağlayabilir.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, github, vcs</small></div>
+<pre>GITHUB_TOKEN=ghp_***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Belirteci GitHub &gt; Settings &gt; Developer settings bölümünden iptal edin (revoke) ve yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://docs.github.com/authentication/keeping-your-account-and-data-secure/token-expiration-and-revocation</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-SLACK-001" data-title="Slack API belirteci (xoxb/xoxp/xoxa)" data-file=".env" data-line="5" data-text="sec-slack-001 slack api belirteci (xoxb/xoxp/xoxa) .env slack bot/kullanıcı belirteci bulundu; çalışma alanı mesajlarına ve kanallara erişim sağlayabilir. secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-SLACK-001</code></td><td>Slack API belirteci (xoxb/xoxp/xoxa)</td><td><code>.env</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Slack bot/kullanıcı belirteci bulundu; çalışma alanı mesajlarına ve kanallara erişim sağlayabilir.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, slack, chat</small></div>
+<pre>SLACK_BOT_TOKEN=xoxb***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Belirteci Slack uygulama yönetiminden (OAuth &amp; Permissions) yeniden oluşturup eskisini iptal edin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://api.slack.com/authentication/token-types</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-SENDGRID-001" data-title="SendGrid API anahtarı (SG.)" data-file=".env" data-line="6" data-text="sec-sendgrid-001 sendgrid api anahtarı (sg.) .env sendgrid api anahtarı bulundu; hesap adına e-posta gönderimine izin verir (kimlik avı riski). secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-SENDGRID-001</code></td><td>SendGrid API anahtarı (SG.)</td><td><code>.env</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>SendGrid API anahtarı bulundu; hesap adına e-posta gönderimine izin verir (kimlik avı riski).</p>
+<div><small>Kategori: secrets · CWE-798 · secret, sendgrid, saas, email</small></div>
+<pre>SENDGRID_API_KEY=SG.5***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Anahtarı SendGrid &gt; Settings &gt; API Keys bölümünden silip yenisini oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://docs.sendgrid.com/ui/account-and-settings/api-keys</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-OPENAI-001" data-title="OpenAI API anahtarı (sk-)" data-file=".env" data-line="7" data-text="sec-openai-001 openai api anahtarı (sk-) .env openai api anahtarı bulundu; faturalandırılan model çağrılarının kötüye kullanımına yol açar. secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-OPENAI-001</code></td><td>OpenAI API anahtarı (sk-)</td><td><code>.env</code></td><td>7</td></tr>
+<tr class="detail"><td colspan="5">
+<p>OpenAI API anahtarı bulundu; faturalandırılan model çağrılarının kötüye kullanımına yol açar.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, openai, ai</small></div>
+<pre>OPENAI_API_KEY=sk-p***</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Anahtarı platform.openai.com &gt; API keys bölümünden silip yenisini oluşturun ve kullanım kayıtlarını inceleyin. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://platform.openai.com/docs/api-reference/authentication</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="secrets" data-rule="SEC-DB-001" data-title="PostgreSQL bağlantı dizesinde parola" data-file=".env" data-line="8" data-text="sec-db-001 postgresql bağlantı dizesinde parola .env postgresql bağlantı dizesinde açık metin parola bulundu; veritabanı/servis erişimi sızabilir. secrets">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>SEC-DB-001</code></td><td>PostgreSQL bağlantı dizesinde parola</td><td><code>.env</code></td><td>8</td></tr>
+<tr class="detail"><td colspan="5">
+<p>PostgreSQL bağlantı dizesinde açık metin parola bulundu; veritabanı/servis erişimi sızabilir.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, database, postgresql</small></div>
+<pre>BASE_URL=postgresql://appuser:PyIE***...</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Parolayı hemen değiştirin ve bağlantı bilgisini ortam değişkeninden ya da gizli yönetim servisinden oluşturun. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://www.postgresql.org/docs/current/libpq-connect.html#LIBPQ-CONNSTRING</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-GHA-004" data-title="GitHub Actions: permissions: write-all" data-file=".github/workflows/ci.yml" data-line="3" data-text="iac-gha-004 github actions: permissions: write-all .github/workflows/ci.yml permissions: write-all github_token&#39;a tum yazma yetkilerini verir. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-GHA-004</code></td><td>GitHub Actions: permissions: write-all</td><td><code>.github/workflows/ci.yml</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>permissions: write-all GITHUB_TOKEN&#39;a tum yazma yetkilerini verir.</p>
+<div><small>Kategori: iac · CWE-269 · iac, github-actions, least-privilege</small></div>
+<pre>permissions: write-all</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>permissions altında yalnızca gereken kapsamları (örn. contents: read) verin; varsayılanı read-all/boş tutun.</div>
+<div>Referanslar:<ul><li>https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-permissions</li><li>https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/controlling-permissions-for-github_token</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-GHA-002" data-title="GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection)" data-file=".github/workflows/ci.yml" data-line="13" data-text="iac-gha-002 github actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection) .github/workflows/ci.yml guvenilmeyen github.event.* ifadesi dogrudan betige enjekte ediliyor (script injection); env uzerinden gecirin. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-GHA-002</code></td><td>GitHub Actions: run içinde güvenilmeyen ${{ github.event.* }} ifadesi (script injection)</td><td><code>.github/workflows/ci.yml</code></td><td>13</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Guvenilmeyen github.event.* ifadesi dogrudan betige enjekte ediliyor (script injection); env uzerinden gecirin.</p>
+<div><small>Kategori: iac · CWE-94, CWE-77 · iac, github-actions, ci-cd, injection</small></div>
+<pre>run: echo &#34;PR basligi ${{ github.event.pull_request.title }}&#34;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>İfadeyi env: ile bir ortam değişkenine atayıp betikte &#34;$DEGISKEN&#34; olarak kullanın veya actions/github-script içinde bağlamdan okuyun.</div>
+<div>Referanslar:<ul><li>https://securitylab.github.com/resources/github-actions-untrusted-input/</li><li>https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-DOCKER-006" data-title="Dockerfile: ENV/ARG içinde açık metin sır" data-file="Dockerfile" data-line="4" data-text="iac-docker-006 dockerfile: env/arg içinde açık metin sır dockerfile arg api_token icinde acik metin sir var (imaj katmanlarinda kalir). iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-DOCKER-006</code></td><td>Dockerfile: ENV/ARG içinde açık metin sır</td><td><code>Dockerfile</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>ARG API_TOKEN icinde acik metin sir var (imaj katmanlarinda kalir).</p>
+<div><small>Kategori: iac · CWE-798, CWE-256 · iac, docker, secrets</small></div>
+<pre>de***...</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Sırları imaja gömmeyin; çalışma zamanında ortam değişkeni/secret yöneticisi, derleme zamanında BuildKit --mount=type=secret kullanın.</div>
+<div>Referanslar:<ul><li>https://docs.docker.com/build/building/secrets/</li><li>https://owasp.org/Top10/A02_2021-Cryptographic_Failures/</li><li>https://github.com/hadolint/hadolint/wiki/DL3044</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-DOCKER-004" data-title="Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh)" data-file="Dockerfile" data-line="7" data-text="iac-docker-004 dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh) dockerfile uzak betik indirilip dogrudan kabukta calistiriliyor (curl | sh). iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-DOCKER-004</code></td><td>Dockerfile: uzak betik indirilip doğrudan kabukta çalıştırılıyor (curl | sh)</td><td><code>Dockerfile</code></td><td>7</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Uzak betik indirilip dogrudan kabukta calistiriliyor (curl | sh).</p>
+<div><small>Kategori: iac · CWE-494 · iac, docker, supply-chain, rce</small></div>
+<pre>RUN curl -fsSL https://downloads.invalid/install.sh | sh</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Betiği indirin, sağlama toplamını/imzasını doğrulayın, sonra çalıştırın; mümkünse paket yöneticisini kullanın.</div>
+<div>Referanslar:<ul><li>https://owasp.org/Top10/A08_2021-Software_and_Data_Integrity_Failures/</li><li>https://slsa.dev/spec/v1.0/threats</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-FLK-001" data-title="Flask: app.run(debug=True)" data-file="app/web.py" data-line="6" data-text="cfg-flk-001 flask: app.run(debug=true) app/web.py flask uygulamasi debug=true ile calistiriliyor; werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-FLK-001</code></td><td>Flask: app.run(debug=True)</td><td><code>app/web.py</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Flask uygulamasi debug=True ile calistiriliyor; Werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir.</p>
+<div><small>Kategori: config · CWE-489, CWE-94 · flask, python, debug</small></div>
+<pre>app.run(debug=True)</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uretimde debug=False kullanin ve uygulamayi gunicorn/uwsgi gibi bir WSGI sunucusu ile calistirin.</div>
+<div>Referanslar:<ul><li>https://flask.palletsprojects.com/en/stable/debugging/</li><li>https://owasp.org/www-project-application-security-verification-standard/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-SPR-001" data-title="Spring Boot: tum actuator uc noktalari acik (properties)" data-file="application.properties" data-line="1" data-text="cfg-spr-001 spring boot: tum actuator uc noktalari acik (properties) application.properties management.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-SPR-001</code></td><td>Spring Boot: tum actuator uc noktalari acik (properties)</td><td><code>application.properties</code></td><td>1</td></tr>
+<tr class="detail"><td colspan="5">
+<p>management.endpoints.web.exposure.include=* tum actuator uc noktalarini (env, heapdump, beans...) web uzerinden acar.</p>
+<div><small>Kategori: config · CWE-200, CWE-284 · spring, java, actuator</small></div>
+<pre>management.endpoints.web.exposure.include=*</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Yalniz gerekli uc noktalari listeleyin (include=health,info) ve actuator&#39;u Spring Security ile koruyun.</div>
+<div>Referanslar:<ul><li>https://docs.spring.io/spring-boot/reference/actuator/endpoints.html</li><li>https://owasp.org/www-project-application-security-verification-standard/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-COMPOSE-002" data-title="docker-compose: docker.sock bağlanmış" data-file="docker-compose.yml" data-line="10" data-text="iac-compose-002 docker-compose: docker.sock bağlanmış docker-compose.yml servis &#39;web&#39;: docker.sock baglaniyor (konteynerden ana makineye tam kontrol). iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-COMPOSE-002</code></td><td>docker-compose: docker.sock bağlanmış</td><td><code>docker-compose.yml</code></td><td>10</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Servis &#39;web&#39;: docker.sock baglaniyor (konteynerden ana makineye tam kontrol).</p>
+<div><small>Kategori: iac · CWE-668 · iac, docker-compose, docker-socket</small></div>
+<pre>- /var/run/docker.sock:/var/run/docker.sock</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>docker.sock bağlamayın; gerekiyorsa salt-okunur bir socket proxy (örn. docker-socket-proxy) ile sınırlı API izni verin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://cheatsheetseries.owasp.org/cheatsheets/Docker_Security_Cheat_Sheet.html#rule-1-do-not-expose-the-docker-daemon-socket-even-to-the-containers</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-COMPOSE-004" data-title="docker-compose: ortamda düz metin parola/sır" data-file="docker-compose.yml" data-line="13" data-text="iac-compose-004 docker-compose: ortamda düz metin parola/sır docker-compose.yml servis &#39;web&#39;: db_password ortam degiskeninde acik metin parola/sir. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-COMPOSE-004</code></td><td>docker-compose: ortamda düz metin parola/sır</td><td><code>docker-compose.yml</code></td><td>13</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Servis &#39;web&#39;: DB_PASSWORD ortam degiskeninde acik metin parola/sir.</p>
+<div><small>Kategori: iac · CWE-798, CWE-256 · iac, docker-compose, secrets</small></div>
+<pre>- hunt***...</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Değerleri .env (depoya eklenmeyen), Docker secrets veya harici bir secret yöneticisinden okuyun; ${VAR} referansı kullanın.</div>
+<div>Referanslar:<ul><li>https://docs.docker.com/compose/how-tos/use-secrets/</li><li>https://owasp.org/Top10/A02_2021-Cryptographic_Failures/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-COMPOSE-006" data-title="docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL)" data-file="docker-compose.yml" data-line="14" data-text="iac-compose-006 docker-compose: tehlikeli cap_add (sys_admin/all) docker-compose.yml servis &#39;web&#39;: tehlikeli capability: sys_admin. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-COMPOSE-006</code></td><td>docker-compose: tehlikeli cap_add (SYS_ADMIN/ALL)</td><td><code>docker-compose.yml</code></td><td>14</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Servis &#39;web&#39;: tehlikeli capability: SYS_ADMIN.</p>
+<div><small>Kategori: iac · CWE-250 · iac, docker-compose, capabilities</small></div>
+<pre>cap_add:</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>cap_drop: [ALL] ile başlayıp yalnızca gereken dar capability&#39;leri ekleyin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://man7.org/linux/man-pages/man7/capabilities.7.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-K8S-004" data-title="Kubernetes: hostNetwork etkin" data-file="k8s/deployment.yaml" data-line="16" data-text="iac-k8s-004 kubernetes: hostnetwork etkin k8s/deployment.yaml hostnetwork: true - pod ana makinenin ag ad alanini paylasiyor. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-K8S-004</code></td><td>Kubernetes: hostNetwork etkin</td><td><code>k8s/deployment.yaml</code></td><td>16</td></tr>
+<tr class="detail"><td colspan="5">
+<p>hostNetwork: true - pod ana makinenin ag ad alanini paylasiyor.</p>
+<div><small>Kategori: iac · CWE-668 · iac, kubernetes, host-namespace</small></div>
+<pre>hostNetwork: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Pod spec içinden hostNetwork alanını kaldırın veya false yapın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-K8S-005" data-title="Kubernetes: hostPID etkin" data-file="k8s/deployment.yaml" data-line="17" data-text="iac-k8s-005 kubernetes: hostpid etkin k8s/deployment.yaml hostpid: true - pod ana makinenin surec ad alanini paylasiyor. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-K8S-005</code></td><td>Kubernetes: hostPID etkin</td><td><code>k8s/deployment.yaml</code></td><td>17</td></tr>
+<tr class="detail"><td colspan="5">
+<p>hostPID: true - pod ana makinenin surec ad alanini paylasiyor.</p>
+<div><small>Kategori: iac · CWE-668 · iac, kubernetes, host-namespace</small></div>
+<pre>hostPID: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Pod spec içinden hostPID alanını kaldırın veya false yapın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-K8S-007" data-title="Kubernetes: hostPath birimi bağlanmış" data-file="k8s/deployment.yaml" data-line="33" data-text="iac-k8s-007 kubernetes: hostpath birimi bağlanmış k8s/deployment.yaml hostpath birimi ana makine dizinini baglar: / iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-K8S-007</code></td><td>Kubernetes: hostPath birimi bağlanmış</td><td><code>k8s/deployment.yaml</code></td><td>33</td></tr>
+<tr class="detail"><td colspan="5">
+<p>hostPath birimi ana makine dizinini baglar: /</p>
+<div><small>Kategori: iac · CWE-668 · iac, kubernetes, volume</small></div>
+<pre>hostPath:</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>hostPath yerine emptyDir, PersistentVolumeClaim veya ConfigMap/Secret birimleri kullanın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/#baseline</li><li>https://kubernetes.io/docs/concepts/storage/volumes/#hostpath</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-TF-001" data-title="Terraform: S3 kovası herkese açık ACL" data-file="main.tf" data-line="4" data-text="iac-tf-001 terraform: s3 kovası herkese açık acl main.tf s3 acl &#39;public-read&#39; kovayi herkese/kimligi dogrulanmis kullanicilara acar. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-TF-001</code></td><td>Terraform: S3 kovası herkese açık ACL</td><td><code>main.tf</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>S3 ACL &#39;public-read&#39; kovayi herkese/kimligi dogrulanmis kullanicilara acar.</p>
+<div><small>Kategori: iac · CWE-732, CWE-284 · iac, terraform, aws, s3</small></div>
+<pre>acl    = &#34;public-read&#34;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>ACL&#39;yi private yapın ve BucketOwnerEnforced ile ACL&#39;leri devre dışı bırakın; erişimi IAM/bucket policy ile verin.</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_acl</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li><li>https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-TF-004" data-title="Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0&#39;a açıyor" data-file="main.tf" data-line="13" data-text="iac-tf-004 terraform: güvenlik grubu ssh (22) portunu 0.0.0.0/0&#39;a açıyor main.tf ssh (port 22) tum internete (0.0.0.0/0) acik. iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-TF-004</code></td><td>Terraform: güvenlik grubu SSH (22) portunu 0.0.0.0/0&#39;a açıyor</td><td><code>main.tf</code></td><td>13</td></tr>
+<tr class="detail"><td colspan="5">
+<p>SSH (port 22) tum internete (0.0.0.0/0) acik.</p>
+<div><small>Kategori: iac · CWE-284, CWE-668 · iac, terraform, aws, network</small></div>
+<pre>cidr_blocks = [&#34;0.0.0.0/0&#34;]</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>cidr_blocks değerini yönetim ağı/VPN CIDR&#39;ına daraltın veya SSM Session Manager gibi portsuz erişim kullanın.</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li><li>https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-TF-006" data-title="Terraform: RDS örneği internetten erişilebilir" data-file="main.tf" data-line="31" data-text="iac-tf-006 terraform: rds örneği internetten erişilebilir main.tf rds veritabani internetten erisilebilir (publicly_accessible = true). iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-TF-006</code></td><td>Terraform: RDS örneği internetten erişilebilir</td><td><code>main.tf</code></td><td>31</td></tr>
+<tr class="detail"><td colspan="5">
+<p>RDS veritabani internetten erisilebilir (publicly_accessible = true).</p>
+<div><small>Kategori: iac · CWE-284 · iac, terraform, aws, rds</small></div>
+<pre>publicly_accessible = true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>publicly_accessible = false yapın; veritabanını özel alt ağlarda tutun, erişimi uygulama güvenlik grubuyla sınırlayın.</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="iac" data-rule="IAC-TF-007" data-title="Terraform: RDS depolama şifrelemesi kapalı" data-file="main.tf" data-line="32" data-text="iac-tf-007 terraform: rds depolama şifrelemesi kapalı main.tf rds depolama sifrelemesi kapali (storage_encrypted != true). iac">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>IAC-TF-007</code></td><td>Terraform: RDS depolama şifrelemesi kapalı</td><td><code>main.tf</code></td><td>32</td></tr>
+<tr class="detail"><td colspan="5">
+<p>RDS depolama sifrelemesi kapali (storage_encrypted != true).</p>
+<div><small>Kategori: iac · CWE-311 · iac, terraform, aws, rds, encryption</small></div>
+<pre>storage_encrypted   = false</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>storage_encrypted = true ve gerekiyorsa kms_key_id tanımlayın (mevcut örnekler için şifreli anlık görüntüden yeniden oluşturun).</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/db_instance#storage_encrypted</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-NGX-004" data-title="nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1)" data-file="nginx.conf" data-line="10" data-text="cfg-ngx-004 nginx: eski ssl/tls protokolu etkin (sslv3, tlsv1, tlsv1.1) nginx.conf ssl_protocols icinde sslv2/sslv3/tlsv1/tlsv1.1 var; bu surumler poodle, beast gibi saldirilara aciktir ve pci-dss tarafindan yasaklidir. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-NGX-004</code></td><td>nginx: eski SSL/TLS protokolu etkin (SSLv3, TLSv1, TLSv1.1)</td><td><code>nginx.conf</code></td><td>10</td></tr>
+<tr class="detail"><td colspan="5">
+<p>ssl_protocols icinde SSLv2/SSLv3/TLSv1/TLSv1.1 var; bu surumler POODLE, BEAST gibi saldirilara aciktir ve PCI-DSS tarafindan yasaklidir.</p>
+<div><small>Kategori: config · CWE-326, CWE-327 · nginx, web-server, cis</small></div>
+<pre>ssl_protocols TLSv1 TLSv1.1;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>&#39;ssl_protocols TLSv1.2 TLSv1.3;&#39; kullanin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/nginx</li><li>https://nginx.org/en/docs/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="deps" data-rule="DEP-VULN-001" data-title="Bilinen zafiyetli bagimlilik" data-file="requirements.txt" data-line="2" data-text="dep-vuln-001 bilinen zafiyetli bagimlilik requirements.txt kalkan-demo-lib 1.3.0 bilinen zafiyet iceriyor (kalkan-test-0001): sahte kayit: kalkan-demo-lib 1.4.2 oncesi. duzeltilmis surum: 1.4.2. deps">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>DEP-VULN-001</code></td><td>Bilinen zafiyetli bagimlilik</td><td><code>requirements.txt</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>kalkan-demo-lib 1.3.0 bilinen zafiyet iceriyor (KALKAN-TEST-0001): Sahte kayit: kalkan-demo-lib 1.4.2 oncesi. Duzeltilmis surum: 1.4.2.</p>
+<div><small>Kategori: deps · CWE-1395 · supply-chain, sca, osv</small></div>
+<pre>kalkan-demo-lib 1.3.0 -&gt; Duzeltilmis surum: 1.4.2</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Bulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.</div>
+<div>Referanslar:<ul><li>https://ossf.github.io/osv-schema/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-CORS-001" data-title="CORS: joker origin (*) ile credentials birlikte" data-file="server.js" data-line="5" data-text="cfg-cors-001 cors: joker origin (*) ile credentials birlikte server.js ayni dosyada access-control-allow-origin &#39;*&#39; ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir). config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-CORS-001</code></td><td>CORS: joker origin (*) ile credentials birlikte</td><td><code>server.js</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Ayni dosyada Access-Control-Allow-Origin &#39;*&#39; ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir).</p>
+<div><small>Kategori: config · CWE-942, CWE-346 · cors, web</small></div>
+<pre>app.use(cors({ origin: &#39;*&#39;, credentials: true }));</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Origin icin acik bir izin listesi kullanin (ornek: https://app.ornek.com) ve joker origin ile credentials&#39;i birlikte kullanmayin.</div>
+<div>Referanslar:<ul><li>https://developer.mozilla.org/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards</li><li>https://cwe.mitre.org/data/definitions/942.html</li><li>https://owasp.org/www-project-application-security-verification-standard/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-CORS-001" data-title="CORS: joker origin (*) ile credentials birlikte" data-file="server.js" data-line="5" data-text="cfg-cors-001 cors: joker origin (*) ile credentials birlikte server.js ayni dosyada access-control-allow-origin &#39;*&#39; ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir). config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-CORS-001</code></td><td>CORS: joker origin (*) ile credentials birlikte</td><td><code>server.js</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Ayni dosyada Access-Control-Allow-Origin &#39;*&#39; ve credentials=true birlikte ayarlanmis; kimlik bilgili capraz kaynak istekleri her siteye acilir (veya yanlis yapilandirilmis yansitma ile hesap ele gecirilir).</p>
+<div><small>Kategori: config · CWE-942, CWE-346 · cors, web</small></div>
+<pre>app.use(cors({ origin: &#39;*&#39;, credentials: true }));</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Origin icin acik bir izin listesi kullanin (ornek: https://app.ornek.com) ve joker origin ile credentials&#39;i birlikte kullanmayin.</div>
+<div>Referanslar:<ul><li>https://developer.mozilla.org/docs/Web/HTTP/CORS#credentialed_requests_and_wildcards</li><li>https://cwe.mitre.org/data/definitions/942.html</li><li>https://owasp.org/www-project-application-security-verification-standard/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-DJG-001" data-title="Django: DEBUG=True" data-file="settings.py" data-line="3" data-text="cfg-djg-001 django: debug=true settings.py settings.py icinde debug=true; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-DJG-001</code></td><td>Django: DEBUG=True</td><td><code>settings.py</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>settings.py icinde DEBUG=True; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir.</p>
+<div><small>Kategori: config · CWE-489, CWE-215 · django, python, debug</small></div>
+<pre>DEBUG = True</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uretimde DEBUG=False yapin; degeri ortam degiskeninden okuyun: DEBUG = os.environ.get(&#39;DJANGO_DEBUG&#39;) == &#39;1&#39;.</div>
+<div>Referanslar:<ul><li>https://docs.djangoproject.com/en/stable/howto/deployment/checklist/</li><li>https://owasp.org/www-project-application-security-verification-standard/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-SSH-001" data-title="sshd: root girisine izin veriliyor (PermitRootLogin yes)" data-file="sshd_config" data-line="2" data-text="cfg-ssh-001 sshd: root girisine izin veriliyor (permitrootlogin yes) sshd_config permitrootlogin yes ayari root hesabina dogrudan ssh ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-SSH-001</code></td><td>sshd: root girisine izin veriliyor (PermitRootLogin yes)</td><td><code>sshd_config</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>PermitRootLogin yes ayari root hesabina dogrudan SSH ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur.</p>
+<div><small>Kategori: config · CWE-250 · ssh, sshd, cis</small></div>
+<pre>PermitRootLogin yes</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>PermitRootLogin ayarini &#39;no&#39; (veya &#39;prohibit-password&#39;) yapin, yonetim icin sudo yetkili normal kullanici kullanin ve sshd&#39;yi yeniden baslatin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/distribution_independent_linux</li><li>https://man.openbsd.org/sshd_config</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="high" data-sevn="3" data-cat="config" data-rule="CFG-SSH-004" data-title="sshd: eski SSH protokol surumu 1 etkin (Protocol 1)" data-file="sshd_config" data-line="6" data-text="cfg-ssh-004 sshd: eski ssh protokol surumu 1 etkin (protocol 1) sshd_config ssh protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir. config">
+<tr class="row"><td><span class="badge s-high">Yüksek</span></td><td><code>CFG-SSH-004</code></td><td>sshd: eski SSH protokol surumu 1 etkin (Protocol 1)</td><td><code>sshd_config</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>SSH protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir.</p>
+<div><small>Kategori: config · CWE-327 · ssh, sshd, cis</small></div>
+<pre>Protocol 1</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>&#39;Protocol 2&#39; kullanin (veya satiri kaldirin; yeni OpenSSH yalniz protokol 2 destekler).</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/distribution_independent_linux</li><li>https://man.openbsd.org/sshd_config</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="config" data-rule="CFG-ENV-001" data-title=".env dosyasi repo kokunde" data-file=".env" data-line="1" data-text="cfg-env-001 .env dosyasi repo kokunde .env depo kokunde .env (veya .env.production vb.) dosyasi bulunuyor; gizli bilgiler sürüm kontrolune veya imaja sizabilir. config">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>CFG-ENV-001</code></td><td>.env dosyasi repo kokunde</td><td><code>.env</code></td><td>1</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Depo kokunde .env (veya .env.production vb.) dosyasi bulunuyor; gizli bilgiler sürüm kontrolune veya imaja sizabilir.</p>
+<div><small>Kategori: config · CWE-540, CWE-312 · env, secrets, git</small></div>
+<pre># SAHTE demo sirlari (gercek degil)</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Dosyayi .gitignore&#39;a ekleyin, depodan kaldirin (git rm --cached) ve sizmis olabilecek sirlari yenileyin; ornek degerler icin .env.example kullanin.</div>
+<div>Referanslar:<ul><li>https://12factor.net/config</li><li>https://cwe.mitre.org/data/definitions/540.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-GHA-003" data-title="GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş" data-file=".github/workflows/ci.yml" data-line="11" data-text="iac-gha-003 github actions: üçüncü taraf action commit sha ile sabitlenmemiş .github/workflows/ci.yml ucuncu taraf action &#39;some-org/deploy-action@main&#39; commit sha ile sabitlenmemis. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-GHA-003</code></td><td>GitHub Actions: üçüncü taraf action commit SHA ile sabitlenmemiş</td><td><code>.github/workflows/ci.yml</code></td><td>11</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Ucuncu taraf action &#39;some-org/deploy-action@main&#39; commit SHA ile sabitlenmemis.</p>
+<div><small>Kategori: iac · CWE-829, CWE-1357 · iac, github-actions, supply-chain</small></div>
+<pre>- uses: some-org/deploy-action@main</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Üçüncü taraf action&#39;ları tam 40 karakterlik commit SHA&#39;sına sabitleyin (yanına sürümü yorum olarak yazın); Dependabot ile güncel tutun.</div>
+<div>Referanslar:<ul><li>https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions#using-third-party-actions</li><li>https://slsa.dev/spec/v1.0/threats</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-DOCKER-001" data-title="Dockerfile: konteyner root kullanıcısıyla çalışıyor" data-file="Dockerfile" data-line="2" data-text="iac-docker-001 dockerfile: konteyner root kullanıcısıyla çalışıyor dockerfile user talimati yok: konteyner varsayilan olarak root calisir. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-DOCKER-001</code></td><td>Dockerfile: konteyner root kullanıcısıyla çalışıyor</td><td><code>Dockerfile</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>USER talimati yok: konteyner varsayilan olarak root calisir.</p>
+<div><small>Kategori: iac · CWE-250 · iac, docker, container, least-privilege</small></div>
+<pre>FROM python:latest</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uygulama için yetkisiz bir kullanıcı oluşturun (RUN useradd -r app) ve son aşamada USER app (veya sayısal UID) tanımlayın.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://docs.docker.com/develop/develop-images/instructions/#user</li><li>https://github.com/hadolint/hadolint/wiki/DL3002</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-DOCKER-002" data-title="Dockerfile: temel imaj :latest veya etiketsiz" data-file="Dockerfile" data-line="2" data-text="iac-docker-002 dockerfile: temel imaj :latest veya etiketsiz dockerfile &#39;python:latest&#39; imaji :latest etiketi ile kullaniliyor. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-DOCKER-002</code></td><td>Dockerfile: temel imaj :latest veya etiketsiz</td><td><code>Dockerfile</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>&#39;python:latest&#39; imaji :latest etiketi ile kullaniliyor.</p>
+<div><small>Kategori: iac · CWE-1104 · iac, docker, supply-chain, reproducibility</small></div>
+<pre>FROM python:latest</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Temel imajı belirli bir sürüm etiketine, tercihen sha256 özetine sabitleyin (örn. python:3.12.4-slim@sha256:...).</div>
+<div>Referanslar:<ul><li>https://github.com/hadolint/hadolint/wiki/DL3006</li><li>https://github.com/hadolint/hadolint/wiki/DL3007</li><li>https://docs.docker.com/develop/dev-best-practices/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-DOCKER-010" data-title="Dockerfile: SSH portu (22) EXPOSE edilmiş" data-file="Dockerfile" data-line="11" data-text="iac-docker-010 dockerfile: ssh portu (22) expose edilmiş dockerfile ssh portu (22) disariya aciliyor. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-DOCKER-010</code></td><td>Dockerfile: SSH portu (22) EXPOSE edilmiş</td><td><code>Dockerfile</code></td><td>11</td></tr>
+<tr class="detail"><td colspan="5">
+<p>SSH portu (22) disariya aciliyor.</p>
+<div><small>Kategori: iac · CWE-284 · iac, docker, network</small></div>
+<pre>EXPOSE 22 8000</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>SSH yerine docker exec / kubectl exec kullanın; EXPOSE 22 talimatını ve sshd kurulumunu kaldırın.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://docs.docker.com/engine/security/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="secrets" data-rule="SEC-GEN-001" data-title="Sabit kodlanmış parola ataması (yüksek entropi)" data-file="config/secrets.py" data-line="2" data-text="sec-gen-001 sabit kodlanmış parola ataması (yüksek entropi) config/secrets.py kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış. secrets">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>SEC-GEN-001</code></td><td>Sabit kodlanmış parola ataması (yüksek entropi)</td><td><code>config/secrets.py</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, generic, password, entropy</small></div>
+<pre>DB_PASSWORD = &#34;Zq8!***...</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Değeri parolayı değiştirerek geçersiz kılın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="secrets" data-rule="SEC-GEN-001" data-title="Sabit kodlanmış parola ataması (yüksek entropi)" data-file="config/secrets.py" data-line="3" data-text="sec-gen-001 sabit kodlanmış parola ataması (yüksek entropi) config/secrets.py kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış. secrets">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>SEC-GEN-001</code></td><td>Sabit kodlanmış parola ataması (yüksek entropi)</td><td><code>config/secrets.py</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kaynak kodda/yapılandırmada parola değişkenine sabit, yüksek entropili bir değer atanmış.</p>
+<div><small>Kategori: secrets · CWE-798 · secret, generic, password, entropy</small></div>
+<pre>ADMIN_PASSWORD = &#34;g24X***...</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Değeri parolayı değiştirerek geçersiz kılın. Sırrı kaynak koddan çıkarıp ortam değişkeni ya da gizli yönetim servisinden okuyun, git geçmişindeki kopyayı temizleyin (git filter-repo) ve sızıntı dönemindeki erişim kayıtlarını inceleyin.</div>
+<div>Referanslar:<ul><li>https://owasp.org/www-community/vulnerabilities/Use_of_hard-coded_password</li><li>https://cwe.mitre.org/data/definitions/798.html</li><li>https://github.com/gitleaks/gitleaks</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-COMPOSE-003" data-title="docker-compose: network_mode host" data-file="docker-compose.yml" data-line="6" data-text="iac-compose-003 docker-compose: network_mode host docker-compose.yml servis &#39;web&#39;: network_mode: host (ana makine agi paylasilir). iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-COMPOSE-003</code></td><td>docker-compose: network_mode host</td><td><code>docker-compose.yml</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Servis &#39;web&#39;: network_mode: host (ana makine agi paylasilir).</p>
+<div><small>Kategori: iac · CWE-668 · iac, docker-compose, network</small></div>
+<pre>network_mode: host</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>network_mode: host yerine özel bir bridge ağı ve gereken portlar için ports eşlemesi kullanın.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://docs.docker.com/engine/network/drivers/host/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-K8S-011" data-title="Kubernetes: imaj :latest veya etiketsiz" data-file="k8s/deployment.yaml" data-line="20" data-text="iac-k8s-011 kubernetes: imaj :latest veya etiketsiz k8s/deployment.yaml kapsayici &#39;web&#39;: &#39;demo/web:latest&#39; imaji :latest etiketli. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-K8S-011</code></td><td>Kubernetes: imaj :latest veya etiketsiz</td><td><code>k8s/deployment.yaml</code></td><td>20</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: &#39;demo/web:latest&#39; imaji :latest etiketli.</p>
+<div><small>Kategori: iac · CWE-1104 · iac, kubernetes, supply-chain</small></div>
+<pre>image: demo/web:latest</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>İmajı sabit sürüm etiketine, tercihen sha256 özetine sabitleyin.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/containers/images/#image-names</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-K8S-003" data-title="Kubernetes: runAsNonRoot ayarlanmamış" data-file="k8s/deployment.yaml" data-line="22" data-text="iac-k8s-003 kubernetes: runasnonroot ayarlanmamış k8s/deployment.yaml kapsayici &#39;web&#39;: runasnonroot: true ayarlanmamis (root calisabilir). iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-K8S-003</code></td><td>Kubernetes: runAsNonRoot ayarlanmamış</td><td><code>k8s/deployment.yaml</code></td><td>22</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: runAsNonRoot: true ayarlanmamis (root calisabilir).</p>
+<div><small>Kategori: iac · CWE-250 · iac, kubernetes, least-privilege</small></div>
+<pre>privileged: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Pod veya kapsayıcı securityContext içinde runAsNonRoot: true ve sıfır olmayan bir runAsUser tanımlayın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-K8S-002" data-title="Kubernetes: allowPrivilegeEscalation kapatılmamış" data-file="k8s/deployment.yaml" data-line="23" data-text="iac-k8s-002 kubernetes: allowprivilegeescalation kapatılmamış k8s/deployment.yaml kapsayici &#39;web&#39;: allowprivilegeescalation false olarak ayarlanmamis. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-K8S-002</code></td><td>Kubernetes: allowPrivilegeEscalation kapatılmamış</td><td><code>k8s/deployment.yaml</code></td><td>23</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: allowPrivilegeEscalation false olarak ayarlanmamis.</p>
+<div><small>Kategori: iac · CWE-269 · iac, kubernetes, privilege-escalation</small></div>
+<pre>allowPrivilegeEscalation: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Kapsayıcı securityContext içinde allowPrivilegeEscalation: false ayarlayın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="iac" data-rule="IAC-TF-003" data-title="Terraform: S3 kovasında sunucu tarafı şifreleme yok" data-file="main.tf" data-line="2" data-text="iac-tf-003 terraform: s3 kovasında sunucu tarafı şifreleme yok main.tf s3 kovasi icin sunucu tarafi sifreleme yapilandirilmamis. iac">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>IAC-TF-003</code></td><td>Terraform: S3 kovasında sunucu tarafı şifreleme yok</td><td><code>main.tf</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>S3 kovasi icin sunucu tarafi sifreleme yapilandirilmamis.</p>
+<div><small>Kategori: iac · CWE-311 · iac, terraform, aws, s3, encryption</small></div>
+<pre>resource &#34;aws_s3_bucket&#34; &#34;data&#34; {</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>aws_s3_bucket_server_side_encryption_configuration ile SSE-KMS (tercihen) veya SSE-S3 varsayılan şifrelemesi tanımlayın.</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_server_side_encryption_configuration</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="config" data-rule="CFG-NGX-003" data-title="nginx: dizin listeleme acik (autoindex on)" data-file="nginx.conf" data-line="5" data-text="cfg-ngx-003 nginx: dizin listeleme acik (autoindex on) nginx.conf autoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar. config">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>CFG-NGX-003</code></td><td>nginx: dizin listeleme acik (autoindex on)</td><td><code>nginx.conf</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>autoindex on, dizin icerigini listeler ve yedek, yapilandirma gibi dosyalarin kesfedilmesine yol acar.</p>
+<div><small>Kategori: config · CWE-548 · nginx, web-server, cis</small></div>
+<pre>autoindex on;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>autoindex ayarini &#39;off&#39; yapin (varsayilan) ve yalniz bilincli genel dizinlerde etkinlestirin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/nginx</li><li>https://nginx.org/en/docs/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="deps" data-rule="DEP-VULN-001" data-title="Bilinen zafiyetli bagimlilik" data-file="package-lock.json" data-line="6" data-text="dep-vuln-001 bilinen zafiyetli bagimlilik package-lock.json kalkan-demo-npm 2.1.0 bilinen zafiyet iceriyor (kalkan-test-0002): sahte kayit: kalkan-demo-npm 2.x/3.0.x. duzeltilmis surum: 2.3.1. deps">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>DEP-VULN-001</code></td><td>Bilinen zafiyetli bagimlilik</td><td><code>package-lock.json</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>kalkan-demo-npm 2.1.0 bilinen zafiyet iceriyor (KALKAN-TEST-0002): Sahte kayit: kalkan-demo-npm 2.x/3.0.x. Duzeltilmis surum: 2.3.1.</p>
+<div><small>Kategori: deps · CWE-1395 · supply-chain, sca, osv</small></div>
+<pre>kalkan-demo-npm 2.1.0 -&gt; Duzeltilmis surum: 2.3.1</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Bulgu mesajindaki duzeltilmis surume yukseltin ve kilit dosyasini yeniden uretin.</div>
+<div>Referanslar:<ul><li>https://ossf.github.io/osv-schema/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="deps" data-rule="DEP-TYPO-001" data-title="Typosquatting suphesi (populer pakete benzer ad)" data-file="package.json" data-line="6" data-text="dep-typo-001 typosquatting suphesi (populer pakete benzer ad) package.json &#39;expres&#39; populer &#39;express&#39; paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin. deps">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>DEP-TYPO-001</code></td><td>Typosquatting suphesi (populer pakete benzer ad)</td><td><code>package.json</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>&#39;expres&#39; populer &#39;express&#39; paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin.</p>
+<div><small>Kategori: deps · CWE-1357 · supply-chain, typosquatting</small></div>
+<pre>&#34;expres&#34;: &#34;*&#34;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Paket adini ve yayinciyi dogrulayin; amaclanan populer paketi kullanin.</div>
+<div>Referanslar:<ul><li>https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="config" data-rule="CFG-PHP-001" data-title="php.ini: display_errors acik" data-file="php.ini" data-line="1" data-text="cfg-php-001 php.ini: display_errors acik php.ini display_errors on; hata mesajlari (dosya yollari, sql, yigin izi) kullaniciya gosterilir. config">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>CFG-PHP-001</code></td><td>php.ini: display_errors acik</td><td><code>php.ini</code></td><td>1</td></tr>
+<tr class="detail"><td colspan="5">
+<p>display_errors On; hata mesajlari (dosya yollari, SQL, yigin izi) kullaniciya gosterilir.</p>
+<div><small>Kategori: config · CWE-209 · php, debug</small></div>
+<pre>display_errors = On</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uretimde display_errors=Off, log_errors=On ayarlayin ve hatalari error_log dosyasina yazdirin.</div>
+<div>Referanslar:<ul><li>https://www.php.net/manual/en/ini.core.php</li><li>https://owasp.org/www-project-top-ten/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="deps" data-rule="DEP-TYPO-001" data-title="Typosquatting suphesi (populer pakete benzer ad)" data-file="requirements.txt" data-line="5" data-text="dep-typo-001 typosquatting suphesi (populer pakete benzer ad) requirements.txt &#39;reqests&#39; populer &#39;requests&#39; paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin. deps">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>DEP-TYPO-001</code></td><td>Typosquatting suphesi (populer pakete benzer ad)</td><td><code>requirements.txt</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>&#39;reqests&#39; populer &#39;requests&#39; paketine cok benziyor (typosquatting suphesi); paket adini dogrulayin.</p>
+<div><small>Kategori: deps · CWE-1357 · supply-chain, typosquatting</small></div>
+<pre>reqests==2.31.0</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Paket adini ve yayinciyi dogrulayin; amaclanan populer paketi kullanin.</div>
+<div>Referanslar:<ul><li>https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="config" data-rule="CFG-DJG-002" data-title="Django: ALLOWED_HOSTS joker (*)" data-file="settings.py" data-line="4" data-text="cfg-djg-002 django: allowed_hosts joker (*) settings.py allowed_hosts icinde &#39;*&#39; var; host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur. config">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>CFG-DJG-002</code></td><td>Django: ALLOWED_HOSTS joker (*)</td><td><code>settings.py</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>ALLOWED_HOSTS icinde &#39;*&#39; var; Host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur.</p>
+<div><small>Kategori: config · CWE-183, CWE-644 · django, python</small></div>
+<pre>ALLOWED_HOSTS = [&#34;*&#34;]</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>ALLOWED_HOSTS&#39;a yalniz kendi alan adlarinizi yazin, ornek: [&#39;ornek.com&#39;, &#39;www.ornek.com&#39;].</div>
+<div>Referanslar:<ul><li>https://docs.djangoproject.com/en/stable/howto/deployment/checklist/</li><li>https://docs.djangoproject.com/en/stable/ref/settings/#allowed-hosts</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="medium" data-sevn="2" data-cat="config" data-rule="CFG-SSH-002" data-title="sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes)" data-file="sshd_config" data-line="3" data-text="cfg-ssh-002 sshd: parola ile kimlik dogrulama acik (passwordauthentication yes) sshd_config parola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir. config">
+<tr class="row"><td><span class="badge s-medium">Orta</span></td><td><code>CFG-SSH-002</code></td><td>sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes)</td><td><code>sshd_config</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Parola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir.</p>
+<div><small>Kategori: config · CWE-307, CWE-521 · ssh, sshd, cis</small></div>
+<pre>PasswordAuthentication yes</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>SSH anahtar cifti dagitin ve PasswordAuthentication ayarini &#39;no&#39; yapin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/distribution_independent_linux</li><li>https://man.openbsd.org/sshd_config</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-DOCKER-007" data-title="Dockerfile: HEALTHCHECK tanımlı değil" data-file="Dockerfile" data-line="2" data-text="iac-docker-007 dockerfile: healthcheck tanımlı değil dockerfile healthcheck talimati tanimli degil. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-DOCKER-007</code></td><td>Dockerfile: HEALTHCHECK tanımlı değil</td><td><code>Dockerfile</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>HEALTHCHECK talimati tanimli degil.</p>
+<div><small>Kategori: iac · CWE-693 · iac, docker, reliability</small></div>
+<pre>FROM python:latest</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>HEALTHCHECK CMD ile uygulamanın canlılık denetimini tanımlayın (örn. HEALTHCHECK CMD curl -f http://localhost/health || exit 1).</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/docker</li><li>https://docs.docker.com/reference/dockerfile/#healthcheck</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-DOCKER-003" data-title="Dockerfile: COPY yerine ADD kullanılıyor" data-file="Dockerfile" data-line="5" data-text="iac-docker-003 dockerfile: copy yerine add kullanılıyor dockerfile add yerine copy kullanin (add uzak url indirir / otomatik acar). iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-DOCKER-003</code></td><td>Dockerfile: COPY yerine ADD kullanılıyor</td><td><code>Dockerfile</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>ADD yerine COPY kullanin (ADD uzak URL indirir / otomatik acar).</p>
+<div><small>Kategori: iac · CWE-829 · iac, docker, supply-chain</small></div>
+<pre>ADD https://downloads.invalid/tool.sh /tmp/tool.sh</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Yerel dosyalar için COPY kullanın; uzak içerik gerekiyorsa curl/wget ile indirip sağlama toplamını doğrulayın.</div>
+<div>Referanslar:<ul><li>https://github.com/hadolint/hadolint/wiki/DL3020</li><li>https://docs.docker.com/develop/develop-images/instructions/#add-or-copy</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-DOCKER-005" data-title="Dockerfile: apt-get install --no-install-recommends olmadan" data-file="Dockerfile" data-line="6" data-text="iac-docker-005 dockerfile: apt-get install --no-install-recommends olmadan dockerfile apt-get install --no-install-recommends olmadan calisiyor. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-DOCKER-005</code></td><td>Dockerfile: apt-get install --no-install-recommends olmadan</td><td><code>Dockerfile</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>apt-get install --no-install-recommends olmadan calisiyor.</p>
+<div><small>Kategori: iac · CWE-1357 · iac, docker, hardening</small></div>
+<pre>RUN apt-get update &amp;&amp; apt-get install -y curl wget openssh-server</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>apt-get install komutuna --no-install-recommends ekleyin ve ardından /var/lib/apt/lists dizinini temizleyin.</div>
+<div>Referanslar:<ul><li>https://github.com/hadolint/hadolint/wiki/DL3015</li><li>https://docs.docker.com/develop/develop-images/instructions/#apt-get</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="demo" data-rule="DEMO-DEBUG-001" data-title="Hata ayiklama modu acik" data-file="app/web.py" data-line="6" data-text="demo-debug-001 hata ayiklama modu acik app/web.py debug = true ayari uretimde bilgi sizdirabilir. demo">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>DEMO-DEBUG-001</code></td><td>Hata ayiklama modu acik</td><td><code>app/web.py</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>DEBUG = True ayari uretimde bilgi sizdirabilir.</p>
+<div><small>Kategori: demo · CWE-489 · demo, config</small></div>
+<pre>app.run(debug=True)</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uretimde DEBUG degerini False yapin ya da ortam degiskeninden okuyun.</div>
+<div>Referanslar:<ul><li>https://cwe.mitre.org/data/definitions/489.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-K8S-012" data-title="Kubernetes: default ad alanı kullanımı" data-file="k8s/deployment.yaml" data-line="5" data-text="iac-k8s-012 kubernetes: default ad alanı kullanımı k8s/deployment.yaml deployment &#39;default&#39; ad alaninda. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-K8S-012</code></td><td>Kubernetes: default ad alanı kullanımı</td><td><code>k8s/deployment.yaml</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Deployment &#39;default&#39; ad alaninda.</p>
+<div><small>Kategori: iac · CWE-1188 · iac, kubernetes, isolation</small></div>
+<pre>namespace: default</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>İş yükleri için özel ad alanları oluşturun ve metadata.namespace ile açıkça belirtin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/kubernetes</li><li>https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-K8S-010" data-title="Kubernetes: kaynak limitleri (cpu/memory) eksik" data-file="k8s/deployment.yaml" data-line="19" data-text="iac-k8s-010 kubernetes: kaynak limitleri (cpu/memory) eksik k8s/deployment.yaml kapsayici &#39;web&#39;: kaynak limiti eksik: cpu, memory. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-K8S-010</code></td><td>Kubernetes: kaynak limitleri (cpu/memory) eksik</td><td><code>k8s/deployment.yaml</code></td><td>19</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: kaynak limiti eksik: cpu, memory.</p>
+<div><small>Kategori: iac · CWE-770 · iac, kubernetes, dos, reliability</small></div>
+<pre>- name: web</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>resources.limits altında cpu ve memory değerlerini tanımlayın (ve uygun requests ekleyin).</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/</li><li>https://www.cisecurity.org/benchmark/kubernetes</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-K8S-009" data-title="Kubernetes: readOnlyRootFilesystem etkin değil" data-file="k8s/deployment.yaml" data-line="22" data-text="iac-k8s-009 kubernetes: readonlyrootfilesystem etkin değil k8s/deployment.yaml kapsayici &#39;web&#39;: readonlyrootfilesystem: true degil. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-K8S-009</code></td><td>Kubernetes: readOnlyRootFilesystem etkin değil</td><td><code>k8s/deployment.yaml</code></td><td>22</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kapsayici &#39;web&#39;: readOnlyRootFilesystem: true degil.</p>
+<div><small>Kategori: iac · CWE-732 · iac, kubernetes, hardening</small></div>
+<pre>privileged: true</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>securityContext.readOnlyRootFilesystem: true ayarlayın; yazma gerekiyorsa emptyDir bağlayın.</div>
+<div>Referanslar:<ul><li>https://kubernetes.io/docs/concepts/security/pod-security-standards/</li><li>https://kubernetes.io/docs/tasks/configure-pod-container/security-context/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="iac" data-rule="IAC-TF-011" data-title="Terraform: S3 erişim günlüğü (logging) kapalı" data-file="main.tf" data-line="2" data-text="iac-tf-011 terraform: s3 erişim günlüğü (logging) kapalı main.tf s3 erisim gunlugu (logging) yapilandirilmamis. iac">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>IAC-TF-011</code></td><td>Terraform: S3 erişim günlüğü (logging) kapalı</td><td><code>main.tf</code></td><td>2</td></tr>
+<tr class="detail"><td colspan="5">
+<p>S3 erisim gunlugu (logging) yapilandirilmamis.</p>
+<div><small>Kategori: iac · CWE-778 · iac, terraform, aws, s3, logging</small></div>
+<pre>resource &#34;aws_s3_bucket&#34; &#34;data&#34; {</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>logging bloğu veya aws_s3_bucket_logging kaynağı ile erişim günlüklerini ayrı bir kovaya yazdırın.</div>
+<div>Referanslar:<ul><li>https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_logging</li><li>https://www.cisecurity.org/benchmark/amazon_web_services</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="config" data-rule="CFG-NGX-001" data-title="nginx: surum bilgisi aciga cikiyor (server_tokens on)" data-file="nginx.conf" data-line="4" data-text="cfg-ngx-001 nginx: surum bilgisi aciga cikiyor (server_tokens on) nginx.conf server_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir. config">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>CFG-NGX-001</code></td><td>nginx: surum bilgisi aciga cikiyor (server_tokens on)</td><td><code>nginx.conf</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>server_tokens on, yanit basliklarinda ve hata sayfalarinda nginx surumunu gosterir; hedefli saldirilari kolaylastirir.</p>
+<div><small>Kategori: config · CWE-200 · nginx, web-server, cis</small></div>
+<pre>server_tokens on;</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>http veya server blogunda &#39;server_tokens off;&#39; ayarlayin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/nginx</li><li>https://nginx.org/en/docs/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="deps" data-rule="DEP-PIN-001" data-title="Surumu sabitlenmemis Python bagimliligi" data-file="requirements.txt" data-line="4" data-text="dep-pin-001 surumu sabitlenmemis python bagimliligi requirements.txt flask surumu sabitlenmemis (&#39;flask&gt;=2.0&#39;); tekrarlanabilir olmayan kurulum. deps">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>DEP-PIN-001</code></td><td>Surumu sabitlenmemis Python bagimliligi</td><td><code>requirements.txt</code></td><td>4</td></tr>
+<tr class="detail"><td colspan="5">
+<p>flask surumu sabitlenmemis (&#39;flask&gt;=2.0&#39;); tekrarlanabilir olmayan kurulum.</p>
+<div><small>Kategori: deps · CWE-1357 · supply-chain, reproducibility</small></div>
+<pre>flask&gt;=2.0</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Bagimliligi tam surume sabitleyin (paket==1.2.3) ya da hash&#39;li kilit dosyasi (pip-compile) kullanin.</div>
+<div>Referanslar:<ul><li>https://pip.pypa.io/en/stable/topics/repeatable-installs/</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="deps" data-rule="DEP-GIT-001" data-title="Git/URL kaynakli bagimlilik" data-file="requirements.txt" data-line="6" data-text="dep-git-001 git/url kaynakli bagimlilik requirements.txt mylib git kaynagindan geliyor; icerik registry denetimi ve imza kontrolu disinda. deps">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>DEP-GIT-001</code></td><td>Git/URL kaynakli bagimlilik</td><td><code>requirements.txt</code></td><td>6</td></tr>
+<tr class="detail"><td colspan="5">
+<p>mylib git kaynagindan geliyor; icerik registry denetimi ve imza kontrolu disinda.</p>
+<div><small>Kategori: deps · CWE-829 · supply-chain</small></div>
+<pre>mylib @ git+https://example.invalid/org/mylib.git@abc123</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Registry&#39;deki imzali/dogrulanmis surumu kullanin; zorunluysa tam commit hash&#39;ine sabitleyin.</div>
+<div>Referanslar:<ul><li>https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="demo" data-rule="DEMO-DEBUG-001" data-title="Hata ayiklama modu acik" data-file="settings.py" data-line="3" data-text="demo-debug-001 hata ayiklama modu acik settings.py debug = true ayari uretimde bilgi sizdirabilir. demo">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>DEMO-DEBUG-001</code></td><td>Hata ayiklama modu acik</td><td><code>settings.py</code></td><td>3</td></tr>
+<tr class="detail"><td colspan="5">
+<p>DEBUG = True ayari uretimde bilgi sizdirabilir.</p>
+<div><small>Kategori: demo · CWE-489 · demo, config</small></div>
+<pre>DEBUG = True</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Uretimde DEBUG degerini False yapin ya da ortam degiskeninden okuyun.</div>
+<div>Referanslar:<ul><li>https://cwe.mitre.org/data/definitions/489.html</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="low" data-sevn="1" data-cat="config" data-rule="CFG-SSH-005" data-title="sshd: X11 yonlendirme acik (X11Forwarding yes)" data-file="sshd_config" data-line="5" data-text="cfg-ssh-005 sshd: x11 yonlendirme acik (x11forwarding yes) sshd_config x11forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir. config">
+<tr class="row"><td><span class="badge s-low">Düşük</span></td><td><code>CFG-SSH-005</code></td><td>sshd: X11 yonlendirme acik (X11Forwarding yes)</td><td><code>sshd_config</code></td><td>5</td></tr>
+<tr class="detail"><td colspan="5">
+<p>X11Forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir.</p>
+<div><small>Kategori: config · CWE-668 · ssh, sshd, cis</small></div>
+<pre>X11Forwarding yes</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>X11Forwarding ayarini &#39;no&#39; yapin; gerekliyse yalniz belirli kullanicilar icin Match blogunda acin.</div>
+<div>Referanslar:<ul><li>https://www.cisecurity.org/benchmark/distribution_independent_linux</li><li>https://man.openbsd.org/sshd_config</li></ul></div>
+</td></tr>
+</tbody>
+
+<tbody class="f" data-sev="info" data-sevn="0" data-cat="demo" data-rule="DEMO-TODO-001" data-title="Birakilmis TODO/FIXME notu" data-file="main.py" data-line="8" data-text="demo-todo-001 birakilmis todo/fixme notu main.py kodda todo veya fixme notu birakilmis. demo">
+<tr class="row"><td><span class="badge s-info">Bilgi</span></td><td><code>DEMO-TODO-001</code></td><td>Birakilmis TODO/FIXME notu</td><td><code>main.py</code></td><td>8</td></tr>
+<tr class="detail"><td colspan="5">
+<p>Kodda TODO veya FIXME notu birakilmis.</p>
+<div><small>Kategori: demo · CWE-546 · demo, hygiene</small></div>
+<pre># TODO: kimlik dogrulamayi ekle</pre>
+<div class="fix"><b>Düzeltme önerisi</b><br>Notu gidermek icin is kaydi acin veya duzeltin.</div>
+<div>Referanslar:<ul><li>https://cwe.mitre.org/data/definitions/546.html</li></ul></div>
+</td></tr>
+</tbody>
+
+</table>
+<div id="empty" class="empty hidden">Filtreye uyan bulgu yok.</div>
+<footer>KALKAN · çevrimdışı güvenlik tarayıcısı · bu rapor tek dosyadır, dış kaynak kullanmaz.</footer>
+</div>
+<script>
+(function(){
+var q=document.getElementById('q'),fs=document.getElementById('fs'),fc=document.getElementById('fc');
+var tbl=document.getElementById('tbl'),empty=document.getElementById('empty');
+function rows(){return Array.prototype.slice.call(tbl.querySelectorAll('tbody.f'));}
+function apply(){
+var t=q.value.toLowerCase().trim(),n=0;
+rows().forEach(function(r){
+var ok=(!t||r.dataset.text.indexOf(t)>-1)&&(!fs.value||r.dataset.sev===fs.value)&&(!fc.value||r.dataset.cat===fc.value);
+r.classList.toggle('hidden',!ok);if(ok)n++;});
+empty.classList.toggle('hidden',n>0);
+empty.textContent='Filtreye uyan bulgu yok.';
+document.querySelectorAll('.cat').forEach(function(c){c.classList.toggle('on',c.dataset.cat===fc.value);});
+}
+q.addEventListener('input',apply);fs.addEventListener('change',apply);fc.addEventListener('change',apply);
+document.querySelectorAll('.cat').forEach(function(c){
+function pick(){fc.value=(fc.value===c.dataset.cat)?'':c.dataset.cat;apply();}
+c.addEventListener('click',pick);c.addEventListener('keydown',function(e){if(e.key==='Enter')pick();});});
+tbl.addEventListener('click',function(e){
+var tr=e.target.closest('tr.row');if(tr){tr.parentNode.classList.toggle('open');}});
+var dir={};
+tbl.querySelectorAll('th').forEach(function(th){th.addEventListener('click',function(){
+var k=th.dataset.k,num=(k==='line'||k==='sev');dir[k]=-(dir[k]||-1);
+var key=k==='sev'?'sevn':k;
+var rs=rows();
+rs.sort(function(a,b){var x=a.dataset[key],y=b.dataset[key];
+if(num){x=+x;y=+y;}else{x=x.toLowerCase();y=y.toLowerCase();}
+return (x<y?-1:x>y?1:0)*dir[k];});
+rs.forEach(function(r){tbl.appendChild(r);});});});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,2 @@
+DEBUG_TOOLBAR = True
+MYDEBUG = Truely

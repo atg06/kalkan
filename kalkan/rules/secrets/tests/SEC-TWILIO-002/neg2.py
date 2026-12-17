@@ -1,0 +1,3 @@
+import os
+twilio_auth_token = os.environ["TWILIO_AUTH_TOKEN"]
+TWILIO_AUTH_TOKEN = "00000000000000000000000000000000"

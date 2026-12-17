@@ -1,0 +1,15 @@
+# OZ-006
+id: DEP-GIT-001
+category: deps
+info:
+  name: Git/URL kaynakli bagimlilik
+  severity: low
+  description: Bagimlilik paket registry'si yerine dogrudan git deposu ya da URL'den cekiliyor.
+  remediation: Registry'deki imzali/dogrulanmis surumu kullanin; zorunluysa tam commit hash'ine sabitleyin.
+  references: [https://owasp.org/www-project-top-10-ci-cd-security-risks/CICD-SEC-03-Dependency-Chain-Abuse]
+  tags: [supply-chain]
+  cwe: [CWE-829]
+scope:
+  globs: ["*requirements*.txt", "requirements/*.txt", "package.json", "package-lock.json", "npm-shrinkwrap.json", "poetry.lock", "Pipfile.lock", "yarn.lock", "Cargo.lock", "Gemfile.lock"]
+kind: python
+check: deps_git

@@ -1,0 +1,18 @@
+# OZ-008: flask yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-FLK-001
+id: CFG-FLK-001
+category: config
+info:
+  name: "Flask: app.run(debug=True)"
+  severity: high
+  description: "Flask uygulamasi debug=True ile calistiriliyor; Werkzeug etkilesimli hata ayiklayicisi uzaktan kod calistirmaya yol acabilir."
+  remediation: "Uretimde debug=False kullanin ve uygulamayi gunicorn/uwsgi gibi bir WSGI sunucusu ile calistirin."
+  references: ["https://flask.palletsprojects.com/en/stable/debugging/", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["flask", "python", "debug"]
+  cwe: ["CWE-489", "CWE-94"]
+scope:
+  globs: ["*.py"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["\\.run\\([^)\\n]*\\bdebug[ \\t]*=[ \\t]*True\\b"]

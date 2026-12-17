@@ -1,0 +1,41 @@
+# OZ-008: redis yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-RDS-001
+id: CFG-RDS-001
+category: config
+info:
+  name: "Redis: protected-mode kapali"
+  severity: high
+  description: "protected-mode no; parola ve bind kisiti olmadan dis arayuzlerden baglantiya izin verilir."
+  remediation: "protected-mode yes yapin, bind'i yalniz gerekli arayuzlerle sinirlayin ve requirepass/ACL tanimlayin."
+  references: ["https://redis.io/docs/latest/operate/oss_and_stack/management/security/", "https://www.cisecurity.org/benchmark/redis"]
+  tags: ["redis", "database"]
+  cwe: ["CWE-1188", "CWE-306"]
+scope:
+  globs: ["redis.conf", "redis-*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*protected-mode[ \\t]+no\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-RDS-002
+id: CFG-RDS-002
+category: config
+info:
+  name: "Redis: dis arayuze acik ve parola (requirepass) yok"
+  severity: critical
+  description: "Redis tum arayuzlere baglanir (bind 0.0.0.0 / protected-mode no) fakat requirepass veya ACL dosyasi tanimli degil; kimlik dogrulamasiz erisim mumkundur."
+  remediation: "Guclu bir requirepass (veya ACL kullanicilari) tanimlayin ve bind'i yalniz gerekli adreslerle sinirlayin."
+  references: ["https://redis.io/docs/latest/operate/oss_and_stack/management/security/", "https://www.cisecurity.org/benchmark/redis"]
+  tags: ["redis", "database"]
+  cwe: ["CWE-306", "CWE-287"]
+scope:
+  globs: ["redis.conf", "redis-*.conf"]
+matchers-condition: and
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*bind[ \\t]+[^#\\n]*(?:0\\.0\\.0\\.0|::(?![\\w:])|\\*)", "^[ \\t]*protected-mode[ \\t]+no\\b"]
+    case-insensitive: true
+  - type: regex
+    regex: ["^[ \\t]*requirepass[ \\t]+\\S+", "^[ \\t]*aclfile[ \\t]+\\S+"]
+    negative: true

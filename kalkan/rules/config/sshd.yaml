@@ -1,0 +1,133 @@
+# OZ-008: sshd yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-SSH-001
+id: CFG-SSH-001
+category: config
+info:
+  name: "sshd: root girisine izin veriliyor (PermitRootLogin yes)"
+  severity: high
+  description: "PermitRootLogin yes ayari root hesabina dogrudan SSH ile girisi acar; kaba kuvvet saldirilarinin hedefi buyur."
+  remediation: "PermitRootLogin ayarini 'no' (veya 'prohibit-password') yapin, yonetim icin sudo yetkili normal kullanici kullanin ve sshd'yi yeniden baslatin."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-250"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*PermitRootLogin[ \\t]+yes\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-002
+id: CFG-SSH-002
+category: config
+info:
+  name: "sshd: parola ile kimlik dogrulama acik (PasswordAuthentication yes)"
+  severity: medium
+  description: "Parola dogrulamasi kaba kuvvet ve parola doldurma saldirilarina aciktir; anahtar tabanli giris tercih edilmelidir."
+  remediation: "SSH anahtar cifti dagitin ve PasswordAuthentication ayarini 'no' yapin."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-307", "CWE-521"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*PasswordAuthentication[ \\t]+yes\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-003
+id: CFG-SSH-003
+category: config
+info:
+  name: "sshd: bos parolalara izin veriliyor (PermitEmptyPasswords yes)"
+  severity: critical
+  description: "PermitEmptyPasswords yes, parolasi bos hesaplarin SSH ile dogrulanmasina izin verir."
+  remediation: "PermitEmptyPasswords ayarini 'no' yapin ve bos parolali tum hesaplara parola atayin veya hesabi kilitleyin."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-258"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*PermitEmptyPasswords[ \\t]+yes\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-004
+id: CFG-SSH-004
+category: config
+info:
+  name: "sshd: eski SSH protokol surumu 1 etkin (Protocol 1)"
+  severity: high
+  description: "SSH protokol 1 kriptografik olarak kirik ve ortadaki adam saldirilarina acik; modern surumlerde kaldirilmistir."
+  remediation: "'Protocol 2' kullanin (veya satiri kaldirin; yeni OpenSSH yalniz protokol 2 destekler)."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-327"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*Protocol[ \\t]+(?:1|2[ \\t]*,[ \\t]*1|1[ \\t]*,[ \\t]*2)[ \\t]*(?:#.*)?$"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-005
+id: CFG-SSH-005
+category: config
+info:
+  name: "sshd: X11 yonlendirme acik (X11Forwarding yes)"
+  severity: low
+  description: "X11Forwarding yes, istemci ekranina/klavyesine erisim gibi ek saldiri yuzeyi acar; sunucularda nadiren gereklidir."
+  remediation: "X11Forwarding ayarini 'no' yapin; gerekliyse yalniz belirli kullanicilar icin Match blogunda acin."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-668"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*X11Forwarding[ \\t]+yes\\b"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-006
+id: CFG-SSH-006
+category: config
+info:
+  name: "sshd: zayif sifreleme algoritmasi (CBC / arcfour / 3des)"
+  severity: medium
+  description: "Ciphers listesinde CBC modlu, arcfour (RC4) veya 3DES sifreler bulunuyor; bunlar bilinen saldirilara (ornegin CBC plaintext recovery) aciktir."
+  remediation: "Ciphers listesini yalniz AEAD/CTR sifrelerle sinirlayin: chacha20-poly1305@openssh.com,aes256-gcm@openssh.com,aes128-gcm@openssh.com,aes256-ctr,aes192-ctr,aes128-ctr."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-327"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*Ciphers[ \\t]+[^#\\n]*?(?<![\\w-])(?:[a-z0-9]+-cbc|arcfour(?:128|256)?|3des-cbc)(?![\\w@.-]*[a-z0-9])(?=[,\\s]|$)"]
+    case-insensitive: true
+---
+# OZ-008: config denetimi - CFG-SSH-007
+id: CFG-SSH-007
+category: config
+info:
+  name: "sshd: zayif MAC algoritmasi (MD5 / umac-64)"
+  severity: medium
+  description: "MACs listesinde MD5 tabanli veya 64 bit etiketli MAC algoritmalari var; bunlar carpisma/sahtecilik saldirilarina karsi zayiftir."
+  remediation: "MACs listesini hmac-sha2-512-etm@openssh.com,hmac-sha2-256-etm@openssh.com,umac-128-etm@openssh.com ile sinirlayin."
+  references: ["https://www.cisecurity.org/benchmark/distribution_independent_linux", "https://man.openbsd.org/sshd_config"]
+  tags: ["ssh", "sshd", "cis"]
+  cwe: ["CWE-328"]
+scope:
+  globs: ["sshd_config", "sshd_config.d/*.conf"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^[ \\t]*MACs[ \\t]+[^#\\n]*?(?<![\\w-])(?:hmac-md5(?:-96)?(?:-etm@openssh\\.com)?|umac-64(?:-etm)?@openssh\\.com)(?=[,\\s]|$)"]
+    case-insensitive: true

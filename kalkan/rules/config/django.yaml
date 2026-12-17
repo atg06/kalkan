@@ -1,0 +1,57 @@
+# OZ-008: django yapilandirma kurallari (CIS Benchmark / OWASP ASVS esinli)
+# OZ-008: config denetimi - CFG-DJG-001
+id: CFG-DJG-001
+category: config
+info:
+  name: "Django: DEBUG=True"
+  severity: high
+  description: "settings.py icinde DEBUG=True; hata sayfalari ayarlari, ortam degiskenlerini ve kaynak kodu sizdirir."
+  remediation: "Uretimde DEBUG=False yapin; degeri ortam degiskeninden okuyun: DEBUG = os.environ.get('DJANGO_DEBUG') == '1'."
+  references: ["https://docs.djangoproject.com/en/stable/howto/deployment/checklist/", "https://owasp.org/www-project-application-security-verification-standard/"]
+  tags: ["django", "python", "debug"]
+  cwe: ["CWE-489", "CWE-215"]
+scope:
+  globs: ["settings.py", "settings/*.py"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^(DEBUG[ \\t]*=[ \\t]*True\\b)(?=[\\s\\S]*\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b)", "\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b[\\s\\S]*?^(DEBUG[ \\t]*=[ \\t]*True\\b)"]
+    group: 1
+---
+# OZ-008: config denetimi - CFG-DJG-002
+id: CFG-DJG-002
+category: config
+info:
+  name: "Django: ALLOWED_HOSTS joker (*)"
+  severity: medium
+  description: "ALLOWED_HOSTS icinde '*' var; Host basligi dogrulamasi devre disi kalir ve host header injection / cache poisoning mumkun olur."
+  remediation: "ALLOWED_HOSTS'a yalniz kendi alan adlarinizi yazin, ornek: ['ornek.com', 'www.ornek.com']."
+  references: ["https://docs.djangoproject.com/en/stable/howto/deployment/checklist/", "https://docs.djangoproject.com/en/stable/ref/settings/#allowed-hosts"]
+  tags: ["django", "python"]
+  cwe: ["CWE-183", "CWE-644"]
+scope:
+  globs: ["settings.py", "settings/*.py"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^(ALLOWED_HOSTS[ \\t]*=[ \\t]*[\\[(][^\\]\\)\\n]*['\"]\\*['\"])(?=[\\s\\S]*\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b)", "\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b[\\s\\S]*?^(ALLOWED_HOSTS[ \\t]*=[ \\t]*[\\[(][^\\]\\)\\n]*['\"]\\*['\"])"]
+    group: 1
+---
+# OZ-008: config denetimi - CFG-DJG-003
+id: CFG-DJG-003
+category: config
+info:
+  name: "Django: oturum/CSRF cerezi Secure degil"
+  severity: medium
+  description: "SESSION_COOKIE_SECURE veya CSRF_COOKIE_SECURE False; cerezler duz HTTP uzerinden de gonderilir ve dinlenebilir."
+  remediation: "Her iki ayari da True yapin ve SECURE_SSL_REDIRECT ile HTTPS'i zorunlu kilin."
+  references: ["https://docs.djangoproject.com/en/stable/howto/deployment/checklist/", "https://docs.djangoproject.com/en/stable/ref/settings/#session-cookie-secure"]
+  tags: ["django", "python", "cookie"]
+  cwe: ["CWE-614"]
+scope:
+  globs: ["settings.py", "settings/*.py"]
+matchers-condition: or
+matchers:
+  - type: regex
+    regex: ["^((?:SESSION_COOKIE_SECURE|CSRF_COOKIE_SECURE)[ \\t]*=[ \\t]*False\\b)(?=[\\s\\S]*\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b)", "\\b(?:INSTALLED_APPS|ROOT_URLCONF)\\b[\\s\\S]*?^((?:SESSION_COOKIE_SECURE|CSRF_COOKIE_SECURE)[ \\t]*=[ \\t]*False\\b)"]
+    group: 1

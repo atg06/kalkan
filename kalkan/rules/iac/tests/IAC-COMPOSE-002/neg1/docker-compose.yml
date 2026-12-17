@@ -1,0 +1,7 @@
+services:
+  app:
+    image: registry.example.com/app:1.0.0
+    volumes:
+      - app-data:/data
+volumes:
+  app-data: {}

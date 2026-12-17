@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.6.0",
+  "id": "KALKAN-TEST-0002",
+  "modified": "2024-01-01T00:00:00Z",
+  "published": "2024-01-01T00:00:00Z",
+  "aliases": [],
+  "summary": "Sahte kayit: kalkan-demo-npm 2.x/3.0.x",
+  "details": "SAHTE ornek kayit: yalnizca KALKAN testleri icin; gercek bir zafiyet degildir.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "kalkan-demo-npm"
+      },
+      "ranges": [
+        {
+          "type": "SEMVER",
+          "events": [
+            {
+              "introduced": "2.0.0"
+            },
+            {
+              "fixed": "2.3.1"
+            },
+            {
+              "introduced": "3.0.0"
+            },
+            {
+              "last_affected": "3.0.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "WEB",
+      "url": "https://example.invalid/KALKAN-TEST-0002"
+    }
+  ],
+  "database_specific": {
+    "severity": "MODERATE",
+    "fake": true
+  }
+}
